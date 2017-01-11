@@ -1,0 +1,11 @@
+## About
+This page contains atr's notes about Spark SQL performance investigation. 
+
+## Themes
+[[Parquet-io-performance]]
+
+[[Iterator-overheads]]
+
+[[Sorting-on-strings]]
+
+## Notes
