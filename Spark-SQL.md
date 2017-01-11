@@ -11,3 +11,5 @@ This page contains atr's notes about Spark SQL performance investigation.
 ## Notes
 
 [[Adding-null-sink]]
+
+[[partition-calculation]]
