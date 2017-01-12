@@ -27,6 +27,22 @@ The total file size is `11.9 GB` contains `100m` rows of schema type `[Int, Long
 ### Reading benchmark 
 
 ### HDFS vs Crail performance 
+These are first set of performance numbers (all times in ns per Row) for ParquetExample format. It has <int, long, double, float, String(size:100)) 
+
+Source | Sink | min | max | average 
+:---: | :---: | :---: | :---: | :---: | :---: | 
+null | null | 96 | 101 | 99 |
+| | | | |
+hdfs | null | 127 | 378 | 187 | 
+crail | null | 126 | 389 | 180 | 
+| | | | |
+hdfs | hdfs | 1102 | 1874 | 1203 |
+crail| crail | 686 | 1320 | 880*|
+* *trigger network as Crail/HDFS file writes are distributed. 
+
+What does the table tell us? 
+- crail is marginally better in reading by 8ns 
+- crail is 30% better in writing
 
 ### Performance investigation 
 
