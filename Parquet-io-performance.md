@@ -31,18 +31,18 @@ These are first set of performance numbers (all times in ns per Row) for Parquet
 
 Source | Sink | min | max | average 
 :---: | :---: | :---: | :---: | :---: | :---: | 
-null | null | 96 | 101 | 99 |
+null | null | 63 | 68 | 64.9 |
 | | | | |
-hdfs | null | 127 | 378 | 187 | 
-crail | null | 126 | 389 | 180 | 
+hdfs | null | 86 | 363 | 140 | 
+crail | null | 85 | 334 | 141 | 
 | | | | |
 hdfs | hdfs | 1102 | 1874 | 1203 |
 crail| crail | 686 | 1320 | 880*|
-* *trigger network as Crail/HDFS file writes are distributed. 
+     *trigger network as Crail/HDFS file writes are distributed. 
 
 What does the table tell us? 
-- crail is marginally better in reading by 8ns 
-- crail is 30% better in writing
+- crail and HDFS have the same read performance on this schema of parquet reading 
+- crail is ~30% better in writing
 
 ### Performance investigation 
 
