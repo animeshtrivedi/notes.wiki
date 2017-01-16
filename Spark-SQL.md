@@ -15,3 +15,5 @@ This page contains atr's notes about Spark SQL performance investigation.
 [[Parquet-partition-calculation]]
 
 [[New-spark-config]]
+
+[[spark-config]]
