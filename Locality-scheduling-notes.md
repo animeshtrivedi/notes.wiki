@@ -35,7 +35,7 @@ Call stack where the parquet location information is read:
 	at org.apache.spark.sql.DataFrameReader.parquet(DataFrameReader.scala:425)
 ```
 
-`InMemoryFileIndex` implements the `abstract class PartitionAwareFileIndex`. Roughly they both represents a general idea where data is partitioned across multiple files, and needs to enumerate. Upon allocating a new `InMemoryFileIndex` - it calls `refresh0` which calls `PartitioningAwareFileIndex.listLeafFiles` which calls `PartitioningAwareFileIndex.bulkListLeafFiles`. Here the driver can decide if to launch a new set of Tasks to enumerate all files or just handle things at the driver (configurable by `spark.sql.sources.parallelPartitionDiscovery.threshold`, default 32 partitions). `bulkListLeafFiles` calls `listLeafFiles`. It is here the location information is extracted from the file system by calling `fs.getFileBlockLocations(f, 0, f.getLen)`. 
+`InMemoryFileIndex` implements the `abstract class PartitionAwareFileIndex`. Roughly they both represents a general idea where data is partitioned across multiple files, and needs to enumerate. Upon allocating a new `InMemoryFileIndex` - it calls `refresh0` which calls `PartitioningAwareFileIndex.listLeafFiles` which calls `PartitioningAwareFileIndex.bulkListLeafFiles`. Here the driver can decide if to launch a new set of Tasks to enumerate all files or just handle things at the driver (configurable by `spark.sql.sources.parallelPartitionDiscovery.threshold`, default 32 partitions). `bulkListLeafFiles` calls `listLeafFiles`. It is here the location information is extracted from the file system. First it calls directory enumeration `fs.listStatus` and then for each file it calls `fs.getFileBlockLocations(f, 0, f.getLen)`. The `statuses` variable contains all file names, some of which are eventually filtered out (like _SUCCESS, temp, etc.). Filtering is done by `shouldFilterOut()` function. 
 
 #### Encoding location in RDD partitions 
 
@@ -88,4 +88,3 @@ The `TaskSetManager` then calls `var myLocalityLevels = computeValidLocalityLeve
 
 #### Misc notes about classes involved
 `abstract class Stage` is implemented by `ResultStage` and `ShuffleMapStage` - these are two types of tasks that run in Spark. A stage is a collection of completely parallel tasks. 
-
