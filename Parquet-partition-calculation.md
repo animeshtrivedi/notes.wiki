@@ -28,3 +28,7 @@ Min (128MB, Max(4MB, 1.75MB)) = 4MB
 Hence when you import your data, spark will create 140MB/4MB = 35 tasks. 
 
 The reasoning behind formula can be explained as - one want to minimize the storage/IO overhead, hence whatever is bigger the cost of opening a file, or what a core will handle. And then on the other hand we want to maximize the parallelism in the cluster. Smaller partition size will lead to more tasks and hence more core utilization (but upto a limit, which is defined as 128MB partition split size). Hence, the final partition size becomes minimum of splitSize and max of bytesPerCpu. 
+
+### TODO
+
+Explain how task get a data range to process. For example - in case of Parquet read with `ParquetExample` schema with 100m rows, one has 12 GB of data. With 1GB partitioning, there are 10 tasks with 1GB full single file, and then last 2 tasks read 200MB from 5 files each. 
