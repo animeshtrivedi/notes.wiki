@@ -86,5 +86,7 @@ taskScheduler.submitTasks(new TaskSet(
 The `TaskScheduler` allocates a new `TaskSetManager` which is responsible for scheduling the tasks within a single TaskSet in the TaskSchedulerImpl. This class keeps track of (1) each task, retries tasks if they fail (up to a limited number of times), and (2) handles locality-aware scheduling for this TaskSet via delay scheduling. 
 The `TaskSetManager` then calls `var myLocalityLevels = computeValidLocalityLevels()` which calculates the preferred location of a task based upon multiple factors. For a given RDD partition location it checks with `TaskSchedulerImpl.hasExecutorsAliveOnHost(hostname)` if the host has an executor. If yes, then it uses that host to schedule the computation for that particular RDD partition. The preferred level should be `NODE_LOCAL`. And the case of no match usually one gets `RACK_LOCAL` or `ANY`. 
 
-#### Misc notes about classes involved
+#### Task/Stage and location related information
 `abstract class Stage` is implemented by `ResultStage` and `ShuffleMapStage` - these are two types of tasks that run in Spark. A stage is a collection of completely parallel tasks. 
+
+Both `ResultStage` and `ShuffleMapStage` result in `ResultTask` and `ShuffleMapTask` which implement a `Task` abstract class. Both of these tasks type have `preferredLocs` as a sequence of `TaskLocation`. A `TaskLocation` is a location where a task should run. This can either be a host or a (host, executorID) pair.
