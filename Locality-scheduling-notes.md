@@ -38,7 +38,25 @@ Call stack where the parquet location information is read:
 `InMemoryFileIndex` implements the `abstract class PartitionAwareFileIndex`. Roughly they both represents a general idea where data is partitioned across multiple files, and needs to enumerate. Upon allocating a new `InMemoryFileIndex` - it calls `refresh0` which calls `PartitioningAwareFileIndex.listLeafFiles` which calls `PartitioningAwareFileIndex.bulkListLeafFiles`. Here the driver can decide if to launch a new set of Tasks to enumerate all files or just handle things at the driver (configurable by `spark.sql.sources.parallelPartitionDiscovery.threshold`, default 32 partitions). `bulkListLeafFiles` calls `listLeafFiles`. It is here the location information is extracted from the file system. First it calls directory enumeration `fs.listStatus` and then for each file it calls `fs.getFileBlockLocations(f, 0, f.getLen)`. The `statuses` variable contains all file names, some of which are eventually filtered out (like _SUCCESS, temp, etc.). Filtering is done by `shouldFilterOut()` function. 
 
 #### Encoding location in RDD partitions 
+`DataSourceScanExec` which is the top level action when reading a data source (e.g., parquet) creates an `RDD[InternalRow]`. The input for this RDD is `FileScanRDD` which is created in `createNonBucketedReadRDD` function. It is the same function where the partitioning logic is calculated. 
 
+In `FileScanRDD.scala` it has `case class FilePartition extends RDDPartition` - which captures the RDD partition index and where the data from this index should come from as a sequence of `PartitionedFile`. A `PartitionedFile` is also a case class that captures file-level low information about `filepath`, `start`, `length`, and `locations` details. It also has `InternalRow` object where the information should go (I am completely clear how this is used). Though, this is passed during the initialization of a parquet reader in `ParquetFileFormat.buildReader()`. I suspect it is allocated as a buffer space here but does not have an immediate use. 
+
+`FileScanRDD.filePartitions` are then returned when `RDD.getPartitions` is called because `FileScanRDD` is also an RDD type which has partition information. 
+
+`FileScanRDD.getPreferredLocations` is actually an interesting function. It calculates for a given distribution of block information where to schedule task. It does so by calculating which hosts have the maximum amount of data and then take top 3 as the preferred locations. 
+
+
+***
+
+NOTE: Partition index 'n' results in task'n' in a stage. For example, 
+```
+TaskSetManager: Starting task 3.0 in stage 0.0 (TID 0, flex15.zurich.ibm.com, executor 4, partition 3, NODE_LOCAL, 6608 bytes)
+```
+
+`task 3.0` corresponds to the third partition of the RDD (Here `FileSanRDD`), but `TID 0` says it was the first one to be scheduled. That is all. 
+
+***
 
 #### Task Scheduling details
 
