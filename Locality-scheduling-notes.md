@@ -1,16 +1,8 @@
 ## Spark task/RDD locality and scheduling 
 
-### Problem 
+### Details on various locality/scheduling related components 
 
-These are notes from locality investigation into Spark job scheduling on crail. The key problem is Spark does not schedule job where the data was stored in crail. 
-
-### Solution 
-
-The key issue is the hostname. Crail runs on `10.0.40.XX` network hostnames whereas YARN and Spark use flexXX hostnames. Hence, even though it is the same physical machine that the Spark Scheduler and locality calculation try to match, they fail - and the job is marked for RACK_LOCAL configuration. In RACK_LOCAL, tasks get scheduled as first-come-first-server basis. 
-
-### Details notes how the locality information flows in the system
-
-
+#### The stack dump of the locality call
 Call stack where the parquet location information is read: 
 
 ```
@@ -43,10 +35,12 @@ Call stack where the parquet location information is read:
 	at org.apache.spark.sql.DataFrameReader.parquet(DataFrameReader.scala:425)
 ```
 
-`PartitionAwareFileIndex`
+`InMemoryFileIndex` implements the `abstract class PartitionAwareFileIndex`. Roughly they both represents a general idea where data is partitioned across multiple files, and needs to enumerate. Upon allocating a new `InMemoryFileIndex` - it calls `refresh0` which calls `PartitioningAwareFileIndex.listLeafFiles` which calls `PartitioningAwareFileIndex.bulkListLeafFiles`. Here the driver can decide if to launch a new set of Tasks to enumerate all files or just handle things at the driver (configurable by `spark.sql.sources.parallelPartitionDiscovery.threshold`, default 32 partitions). `bulkListLeafFiles` calls `listLeafFiles`. It is here the location information is extracted from the file system by calling `fs.getFileBlockLocations(f, 0, f.getLen)`. 
+
+#### Encoding location in RDD partitions 
 
 
-### Task Scheduling details: 
+#### Task Scheduling details
 
 The main entry point in the `DAGScheduler` is 
 
@@ -92,6 +86,6 @@ taskScheduler.submitTasks(new TaskSet(
 The `TaskScheduler` allocates a new `TaskSetManager` which is responsible for scheduling the tasks within a single TaskSet in the TaskSchedulerImpl. This class keeps track of (1) each task, retries tasks if they fail (up to a limited number of times), and (2) handles locality-aware scheduling for this TaskSet via delay scheduling. 
 The `TaskSetManager` then calls `var myLocalityLevels = computeValidLocalityLevels()` which calculates the preferred location of a task based upon multiple factors. For a given RDD partition location it checks with `TaskSchedulerImpl.hasExecutorsAliveOnHost(hostname)` if the host has an executor. If yes, then it uses that host to schedule the computation for that particular RDD partition. The preferred level should be `NODE_LOCAL`. And the case of no match usually one gets `RACK_LOCAL` or `ANY`. 
 
-### Stage 
+#### Misc notes about classes involved
 `abstract class Stage` is implemented by `ResultStage` and `ShuffleMapStage` - these are two types of tasks that run in Spark. A stage is a collection of completely parallel tasks. 
 
