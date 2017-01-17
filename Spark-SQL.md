@@ -18,4 +18,4 @@ This page contains atr's notes about Spark SQL performance investigation.
 
 [[spark-config]]
 
-[[locality-scheduling-notes]]
+[[Locality-scheduling-notes]]
