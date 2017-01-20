@@ -6,10 +6,11 @@ spark.sql.serializer			UnsafeCrailSerializer
 To use crail serializer or not. For now it does not do much apart from the right file type casting. 
 
 ```
-spark.sql.serializer.buffer		true
+spark.sql.serializer.buffer.input	true
+spark.sql.serializer.buffer.output	true
 spark.sql.serializer.buffer.size	1048576
 ```
-In the serializer, while reading the data if we want to buffer the input data from `MultiStream` or go to the stream everytime when there is a read call. If yes (i.e., true) then what should be the buffer size. This buffer is internally maintained in a cache. 
+In the serializer, while reading the data if we want to buffer the input data from `CrailMultiStream` or go to the stream every time when there is a read call. If yes (i.e., true) then what should be the buffer size. This buffer is internally maintained in a cache. The same logic about output writing during the shuffle. 
 
 ```
 spark.crail.shuffle.useBuffering	false
