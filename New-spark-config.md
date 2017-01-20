@@ -23,3 +23,8 @@ spark.sql.input.AtrFileFormat.schema	ParquetExample
 spark.sql.input.AtrFileFormat.splitable	true
 ```
 When using the AtrFileFormat for input (a) how many rows should it give to per iterator; (b) what should be the schema; (c) should files be splitable. If files are not splitable then there will be 1 task per file.
+
+```
+spark.crail.shuffle.discard false
+```
+If set to true, this opens shuffle output streams with discard flags. `CrailBufferedStream` then discards whatever is written to it. 
