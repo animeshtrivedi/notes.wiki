@@ -23,3 +23,5 @@ This page contains atr's notes about Spark SQL performance investigation.
 [[Notes]]
 
 [[Sort-Merge-Join]]
+
+[[Call-stacks]]
