@@ -20,8 +20,8 @@ The sorter is then wrapper into an `AbstractScalaRowIterator` by `UnsafeExternal
 #### Where the write-out happens in the join 
 In File write out is done in `FileFormatWriter` class where the `execute` function consumes items produced by the join iterator. 
 
-#### An Example Code for doing join 
-```
+#### An Example Code for doing join
+```java
 /* 001 */ public Object generate(Object[] references) {
 /* 002 */   return new GeneratedIterator(references);
 /* 003 */ }
