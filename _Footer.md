@@ -1,1 +1,1 @@
-[wiki](https://github.com/animeshtrivedi/notes/wiki)
+[wiki-home-page](https://github.com/animeshtrivedi/notes/wiki)
