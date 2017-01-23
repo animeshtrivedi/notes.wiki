@@ -21,3 +21,5 @@ This page contains atr's notes about Spark SQL performance investigation.
 [[Locality-scheduling-notes]]
 
 [[Notes]]
+
+[[Sort-Merge-Join]]
