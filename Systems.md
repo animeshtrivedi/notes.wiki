@@ -1,0 +1,1 @@
+- Using `perf top` generates lots of interrupts on the system. Up from 5K/sec to 135K/sec. So, don't use it when profiling.  
