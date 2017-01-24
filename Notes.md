@@ -19,3 +19,9 @@ The sorter is then wrapper into an `AbstractScalaRowIterator` by `UnsafeExternal
 
 #### Where the write-out happens in the join 
 In File write out is done in `FileFormatWriter` class where the `execute` function consumes items produced by the join iterator. 
+
+In this `FileFormatWriter` the first hasNext() trigger the backward calls to fetch data over the network, sort them, and prepare the join iterator. Hence the time for this iterator is total time of the task. Here is an example line : 
+
+```
+INFO FileFormatWriter:  THE JOIN TOOK : 5306200 usec [1st: 3187147  + 2119052 usec ] processed 800534
+```
