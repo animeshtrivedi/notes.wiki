@@ -27,3 +27,5 @@ This page contains atr's notes about Spark SQL performance investigation.
 [[Call-stacks]]
 
 [[Parquet-generator]]
+
+[[Codegen-examples]]
