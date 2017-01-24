@@ -1,6 +1,6 @@
 #### An Example Code for doing join 
 
-This is yet to be located conclusively. 
+This is yet to be located conclusively. I suspect `SortMergeJoinExec`.
 
 ```java
 /* 001 */ public Object generate(Object[] references) {
