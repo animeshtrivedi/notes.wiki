@@ -1,0 +1,1 @@
+- if the data type is the same then parquet file size is exceptionally small. For example when used with -a mode in the generator, the file sizes were 40 MB. But then suffixed the string with the loop counter and everything went alright. Find out why and how parquet stores data, specially the same input data 
