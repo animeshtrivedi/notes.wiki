@@ -19,3 +19,10 @@ git commit --amend
 ```
 https://help.github.com/articles/changing-a-commit-message/
 
+#### Pulling changes from the `master` to `branch` 
+
+```
+git pull origin master
+git push origin branch
+```
+
