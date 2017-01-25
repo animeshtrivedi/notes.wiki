@@ -3,8 +3,13 @@
 ### How to specify schema manually 
 You can specify the schema of a parquet file using:
 
-```
-val sch = new StructType().add("randInt", IntegerType).add("randLong", LongType).add("randDouble", DoubleType).add("randFloat", FloatType).add("randString", StringType)
+```scala
+val sch = new StructType()
+.add("randInt", IntegerType)
+.add("randLong", LongType)
+.add("randDouble", DoubleType)
+.add("randFloat", FloatType)
+.add("randString", StringType)
 
 val ds = spark.read.schema(sch).parquet("file")
 ```
@@ -25,3 +30,15 @@ In this `FileFormatWriter` the first hasNext() trigger the backward calls to fet
 ```
 INFO FileFormatWriter:  THE JOIN TOOK : 5306200 usec [1st: 3187147  + 2119052 usec ] processed 800534
 ```
+#### Trigger Broadcast-Hash Join 
+(need to be verified) http://stackoverflow.com/questions/37487318/spark-sql-broadcast-hash-join
+
+```scala
+import org.apache.spark.sql.functions.broadcast
+
+val smallDF: DataFrame = ???
+val largeDF: DataFrame = ???
+
+largeDF.join(broadcast(smallDF), Seq("foo"))
+```
+Also smallDF.join(largeDF) does not do a broadcast hash join, but largeDF.join(smallDF) does.
