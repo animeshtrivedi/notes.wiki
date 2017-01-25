@@ -20,9 +20,12 @@ This is spark-io specific parameter, which buffers the value from the passed ite
 ```
 spark.sql.input.AtrFileFormat.inputRows	10000000
 spark.sql.input.AtrFileFormat.schema	ParquetExample
+spark.sql.input.AtrFileFormat.schema.payloadSize 1024
 spark.sql.input.AtrFileFormat.splitable	true
 ```
 When using the AtrFileFormat for input (a) how many rows should it give to per iterator; (b) what should be the schema; (c) should files be splitable. If files are not splitable then there will be 1 task per file.
+
+There is new `spark.sql.input.AtrFileFormat.schema.payloadSize` payloadSize parameter to control how much payload size should be. Default is 1024. 
 
 ```
 spark.crail.shuffle.discard false
