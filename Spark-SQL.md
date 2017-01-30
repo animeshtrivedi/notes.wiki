@@ -29,3 +29,5 @@ This page contains atr's notes about Spark SQL performance investigation.
 [[Parquet-generator]]
 
 [[Codegen-examples]]
+
+[[Ideas]]
