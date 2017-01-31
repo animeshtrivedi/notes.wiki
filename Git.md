@@ -26,3 +26,10 @@ git pull origin master
 git push origin branch
 ```
 
+#### Discarding stuff from the local directory 
+
+http://stackoverflow.com/questions/52704/how-do-i-discard-unstaged-changes-in-git
+
+```
+git checkout .
+```
