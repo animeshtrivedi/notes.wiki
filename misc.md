@@ -1,0 +1,1 @@
+https://www.superhi.com/blog/how-to-start-a-startup-without-ruining-your-life
