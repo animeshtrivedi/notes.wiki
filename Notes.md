@@ -42,3 +42,7 @@ val largeDF: DataFrame = ???
 largeDF.join(broadcast(smallDF), Seq("foo"))
 ```
 Also smallDF.join(largeDF) does not do a broadcast hash join, but largeDF.join(smallDF) does.
+
+#### Where is the data source generated 
+
+It is generated at the driver. So check its logs. 
