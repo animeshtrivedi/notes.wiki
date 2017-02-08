@@ -5,5 +5,7 @@ Parameter of interests are :
 ```
 spark.io.rpc.threads
 spark.io.files.threads
-spark.io.shuffl.threads --> not used 
+spark.io.shuffle.threads --> not used 
 ```
+
+shuffle client uses the number of executor cores for the netty. Hence, 1 executor/worker cores get 1 network thread. Class to look for is `SparkTransportConf`.
