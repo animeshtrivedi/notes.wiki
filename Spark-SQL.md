@@ -33,3 +33,5 @@ This page contains atr's notes about Spark SQL performance investigation.
 [[Ideas]]
 
 [[Logs]]
+
+[[Netty]]
