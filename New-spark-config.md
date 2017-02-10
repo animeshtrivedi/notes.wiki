@@ -14,6 +14,11 @@ If set to true, this opens shuffle output streams with discard flags. `CrailBuff
 
 #### Serializer 
 ```
+spark.sql.serializer.exhaust true|false
+```
+This parameter consumes the iterator as fast as possible, hence the reside become zero row processing. Default is false. 
+
+```
 spark.sql.serializer			UnsafeCrailSerializer 
 ```
 To use crail serializer or not. For now it does not do much apart from the right file type casting. 
