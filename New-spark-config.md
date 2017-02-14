@@ -14,9 +14,10 @@ If set to true, this opens shuffle output streams with discard flags. `CrailBuff
 
 #### Serializer 
 ```
-spark.sql.serializer.exhaust true|false
+spark.sql.serializer.exhaustItr true|false
+spark.sql.serializer.exhaustCrail true | false
 ```
-This parameter consumes the iterator as fast as possible, hence the reside become zero row processing. Default is false. 
+These parameter are used to consume data from crail or as from the iterator as fast as possible. This is for benchmarking only. The default for these items is false; 
 
 ```
 spark.sql.serializer			UnsafeCrailSerializer 
