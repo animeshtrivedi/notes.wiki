@@ -52,3 +52,10 @@ Get the remote branch name from the list command.
 ```
 git checkout -b dev  remotes/origin/dev
 ```
+
+#### Create a local branch and push it to remote 
+```
+git checkout -b <branch>
+git push -u origin <branch>
+```
+http://stackoverflow.com/questions/2765421/how-to-push-a-new-local-branch-to-a-remote-git-repository-and-track-it-too
