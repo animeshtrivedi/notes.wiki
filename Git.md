@@ -33,3 +33,22 @@ http://stackoverflow.com/questions/52704/how-do-i-discard-unstaged-changes-in-gi
 ```
 git checkout .
 ```
+
+
+#### Delete a local branch 
+```
+git branch -d your_local_branch
+```
+
+### List remote branches 
+```
+git branch -a (for_all) 
+git branch -r (for remote)
+```
+
+#### Checkout a remote branch 
+Get the remote branch name from the list command. 
+
+```
+git checkout -b dev  remotes/origin/dev
+```
