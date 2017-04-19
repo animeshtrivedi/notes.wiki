@@ -34,6 +34,11 @@ http://stackoverflow.com/questions/52704/how-do-i-discard-unstaged-changes-in-gi
 git checkout .
 ```
 
+discard everything and reset: 
+
+```
+git reset --hard HEAD
+```
 
 #### Delete a local branch 
 ```
