@@ -35,3 +35,5 @@ This page contains atr's notes about Spark SQL performance investigation.
 [[Logs]]
 
 [[Netty]]
+
+[[UnsafeCrailSerializer]]
