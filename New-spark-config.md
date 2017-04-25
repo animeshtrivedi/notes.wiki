@@ -60,3 +60,122 @@ spark.sql.input.PhiFileFormat.schema.payloadSize  1024
 spark.sql.input.PhiFileFormat.splitable false
 ```
 ***
+
+#### Dump of the config 
+```
+# Default system properties included when running spark-submit.
+# This is useful for setting default environmental settings.
+#for workers
+#spark.eventLog.enabled true
+#spark.eventLog.dir hdfs://flex11-40g0:9000/shared-spark-logs
+#for webserver 
+#spark.history.provider	org.apache.spark.deploy.history.FsHistoryProvider
+#spark.history.fs.logDirectory hdfs://flex11-40g0:9000/shared-spark-logs
+# JVM options 
+spark.executor.extraJavaOptions "-Dsun.nio.PageAlignDirectMemory=true -Xmn16G -XX:MaxDirectMemorySize=64G"
+spark.driver.extraJavaOptions "-Dsun.nio.PageAlignDirectMemory=true -Xmn16G -XX:MaxDirectMemorySize=64G"
+
+spark.rdd.compress              	false
+
+spark.serializer			org.apache.spark.serializer.KryoSerializer
+spark.kryoserializer.buffer		1mb
+spark.shuffle.sort.bypassMergeThreshold	10
+
+spark.broadcast.factory			org.apache.spark.broadcast.CrailBroadcastFactory
+spark.broadcast.compress		false
+
+spark.shuffle.manager			org.apache.spark.shuffle.crail.CrailShuffleManager
+spark.shuffle.compress			false
+spark.shuffle.spill.compress		false
+spark.shuffle.spill 			false
+
+spark.io.netty.maxDefaultThreads 32 
+
+spark.shuffle.io.serverThreads	16
+spark.shuffle.io.clientThreads	16
+spark.shuffle.io.threads	16
+
+spark.rpc.io.serverThreads	16
+spark.rpc.io.clientThreads	16
+spark.rpc.io.threads		16
+
+spark.files.io.serverThreads	16
+spark.files.io.clientThreads	16
+spark.files.io.threads		16
+
+spark.reducer.maxSizeInFlight	1024p
+spark.driver.maxResultSize	64g
+
+#spark.crail.shuffle.sorter     	org.apache.spark.shuffle.crail.CrailSparkShuffleSorter
+
+#Terasort specific 
+spark.crail.shuffle.sorter     	com.ibm.crail.terasort.sorter.CrailShuffleNativeRadixSorter
+spark.crail.shuffle.serializer 	com.ibm.crail.terasort.serializer.F22Serializer
+#spark.crail.shuffle.serializer 	org.apache.spark.shuffle.crail.CrailSparkShuffleSerializer
+
+#GroupBy specific
+#spark.crail.shuffle.serializer 		com.ibm.atr.F22Serializer
+
+#pagerank specific 
+#spark.crail.shuffle.serializer 	com.ibm.crail.pagerank.serializer.CrailKryoSerializer
+
+spark.locality.wait			0
+spark.locality.wait.node		0
+spark.locality.wait.process		0
+spark.locality.wait.rack		0
+
+spark.crail.shuffle.affinity		true
+spark.crail.shuffle.outstanding		10
+#spark.crail.deleteonclose		false
+spark.crail.deleteonstart		true
+
+#spark.crail.preallocate		32768 - does not work because driver also needs this much resources!
+#spark.crail.preallocate		16384
+#spark.crail.preallocate		8192 
+
+#spark.crail.shuffleCycle		6
+spark.crail.writeAhead			2147483640
+spark.crail.mapCloseOptimization	true
+#spark.crail.debug			true
+
+#--------------  SQL stuff ------------------- 
+
+#spark.default.parallelism	10
+
+#SQL specific settings (defaults)  
+# spark.sql.files.maxPartitionBytes  	134217728 
+# spark.sql.files.openCostInBytes	4194304
+# spark.sql.broadcastTimeout		300
+# spark.sql.autoBroadcastJoinThreshold	10485760
+# spark.sql.shuffle.partitions		200	
+
+#spark.sql.parquet.splitable		false 
+spark.sql.crossJoin.enabled		true 
+spark.sql.shuffle.partitions		128
+spark.sql.files.openCostInBytes		0
+#spark.sql.files.maxPartitionBytes  	8388608
+#spark.sql.files.maxPartitionBytes  	1073741824
+#spark.sql.files.maxPartitionBytes  	1280255769
+
+spark.sql.parquet.compression.codec	uncompressed
+spark.sql.codegen.wholeStage	true
+
+spark.sql.input.AtrFileFormat.inputRows 200000000
+spark.sql.input.AtrFileFormat.schema    ParquetExample
+spark.sql.input.AtrFileFormat.schema.payloadSize  1024 
+spark.sql.input.AtrFileFormat.splitable false
+
+spark.sql.serializer            UnsafeCrailSerializer
+spark.sql.serializer.buffer     true
+spark.sql.deserializer.buffer     true
+
+spark.sql.serializer.buffer.size    1048576
+#spark.sql.serializer.buffer.size    33554432
+#spark.sql.serializer.buffer.size    2147480000
+
+#spark.crail.shuffle.discard	true
+#spark.crail.shuffle.useBuffering    false
+
+#spark.shuffle.sort.initialBufferSize	1048576
+spark.shuffle.sort.initialBufferSize	4194304
+```
