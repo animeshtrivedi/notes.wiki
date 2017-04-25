@@ -53,4 +53,10 @@ reader.option("schema", "ParquetExample")
 .load("dummyfile")
 ```
 
+```
+spark.sql.input.PhiFileFormat.inputRows 200000000
+spark.sql.input.PhiFileFormat.schema    ParquetExample
+spark.sql.input.PhiFileFormat.schema.payloadSize  1024 
+spark.sql.input.PhiFileFormat.splitable false
+```
 ***
