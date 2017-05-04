@@ -9,6 +9,7 @@ This page contains atr's notes about Spark SQL performance investigation.
 [[Sorting-on-strings]]
 
 ## Notes
+[[howto-DataSets]]
 
 [[Adding-null-sink]]
 
