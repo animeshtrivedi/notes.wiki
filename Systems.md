@@ -10,3 +10,13 @@ openssl pkcs12 -cacerts -nokeys -in "YourPKCSFile" -out ca-cert.ca -password pas
 
 openssl pkcs12 -nocerts -in "YourPKCSFile" -out private.key -password pass:PASSWORD -passin pass:PASSWORD -passout pass:TemporaryPassword
 ```
+
+- setting up ssh key names 
+https://askubuntu.com/questions/30788/does-ssh-key-need-to-be-named-id-rsa
+
+sample config file 
+```bash 
+$cat .ssh/config
+Host flex*
+StrictHostKeyChecking no 
+IdentityFile ~/.ssh/demo
