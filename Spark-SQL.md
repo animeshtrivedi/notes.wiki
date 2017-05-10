@@ -40,3 +40,5 @@ This page contains atr's notes about Spark SQL performance investigation.
 [[UnsafeCrailSerializer]]
 
 [[Links]]
+
+[[Performance]]
