@@ -13,7 +13,7 @@ delete local commits
 git reset --hard origin/<branch_name> 
 ```
 
-#### Edit last committed message 
+#### Edit/modify the last committed message 
 ```
 git commit --amend
 ```
