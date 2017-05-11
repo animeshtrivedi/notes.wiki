@@ -89,3 +89,16 @@ you can find commitID that you want to apply and then just
 $ git cherry-pick commitID
 ```
 FYI: http://stackoverflow.com/questions/881092/how-to-merge-a-specific-commit-in-git
+
+#### Make a new remote branch with the same name as tag/or other remote branch 
+if you checkout a local branch with certain tag or a name as another remote branch, and you try to push it another remote server then you get 
+```
+$ git push -u origin v2.1.0
+error: src refspec v2.1.0 matches more than one.
+error: failed to push some refs to 'git@xxx.com:abc/xyz.git'
+```
+How to fix: 
+```
+git push origin refs/heads/v2.1.0:refs/heads/v2.1.0 
+```
+http://stackoverflow.com/questions/9378760/git-push-local-branch-with-same-name-as-remote-tag
