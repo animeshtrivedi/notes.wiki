@@ -81,3 +81,11 @@ Even better, checkout and create a branch (otherwise you will be on a branch nam
 ```
 $ git checkout tags/<tag_name> -b <branch_name>
 ```
+
+#### Moving changes between branches 
+
+you can find commitID that you want to apply and then just 
+```
+$ git cherry-pick commitID
+```
+FYI: http://stackoverflow.com/questions/881092/how-to-merge-a-specific-commit-in-git
