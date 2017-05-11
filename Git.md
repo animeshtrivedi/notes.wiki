@@ -102,3 +102,10 @@ How to fix:
 git push origin refs/heads/v2.1.0:refs/heads/v2.1.0 
 ```
 http://stackoverflow.com/questions/9378760/git-push-local-branch-with-same-name-as-remote-tag
+
+#### Checkout fresh files in a particular directory 
+You can delete the files in the there and do a fresh checkout
+```
+$ rm * 
+$ git checkout . 
+```
