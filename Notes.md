@@ -103,3 +103,6 @@ Also smallDF.join(largeDF) does not do a broadcast hash join, but largeDF.join(s
 #### Where is the data source generated 
 
 It is generated at the driver. So check its logs. 
+
+#### Extending RDDs
+http://blog.madhukaraphatak.com/extending-spark-api/
