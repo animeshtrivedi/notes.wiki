@@ -109,3 +109,18 @@ You can delete the files in the there and do a fresh checkout
 $ rm * 
 $ git checkout . 
 ```
+
+#### git conflict markers 
+
+```
+<<<<<<< HEAD
+foo
+=======
+bar
+>>>>>>> cb1abc6bd98cfc84317f8aa95a7662815417802d
+
+```
+  - the top half is the branch you a merging into
+  - the bottom half is from the commit that you are trying to merge in
+
+https://wincent.com/wiki/Understanding_Git_conflict_markers
