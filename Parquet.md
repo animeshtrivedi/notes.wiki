@@ -106,3 +106,16 @@ Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/parquet/ha
 	at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:126)
 	at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
 ```
+
+***
+
+`ParquetOutputCommitter` I can pass as an argument for writing out. Interesting, see `SQLConf.scala`
+```
+  val PARQUET_OUTPUT_COMMITTER_CLASS = SQLConfigBuilder("spark.sql.parquet.output.committer.class")
+    .doc("The output committer class used by Parquet. The specified class needs to be a " +
+      "subclass of org.apache.hadoop.mapreduce.OutputCommitter.  Typically, it's also a subclass " +
+      "of org.apache.parquet.hadoop.ParquetOutputCommitter.")
+    .internal()
+    .stringConf
+    .createWithDefault(classOf[ParquetOutputCommitter].getName)
+```
