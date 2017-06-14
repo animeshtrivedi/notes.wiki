@@ -20,3 +20,10 @@ $cat .ssh/config
 Host flex*
 StrictHostKeyChecking no 
 IdentityFile ~/.ssh/demo
+
+***
+
+See java properties:
+```
+java -XshowSettings:properties
+```
