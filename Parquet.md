@@ -253,3 +253,25 @@ interface.
 ./bin/hadoop jar /home/demo/parquet-tools-1.8.2.jar schema --debug /f1.parquet
 ```
 I am trying to run this on crail...
+
+so this also works, 
+```bash
+java -cp /home/demo/crail-deployment/hadoop//etc/hadoop/:/home/demo/crail-deployment/hadoop-2.7.3/share/hadoop/common/lib/*:/home/demo/crail-deployment/hadoop-2.7.3/share/hadoop/common/*:/home/demo/crail-deployment/hadoop-2.7.3/share/hadoop/hdfs:/home/demo/crail-deployment/hadoop-2.7.3/share/hadoop/hdfs/lib/*:/home/demo/crail-deployment/hadoop-2.7.3/share/hadoop/hdfs/*:/home/demo/crail-deployment/hadoop-2.7.3/share/hadoop/yarn/lib/*:/home/demo/crail-deployment/hadoop-2.7.3/share/hadoop/yarn/*:/home/demo/crail-deployment/hadoop-2.7.3/share/hadoop/mapreduce/lib/*:/home/demo/crail-deployment/hadoop-2.7.3/share/hadoop/mapreduce/*:/home/demo/crail-deployment/hadoop//contrib/capacity-scheduler/*.jar:/home/demo/crail-deployment/crail//conf:/home/demo/crail-deployment/crail//jars/*:/home/demo/crail-deployment/crail//lib/*:/home/demo/parquet-tools-1.8.2.jar org.apache.parquet.tools.Main cat --debug /f1
+```
+
+To make it work for crail, add the class path in `./bin/hadoop` and `java.library.path` (comes from `libexec`)
+```
++    HADOOP_OPTS="$HADOOP_OPTS $HADOOP_CLIENT_OPTS -Djava.library.path=$CRAIL_HOME/lib/"
+```
+and
+```
++ export CLASSPATH=$CLASSPATH:$CRAIL_HOME/conf:$CRAIL_HOME/jars/*:$CRAIL_HOME/lib/*
+```
+
+then 
+```
+demo@flex11:~/crail-deployment/hadoop$ ./bin/hadoop fs -ls crail://flex11-40g0:9060/sql/
+drwxrwxrwx   - stu stu       41984 2017-06-13 09:04 crail://flex11-40g0:9060/sql/f1.parquet
+drwxrwxrwx   - stu stu       41984 2017-06-13 09:05 crail://flex11-40g0:9060/sql/f2.parquet
+-rw-rw-rw-   1 stu stu 34359738368 2017-06-13 09:19 crail://flex11-40g0:9060/sql/local-32gb
+```
