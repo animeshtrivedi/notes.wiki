@@ -199,6 +199,8 @@ Interesting classes
 
 *** 
 https://community.hortonworks.com/articles/73952/build-and-use-parquet-tools-to-read-parquet-files.html
+
+
 Parquet How to 
 Short Description:
 
@@ -231,3 +233,15 @@ java -jar parquet-tools-1.6.0.jar head -n5 sample.parquet
 // know the meta information of the parquet file
 java -jar parquet-tools-1.6.0.jar meta sample.parquet
 ```
+
+The type of commands are which implement
+```
+public interface Command {
+  Options getOptions();
+  boolean supportsExtraArgs();
+  public String[] getUsageDescription();
+
+  void execute(CommandLine options) throws Exception;
+}
+``` 
+interface. 
