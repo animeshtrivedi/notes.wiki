@@ -44,6 +44,12 @@ git reset --hard HEAD
 ```
 git branch -d your_local_branch
 ```
+#### Delete a remote and local branch 
+https://stackoverflow.com/questions/2003505/how-do-i-delete-a-git-branch-both-locally-and-remotely
+```
+git push origin --delete <branch_name>
+git branch -d <branch_name>
+```
 
 ### List remote branches 
 ```
