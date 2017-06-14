@@ -66,3 +66,7 @@ The row group setting is a trade-off between these two. It is generally better t
  * @param <T> the type of the materialized records
  */
 ```
+
+***
+
+If you remove all parquet jars then when you run readOnly test spark tries to initialize `ParquetOutputCommitter` class. 
