@@ -245,3 +245,11 @@ public interface Command {
 }
 ``` 
 interface. 
+
+*** 
+
+#### How to read/dump parquet file 
+```
+./bin/hadoop jar /home/demo/parquet-tools-1.8.2.jar schema --debug /f1.parquet
+```
+I am trying to run this on crail...
