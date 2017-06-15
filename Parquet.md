@@ -195,7 +195,20 @@ Parquet options in Spark
 *** 
 
 Interesting classes 
- - `public class ParquetInputFormat<T> extends FileInputFormat<Void, T> {`
+```
+public class ParquetInputFormat<T> extends FileInputFormat<Void, T> {
+```
+```
+/**
+ *
+ * Context passed to ReadSupport when initializing for read
+ *
+ * @author Julien Le Dem
+ *
+ */
+public class InitContext
+```
+
 
 *** 
 https://community.hortonworks.com/articles/73952/build-and-use-parquet-tools-to-read-parquet-files.html
