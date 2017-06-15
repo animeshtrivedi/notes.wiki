@@ -1,3 +1,5 @@
+[[Paruqet-readOnly-log]]
+
 ```
 Welcome to
       ____              __
