@@ -1,3 +1,6 @@
+#### Simple java program read log 
+[[java-parquet-read-log]]
+
 #### Parquet row group size 
 
 http://ingest.tips/2015/01/31/parquet-row-group-size/
