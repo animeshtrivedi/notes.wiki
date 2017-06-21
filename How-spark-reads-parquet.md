@@ -3,7 +3,9 @@
 
   2. `ParquetFileFormat` has `buildReader` function that returns `(PartitionedFile => Iterator[InternalRow])` type function. The iterator in this function is generated as `val iter = new RecordReaderIterator(parquetReader)`. Here `parquetReader` is of type `VectorizedParquetRecordReader`. The `RecordReaderIterator` class wraps a Scala iterator around Hadoop style `RecordReader<K,V>`, which is implemented by `VectorizedParquetRecordReader` (and its base class `SpecificParquetRecordReaderBase<Object>`). 
 
-  3. What does `VectorizedParquetRecordReader` do? 
+  3. What does `VectorizedParquetRecordReader` do? According to the comment in the file," *A specialized RecordReader that reads into InternalRows or ColumnarBatches directly using the Parquet column APIs. This is somewhat based on parquet-mr's ColumnReader* ". After object allocation `VectorizedParquetRecordReader`, `initialize(split, hadoopAttemptContext)` and `initBatch(partitionSchema, file.partitionValues)` functions are called.
+      1. `initialize` calls the initialize function of the super class `SpecificParquetRecordReaderBase`. Here, the file schema is read, requested schema is inferred, and a `reader` of type `ParquetFileReader` is allocated in the base class. By the end of the `SpecificParquetRecordReaderBase.initialize(...)` we know how many rows are there in the `InputFileSplit`. This is stored in the `totalRowCount` variable. 
+      2. 
 
 
 ### What are Spark's config for parquet files 
