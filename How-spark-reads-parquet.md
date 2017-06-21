@@ -1,3 +1,11 @@
+### How Spark reads a parquet file 
+  1. From `DataSourceScanExec` we end up in `ParquetFileFormat` (not entirely clear how, but makes sense. We need to trace the whole-stage-code-generation path with the batch support, not the other path). 
+
+  2. `ParquetFileFormat` has `buildReader` function that returns `(PartitionedFile => Iterator[InternalRow])` type function. The iterator in this function is generated as `val iter = new RecordReaderIterator(parquetReader)`. Here `parquetReader` is of type `VectorizedParquetRecordReader`. The `RecordReaderIterator` class wraps a Scala iterator around Hadoop style `RecordReader<K,V>`, which is implemented by `VectorizedParquetRecordReader` (and its base class `SpecificParquetRecordReaderBase<Object>`). 
+
+  3. What does `VectorizedParquetRecordReader` do? 
+
+
 ### What are Spark's config for parquet files 
 https://github.com/animeshtrivedi/notes/wiki/Parquet
 
