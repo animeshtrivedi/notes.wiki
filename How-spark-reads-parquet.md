@@ -1,12 +1,29 @@
 ### How Spark reads a parquet file 
   1. From `DataSourceScanExec` we end up in `ParquetFileFormat` (not entirely clear how, but makes sense. We need to trace the whole-stage-code-generation path with the batch support, not the other path). 
 
-  2. `ParquetFileFormat` has `buildReader` function that returns `(PartitionedFile => Iterator[InternalRow])` type function. The iterator in this function is generated as `val iter = new RecordReaderIterator(parquetReader)`. Here `parquetReader` is of type `VectorizedParquetRecordReader`. The `RecordReaderIterator` class wraps a Scala iterator around Hadoop style `RecordReader<K,V>`, which is implemented by `VectorizedParquetRecordReader` (and its base class `SpecificParquetRecordReaderBase<Object>`). 
+  2. `ParquetFileFormat` has `buildReader` function that returns `(PartitionedFile => Iterator[InternalRow])` type function. The iterator in this function is generated as `val iter = new RecordReaderIterator(parquetReader)`. Here `parquetReader` is of type `VectorizedParquetRecordReader`. The `RecordReaderIterator` class wraps a Scala iterator (we discuss later how this iterator is consumed, step 4) around Hadoop style `RecordReader<K,V>`, which is implemented by `VectorizedParquetRecordReader` (and its base class `SpecificParquetRecordReaderBase<Object>`). 
 
   3. What does `VectorizedParquetRecordReader` do? According to the comment in the file," *A specialized RecordReader that reads into InternalRows or ColumnarBatches directly using the Parquet column APIs. This is somewhat based on parquet-mr's ColumnReader* ". After object allocation `VectorizedParquetRecordReader`, `initialize(split, hadoopAttemptContext)` and `initBatch(partitionSchema, file.partitionValues)` functions are called.
       1. `initialize` calls the initialize function of the super class `SpecificParquetRecordReaderBase`. Here, the file schema is read, requested schema is inferred, and a `reader` of type `ParquetFileReader` is allocated in the base class. By the end of the `SpecificParquetRecordReaderBase.initialize(...)` we know how many rows are there in the `InputFileSplit`. This is stored in the `totalRowCount` variable. 
-      2. 
+      2. `initBatch` mainly allocates `ColumnarBatch`. The key parameter for this class are This is an interesting class. More on this later.  
+  4. Implementation of the `RecordReader` interface in `VectorizedParquetRecordReader` demands more attention, because it what what is called when the iterator wrapper from the step 2 is consumed (where?, we tell later). Upon calling `nextKeyValue()`, the function first calls `resultBatch` (which becomes no-op, if columnarBatch is already initialized, which it is, see step 3.ii), and then to `nextBatch()`. Remember, we always operate in the batch mode (`returnColumnarBatch` is set to true). The `nextBatch` function fills (how? we tell later) `columnarBatch` with data and this variable is returned in `getCurrentValue` function. `getCurrentKey` always returns `null` and is implemented in the base class of `SpecificParquetRecordReaderBase`. 
 
+
+So, now we know what variable is returned in the iterator. Now from here there are two directions. We first describe how `ColumnarBatch` is filled with the parquet data. And then we describe who consumes the mysterious iterator that is generated in the beginning, where `ColumnarBatch` is returned and what happens with it?
+
+**How and where `ColumnarBatch` is filled?** In the `VectorizedParquetRecordReader.nextBatch()` function, if it has not read all the rows, it calls `checkEndOfRowGroup()` function. `checkEndOfRowGroup` function then reads a `rowGroup`(? in parquet class), and then allocates a `VectorizedColumnReader` object for each requested column in the `requestedSchema`. `VectorizedColumnReader` constructor takes a `ColumnDescriptor` (can be found in the schema) and a `PageReader` (can be found from the `rowGroup` (?)). Also `missingColumns` is a bitmap of missing columns. Then in the `nextBatch` function `readBatch(num, columnarBatch.column(i));` is called on all the `columnReaders` objects (essentially per column). So here in the `readBatch`, number of rows is passed and `ColumnVector` (stored in `ColumnarBatch`). So what is `ColumnVector`? 
+```java
+/** 
+ * This class represents a column of values and provides the main APIs to access the data
+ * values. It supports all the types and contains get/put APIs as well as their batched versions.
+ * The batched versions are preferable whenever possible.
+ * ...
+*/
+public abstract class ColumnVector implements AutoCloseable
+```
+
+
+**How and where the Scala[ColumnBatch] iterator is consumed?** 
 
 ### What are Spark's config for parquet files 
 https://github.com/animeshtrivedi/notes/wiki/Parquet
