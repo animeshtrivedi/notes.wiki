@@ -11,19 +11,79 @@
 
 So, now we know what variable is returned in the iterator. Now from here there are two directions. We first describe how `ColumnarBatch` is filled with the parquet data. And then we describe who consumes the mysterious iterator that is generated in the beginning, where `ColumnarBatch` is returned and what happens with it?
 
-**How and where `ColumnarBatch` is filled?** In the `VectorizedParquetRecordReader.nextBatch()` function, if it has not read all the rows, it calls `checkEndOfRowGroup()` function. `checkEndOfRowGroup` function then reads a `rowGroup`(? in parquet class), and then allocates a `VectorizedColumnReader` object for each requested column in the `requestedSchema`. `VectorizedColumnReader` constructor takes a `ColumnDescriptor` (can be found in the schema) and a `PageReader` (can be found from the `rowGroup` (?)). Also `missingColumns` is a bitmap of missing columns. Then in the `nextBatch` function `readBatch(num, columnarBatch.column(i));` is called on all the `columnReaders` objects (essentially per column). So here in the `readBatch`, number of rows is passed and `ColumnVector` (stored in `ColumnarBatch`). So what is `ColumnVector`? 
+**How and where `ColumnarBatch` is filled?** In the `VectorizedParquetRecordReader.nextBatch()` function, if it has not read all the rows, it calls `checkEndOfRowGroup()` function. `checkEndOfRowGroup` function then reads a `rowGroup`(? in parquet class), and then allocates a `VectorizedColumnReader` object for each requested column in the `requestedSchema`. `VectorizedColumnReader` constructor takes a `ColumnDescriptor` (can be found in the schema) and a `PageReader` (can be found from the `rowGroup` (?)). Also `missingColumns` is a bitmap of missing columns. Then in the `nextBatch` function `readBatch(num, columnarBatch.column(i));` is called on all the `VectorizedColumnReader` objects allocated before in the `checkEndOfRowGroup` function (essentially per column). So here in the `readBatch`, number of rows is passed and `ColumnVector` (stored in `ColumnarBatch`). So what is `ColumnVector`? We can think of this as an array of types, index by the rowId. 
 ```java
 /** 
- * This class represents a column of values and provides the main APIs to access the data
- * values. It supports all the types and contains get/put APIs as well as their batched versions.
- * The batched versions are preferable whenever possible.
+ * This class represents a column of values and provides the main APIs 
+ * to access the data values. It supports all the types and contains 
+ * get/put APIs as well as their batched versions. The batched versions 
+ * are preferable whenever possible.
  * ...
 */
 public abstract class ColumnVector implements AutoCloseable
 ```
+Anyways, coming back to the point. The raw data is stored in the `ColumnVector`, which themselves are stored in a `ColumnBatch` object. `ColumnVector` is what is passed as the storage space in the `readBatch` function. Now inside the `readBatch` function, it first calls `readPage()` function which see which version of the parquet file we are reading (`v1` or `v2`, I don't know the difference), and then initializes a bunch of objects, namely, `defColumn:VectorizedRleValuesReader`, `repetitionLevelColumn:ValuesReaderIntIterator`, `definitionLevelColumn:ValuesReaderIntIterator`, and `dataColumn:VectorizedRleValuesReader`. Out of these variables `ValuesReaderIntIterator` is from `parquet-mr`, and `VectorizedRleValuesReader` from spark. From here on, I don't completely understand. There are bunch of `read[Type]Batch()` functions which are called, which 
+in turn call `defColumn.read[Type]s()` functions. In these functions on `VectorizedRleValuesReader`, data is read, de-coded (perhaps from RLE) and then inserted into `ColumnVector` which is passed here. So much so for this. 
 
+**How and where the Scala[ColumnBatch] iterator is consumed?** Now the second part. The iterator returns two different types based on if reader is in the batch mode or not. The code looks something like this: 
+```java
+@Override
+  public Object getCurrentValue() throws IOException, InterruptedException {
+    if (returnColumnarBatch) return columnarBatch;
+    return columnarBatch.getRow(batchIdx - 1);
+  }
+```
+`columnarBatch` is of type `ColumnarBatch` and `columnarBatch.getRow` returns a nested class of type `ColumnarBatch.Row`. Anyways coming back to the point, we are tracking the batch mode. Hence, the value the iterator returns is of type `ColumnarBatch`. This iterator is *somehow* passed to the wholestage code 
+generation. The code that consumes the iterator and materializes `UnsafeRow` is [here](https://github.com/animeshtrivedi/notes/wiki/Codegen-examples#an-example-of-parquet-datascanexec-i-am-guessing). So what is happening here? In the `scan_nextBatch` function we read the new value of the the `ColumnarBatch` by calling `next()`. Then we acquire `ColumnVector`s objects (see `scan_colInstance0` and `scan_colInstance1` variables). `ColumnarBatch` tells how many rows it has `numRows()`, and it just calls `ColumnVector` objects with `get[Type](rowId:Int)` to get the final value. 
 
-**How and where the Scala[ColumnBatch] iterator is consumed?** 
+These materialized values are then represented as `UnsafeRow` with the help of `BufferHolder` and `UnsafeRowWriter` objects, allocated as 
+```java
+/* 035 */     scan_result = new UnsafeRow(2);
+/* 036 */     this.scan_holder = new org.apache.spark.sql.catalyst.expressions.codegen.BufferHolder(scan_result, 32);
+/* 037 */     this.scan_rowWriter = new org.apache.spark.sql.catalyst.expressions.codegen.UnsafeRowWriter(scan_holder, 2);
+```
+From here on, I am not sure who consumes this `org.apache.spark.sql.execution.BufferedRowIterator` (the parent class) iterator. There is some hint here, in the `WholeStageCodegenExec` class 
+```java
+val rdds = child.asInstanceOf[CodegenSupport].inputRDDs()
+assert(rdds.size <= 2, "Up to two input RDDs can be supported")
+if (rdds.length == 1) {
+      rdds.head.mapPartitionsWithIndex { (index, iter) =>
+        val clazz = CodeGenerator.compile(cleanedSource)
+        val buffer = clazz.generate(references).asInstanceOf[BufferedRowIterator]
+        buffer.init(index, Array(iter))
+        new Iterator[InternalRow] {
+          override def hasNext: Boolean = {
+            val v = buffer.hasNext
+            if (!v) durationMs += buffer.durationMs()
+            v
+          }
+          override def next: InternalRow = buffer.next()
+        }
+      }
+    }
+```
+
+If I have to speculate this I would say that `rdd` is already laid out by the operators that implement them. For example, in `FileSourceScanExec` which implements `DataSourceScanExec` (which is a trait), 
+```java
+private lazy val inputRDD: RDD[InternalRow] = {
+    val readFile: (PartitionedFile) => Iterator[InternalRow] =
+      relation.fileFormat.buildReaderWithPartitionValues(
+        sparkSession = relation.sparkSession,
+        dataSchema = relation.dataSchema,
+        partitionSchema = relation.partitionSchema,
+        requiredSchema = outputSchema,
+        filters = dataFilters,
+        options = relation.options,
+        hadoopConf = relation.sparkSession.sessionState.newHadoopConfWithOptions(relation.options))
+
+    relation.bucketSpec match {
+      case Some(bucketing) if relation.sparkSession.sessionState.conf.bucketingEnabled =>
+        createBucketedReadRDD(bucketing, readFile, selectedPartitions, relation)
+      case _ =>
+        createNonBucketedReadRDD(readFile, selectedPartitions, relation)
+    }
+  }
+```
 
 ### What are Spark's config for parquet files 
 https://github.com/animeshtrivedi/notes/wiki/Parquet
