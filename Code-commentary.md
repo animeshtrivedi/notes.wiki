@@ -47,3 +47,10 @@ public class VectorizedParquetRecordReader extends SpecificParquetRecordReaderBa
    */
   private static final MemoryMode DEFAULT_MEMORY_MODE = MemoryMode.ON_HEAP;
 ```
+
+### Hard-coded batch size in `ColumnarBatch` class 
+This variable determines how many rows are read as a batch. It is hard-coded to 4096. Why? Who knows. 4096 is a nice number ;) 
+```java
+public final class ColumnarBatch {
+  private static final int DEFAULT_BATCH_SIZE = 4 * 1024;
+```
