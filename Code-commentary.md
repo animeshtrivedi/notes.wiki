@@ -37,3 +37,13 @@ Broadcast (once open) and shuffle implementations should get up-calls from the E
 
 ### Mixed usage of Java/Kryo serialization 
 Example broadcast variable. The data might be serialized by Kryo(not sure!) but the Broadcast class variable is transmitted using Java serializer. 
+
+
+### Hard-coded on/off heap locations when reading parquet files
+```java
+public class VectorizedParquetRecordReader extends SpecificParquetRecordReaderBase<Object> {
+  /**
+   * The default config on whether columnarBatch should be offheap.
+   */
+  private static final MemoryMode DEFAULT_MEMORY_MODE = MemoryMode.ON_HEAP;
+```
