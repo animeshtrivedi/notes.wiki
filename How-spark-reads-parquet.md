@@ -194,3 +194,7 @@ https://github.com/apache/spark/blob/master/sql/core/src/test/scala/org/apache/s
 /* 090 */   }
 /* 091 */ }
 ```
+### Some useful links
+
+http://www.slideshare.net/RyanBlue3/parquet-performance-tuning-the-missing-guide
+https://www.slideshare.net/cloudera/hadoop-summit-36479635
