@@ -1,3 +1,6 @@
+### Links 
+https://www.alexkras.com/getting-started-with-git/
+
 #### How to delete commits 
 
 delete remote commits 
