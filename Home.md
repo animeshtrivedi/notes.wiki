@@ -18,3 +18,5 @@
 [[crail]]
 
 [[maven]]
+
+[[scala]]
