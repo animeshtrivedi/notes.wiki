@@ -1,7 +1,6 @@
 [[jvm-performance]]
 
-### Java profiling tools 
-https://github.com/jvm-profiling-tools
+[[outside-jvm-tools]]
 
 ### Maven ranting 
 https://www.reddit.com/r/programming/comments/1ns6ae/maven_is_broken_by_design/
