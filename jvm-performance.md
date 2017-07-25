@@ -1,0 +1,15 @@
+## Details of JVM specific performance/debugging setting 
+
+### Oracle JVM tools 
+https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/toc.html
+
+#### `jcmd` utility 
+
+https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/tooldescr006.html
+
+
+### `XX:CompileThreshold` 
+This makes JVM to compile the class at certain access frequency. 1 means the first time. 
+`-XX:CompileThreshold=1`
+
+https://stackoverflow.com/questions/1481853/technique-or-utility-to-minimize-java-warm-up-time
