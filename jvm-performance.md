@@ -7,8 +7,11 @@ https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/toc.html
 
 https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/tooldescr006.html
 
+### JVM options 
 
-### `XX:CompileThreshold` 
+http://www.oracle.com/technetwork/articles/java/vmoptions-jsp-140102.html
+
+#### `XX:CompileThreshold` 
 This makes JVM to compile the class at certain access frequency. 1 means the first time. 
 `-XX:CompileThreshold=1`
 
