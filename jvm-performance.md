@@ -13,3 +13,6 @@ This makes JVM to compile the class at certain access frequency. 1 means the fir
 `-XX:CompileThreshold=1`
 
 https://stackoverflow.com/questions/1481853/technique-or-utility-to-minimize-java-warm-up-time
+
+### JMH tutorials 
+[[java-jmh]]
