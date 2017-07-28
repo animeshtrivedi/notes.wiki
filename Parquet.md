@@ -3,6 +3,10 @@ Parquet-77 allows ByteBuffer in the code read path.
 
 https://issues.apache.org/jira/browse/PARQUET-77
 
+#### Explaining Parquet 
+
+https://blog.twitter.com/engineering/en_us/a/2013/dremel-made-simple-with-parquet.html
+
 #### Simple java program read log 
 [[java-parquet-read-log]]
 
