@@ -10,6 +10,8 @@ This page contains atr's notes about Spark SQL performance investigation.
 
 [[Sorting-on-strings]]
 
+[[Notes-on-the-Code]]
+
 ## Notes
 [[Howto-DataSets]]
 
