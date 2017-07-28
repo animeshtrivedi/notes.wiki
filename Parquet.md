@@ -1,3 +1,8 @@
+#### Parquet code commentary 
+Parquet-77 allows ByteBuffer in the code read path. 
+
+https://issues.apache.org/jira/browse/PARQUET-77
+
 #### Simple java program read log 
 [[java-parquet-read-log]]
 
