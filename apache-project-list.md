@@ -1,3 +1,8 @@
+### Tez 
+https://tez.apache.org/
+
+The Apache Tez™ project is aimed at building an application framework which allows for a complex directed-acyclic-graph of tasks for processing data. It is currently built atop Apache Hadoop YARN. By allowing projects like Apache Hive and Apache Pig to run a complex DAG of tasks, Tez can be used to process data, that earlier took multiple MR jobs, now in a single Tez job as shown below.
+
 ### Impala 
 https://impala.apache.org/
 
