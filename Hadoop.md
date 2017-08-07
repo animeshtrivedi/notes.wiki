@@ -1,6 +1,13 @@
-## Misc. notes about Hadoop 
+### DISCARDABLE MEMORY AND MATERIALIZED QUERIES
+https://hortonworks.com/blog/dmmq/
 
-### How to see block distribution 
+### DISCARDABLE DISTRIBUTED MEMORY: SUPPORTING MEMORY STORAGE IN HDFS
+https://hortonworks.com/blog/ddm/
+
+
+### Misc. notes about Hadoop 
+
+#### How to see block distribution 
 
 In crail 
 
