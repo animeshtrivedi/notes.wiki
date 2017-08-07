@@ -1,3 +1,10 @@
+### Kudu 
+https://kudu.apache.org/
+
+Kudu is a columnar storage manager developed for the Apache Hadoop platform. Kudu shares the common technical properties of Hadoop ecosystem applications: it runs on commodity hardware, is horizontally scalable, and supports highly available operation.
+
+Kudu integration with Spark: http://kudu.apache.org/docs/developing.html#_kudu_integration_with_spark
+
 ### Thrift 
 
 http://thrift.apache.org/
