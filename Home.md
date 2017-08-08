@@ -28,3 +28,5 @@
 [[Discussions-on-internet]]
 
 [[bookmarks]]
+
+[[blogs]]
