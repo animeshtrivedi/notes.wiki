@@ -1,4 +1,11 @@
 ### Bash Specific 
+#### Restricting CPU utilization of a process 
+http://blog.scoutapp.com/articles/2014/11/04/restricting-process-cpu-usage-using-nice-cpulimit-and-cgroups
+```bash
+cpulimit -l 50 -p 1234
+```
+
+
 #### How to check if a directory exists 
 https://stackoverflow.com/questions/59838/check-if-a-directory-exists-in-a-shell-script
 
