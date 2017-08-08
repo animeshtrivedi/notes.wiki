@@ -29,3 +29,5 @@
 [Discussions-on-internet](https://github.com/animeshtrivedi/notes/wiki/Discussions-on-internet)
 
 [Bookmarks](https://github.com/animeshtrivedi/notes/wiki/bookmarks)
+
+[blogs](https://github.com/animeshtrivedi/notes/wiki/blogs) 
