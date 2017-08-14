@@ -277,6 +277,11 @@ interface.
 ```
 ./bin/hadoop jar /home/demo/parquet-tools-1.8.2.jar schema --debug /f1.parquet
 ```
+`parquet-tools-1.8.2.jar`  is here : https://github.com/animeshtrivedi/utilities/tree/master/parquet
+documentation about various stuff is : https://github.com/apache/parquet-mr/tree/master/parquet-tools
+https://github.com/Parquet/parquet-mr/tree/master/parquet-tools
+
+
 I am trying to run this on crail...
 
 so this also works, even with crail and fully qualified names on crail/hdfs namespaces, 
