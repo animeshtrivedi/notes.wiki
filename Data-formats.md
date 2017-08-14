@@ -1,3 +1,29 @@
+## Performance comparison of different file formats and storage engines in the Apache Hadoop ecosystem
+https://blog.cloudera.com/blog/2017/02/performance-comparing-of-different-file-formats-and-storage-engines-in-hadoop-file-system/
+
+## Benchmarking Apache Parquet: The Allstate Experience
+http://blog.cloudera.com/blog/2016/04/benchmarking-apache-parquet-the-allstate-experience/
+
+## how to choose a data format 
+https://www.svds.com/how-to-choose-a-data-format/
+
+## File Format Benchmarks - Avro, JSON, ORC, & Parquet
+(Munich presentation) 
+
+https://www.slideshare.net/oom65/file-format-benchmarks-avro-json-orc-parquet
+
+## Parquet vs Avro Format
+http://kitesdk.org/docs/1.1.0/Parquet-vs-Avro-Format.html
+
+Avro is a row-based storage format for Hadoop.
+
+Parquet is a column-based storage format for Hadoop.
+
+If your use case typically scans or retrieves all of the fields in a row in each query, Avro is usually the best choice.
+
+If your dataset has many columns, and your use case typically involves working with a subset of those columns rather than entire records, Parquet is optimized for that kind of work.
+
+
 ## Schema evolution in Avro, Protocol Buffers and Thrift
 https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html
 
