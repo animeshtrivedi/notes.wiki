@@ -30,3 +30,5 @@
 [[bookmarks]]
 
 [[blogs]]
+
+[[latex]]
