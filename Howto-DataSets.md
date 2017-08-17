@@ -5,3 +5,23 @@ val dfRenamed = df.toDF(newNames: _*)
 ```
 
 ref: http://stackoverflow.com/questions/35592917/renaming-column-names-of-a-data-frame-in-spark-scala
+
+### How to add a new column with index in a range from [0, n -1]
+
+```scala
+import spark.implicits._
+import org.apache.spark.sql._
+import org.apache.spark.sql.types._
+
+// your input data set 
+val input = spark.read.parquet("/sql/data1.pq") 
+// your input data set with zip index 
+val inputWithZipIndex = input.rdd.zipWithIndex
+// now we need to convert it back to a Dataframe[Row], currently it is in Tuple2(T, Long). And while doing so, we can add a separate column with the zip index and new schema 
+// new schema = old schema + a new column 
+val newSchema = StructType(input.schema.fields :+ StructField("myIndex", LongType, false))
+val inputRowRdd = inputWithZipIndex.map{case (row, zipIndex) => Row.fromSeq(row.toSeq :+ zipIndex)}
+// now we convert the RDD back to a dataframe 
+val inputWithIndex = spark.createDataFrame(inputRowRdd, newSchema) 
+// now at this point we have a data set with a new column named "myIndex" which goes from [0, elements_in_rdd - 1] 
+```
