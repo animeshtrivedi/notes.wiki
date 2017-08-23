@@ -32,3 +32,5 @@
 [[blogs]]
 
 [[latex]]
+
+[[bash]]
