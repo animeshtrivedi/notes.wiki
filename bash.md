@@ -9,6 +9,7 @@
 if [[ ! $id ]]; 
     echo "$id is empty"
 fi
+```
 
 #### Reading a file line by line 
 ```bash
@@ -17,3 +18,14 @@ while IFS='' read -r line || [[ -n "$line" ]]; do
 done < "$1"
 ```
 https://stackoverflow.com/questions/10929453/read-a-file-line-by-line-assigning-the-value-to-a-variable
+
+#### Looping in bash 
+```bash 
+#!/bin/bash
+# Tested using bash version 4.1.5
+for ((i=1;i<=100;i++));
+do
+# your-unix-command-here
+echo $i
+done
+```
