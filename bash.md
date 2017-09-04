@@ -29,3 +29,12 @@ do
 echo $i
 done
 ```
+
+#### Directory enum in bash 
+you can replace * with some pattern matching 
+```bash 
+for entry in "$search_dir"/*
+do
+  echo "$entry"
+done
+```
