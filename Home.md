@@ -3,6 +3,8 @@
 
 [[Hadoop]]
 
+[[Alluxio]]
+
 [[General Big Data]]
 
 [[Data-formats]]
