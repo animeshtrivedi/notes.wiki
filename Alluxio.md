@@ -73,7 +73,10 @@ and go to a worker to start it by hand as
 ```bash 
 ./bin/alluxio-start.sh -w worker NoMount
 ```
-I have it on NoMount as the `/mnt/tmpfs` is already mounted. Once these processes are up (that is they did not quit unexpectedly), check the logs and copy some local file for some sanity tests. When all seems normal then you can start the whole cluster as 
+I have it on NoMount as the `/mnt/tmpfs` is already mounted. Once these processes are up (that is they did not quit unexpectedly), check the logs and copy some local file for some sanity tests. 
+
+### Running the cluster 
+When all seems normal then you can start the whole cluster as 
 ```bash 
 ./bin/alluxio-start.sh master 
 ./bin/alluxio-start.sh workers NoMount
@@ -89,3 +92,52 @@ The following files may be corrupted:
 \
 ```
 As far as I can tell all seems fine. So I am ignoring this error for now. 
+
+### Using it in Spark 
+There are a few changes to use alluxio with Spark. First you need to tell `core-site.xml` about alluxio. My hadoop `core-site.xml` now contains crail and alluxio details as 
+```bash
+$cat core-site.xml
+<configuration>
+  <property>
+    <name>fs.defaultFS</name>
+    <value>hdfs://flex11-40g0:9000</value>
+  </property>
+  <property>
+    <name>io.file.buffer.size</name>
+    <value>1048576</value>
+  </property>
+  <property>
+    <name>hadoop.tmp.dir</name>
+    <value>/mnt/tmpfs/tmp</value>
+  </property>
+
+  <property>
+   <name>fs.crail.impl</name>
+   <value>com.ibm.crail.hdfs.CrailHadoopFileSystem</value>
+  </property>
+  <property>
+    <name>fs.AbstractFileSystem.crail.impl</name>
+    <value>com.ibm.crail.hdfs.CrailHDFS</value>
+  </property>
+
+  <property>
+    <name>fs.alluxio.impl</name>
+    <value>alluxio.hadoop.FileSystem</value>
+    <description>The Alluxio FileSystem (Hadoop 1.x and 2.x)</description>
+  </property>
+  <property>
+    <name>fs.AbstractFileSystem.alluxio.impl</name>
+    <value>alluxio.hadoop.AlluxioFileSystem</value>
+    <description>The Alluxio AbstractFileSystem (Hadoop 2.x)</description>
+  </property>
+</configuration>
+```
+
+and then you have to copy the jar file into Spark class path. I have extra-jars path set so I copied the file there. 
+
+```bash
+cp ~/alluxio/client/default/alluxio-1.5.0-default-client.jar ./extra-jars/
+```
+or for more details follow these instructions: http://www.alluxio.org/docs/master/en/Debugging-Guide.html#usage-faq
+
+That should be all. 
