@@ -4,6 +4,28 @@ val newNames = Seq("id", "x1", "x2", "x3")
 val dfRenamed = df.toDF(newNames: _*)
 ```
 
+How to make alias for an specific column 
+
+```bash 
+df.select($"_1".alias("x1"))
+```
+For multiple columns 
+```
+val lookup = Map("_1" -> "foo", "_3" -> "bar")
+df.select(df.columns.map(c => col(c).as(lookup.getOrElse(c, c))): _*)
+```
+
+or `withColumnRenamed:`
+
+```bash
+df.withColumnRenamed("_1", "x1")
+```
+
+which use with `foldLeft` to rename multiple columns:
+```bash
+lookup.foldLeft(df)((acc, ca) => acc.withColumnRenamed(ca._1, ca._2))
+```
+
 ref: http://stackoverflow.com/questions/35592917/renaming-column-names-of-a-data-frame-in-spark-scala
 
 ### How to add a new column with index in a range from [0, n -1]
