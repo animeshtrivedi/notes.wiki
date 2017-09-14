@@ -1,7 +1,7 @@
 #### Reset a hung ssh session 
 ```bash
 ~.
-~
+```
 https://www.cyberciti.biz/faq/openssh-linux-unix-osx-kill-hung-ssh-session/
 
 #### Redirect stderr (2) to stdout (1) or vice-versa
