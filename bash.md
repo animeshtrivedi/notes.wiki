@@ -44,3 +44,6 @@ do
   echo "$entry"
 done
 ```
+
+#### Who invoked sudo 
+https://stackoverflow.com/questions/3522341/identify-user-in-a-bash-script-called-by-sudo
