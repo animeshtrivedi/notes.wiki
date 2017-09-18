@@ -47,3 +47,14 @@ done
 
 #### Who invoked sudo 
 https://stackoverflow.com/questions/3522341/identify-user-in-a-bash-script-called-by-sudo
+
+#### Checking if have sudo access 
+```bash 
+#!/bin/bash
+if [[ $EUID -ne 0 ]]; then
+   echo "This script must be run as root" 
+   exit 1
+fi
+```
+
+https://askubuntu.com/questions/15853/how-can-a-script-check-if-its-being-run-as-root
