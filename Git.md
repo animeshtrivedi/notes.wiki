@@ -79,7 +79,12 @@ http://stackoverflow.com/questions/2765421/how-to-push-a-new-local-branch-to-a-r
 ```
 $ git clone will give you the whole repository.
 ```
-After the clone, you can list the tags with $ git tag -l and then checkout a specific tag:
+After the clone, you can list the tags with 
+```bash 
+$ git tag -l
+``` 
+
+and then checkout a specific tag:
 
 ```
 $ git checkout tags/<tag_name>
