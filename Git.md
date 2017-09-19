@@ -117,6 +117,13 @@ $ git cherry-pick commitID
 ```
 FYI: http://stackoverflow.com/questions/881092/how-to-merge-a-specific-commit-in-git
 
+and if you want to revert is then (to undo your last commit)
+```bash 
+git reset --hard HEAD~
+```
+https://stackoverflow.com/questions/30986376/how-to-undo-a-successful-git-cherry-pick
+
+
 #### Make a new remote branch with the same name as tag/or other remote branch 
 if you checkout a local branch with certain tag or a name as another remote branch, and you try to push it another remote server then you get 
 ```
