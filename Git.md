@@ -75,11 +75,10 @@ git push -u origin <branch>
 http://stackoverflow.com/questions/2765421/how-to-push-a-new-local-branch-to-a-remote-git-repository-and-track-it-too
 
 #### Checking out specific branch and tags 
-
 ```
-$ git clone will give you the whole repository.
+$ git clone 
 ```
-After the clone, you can list the tags with 
+will give you the whole repository. After the clone, you can list the tags with 
 ```bash 
 $ git tag -l
 ``` 
@@ -92,6 +91,16 @@ Even better, checkout and create a branch (otherwise you will be on a branch nam
 
 ```bash
 $ git checkout tags/<tag_name> -b <branch_name>
+```
+When a local branch has the same name as a tag, it crates a conflict. So when you checkout a tag as a branch and push it to another git repo you get 
+```bash
+$ git push -u origin XXX
+error: src refspec XXX matches more than one.
+error: failed to push some refs to 'git@XXX.git'
+```
+To remedy this, one can refer to a branch as `refs/heads/XXX` and the tag as `refs/tags/XXX`. This removes the ambiguity. Then one can push as 
+```bash 
+$ git push -u origin refs/heads/XXX
 ```
 When updating an already cloned git, you need to fetch tags explicitly as 
 
