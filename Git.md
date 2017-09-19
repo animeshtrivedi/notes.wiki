@@ -83,18 +83,22 @@ After the clone, you can list the tags with
 ```bash 
 $ git tag -l
 ``` 
-
 and then checkout a specific tag:
-
 ```
 $ git checkout tags/<tag_name>
 ```
 
 Even better, checkout and create a branch (otherwise you will be on a branch named after the revision number of tag):
 
-```
+```bash
 $ git checkout tags/<tag_name> -b <branch_name>
 ```
+When updating an already cloned git, you need to fetch tags explicitly as 
+
+```bash 
+$ git fetch --tags repo branch
+```
+https://stackoverflow.com/questions/1204190/does-git-fetch-tags-include-git-fetch
 
 #### Moving changes between branches 
 
