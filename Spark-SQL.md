@@ -48,3 +48,5 @@ This page contains atr's notes about Spark SQL performance investigation.
 [[Performance]]
 
 [[Code-commentary]]
+
+[[Spark-config-parameters]]
