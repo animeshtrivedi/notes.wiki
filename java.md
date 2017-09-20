@@ -4,6 +4,13 @@
 
 [[bash-scripts]]
 
+### How to trigger GC from outside 
+```
+jcmd <pid> GC.run
+```
+https://stackoverflow.com/questions/3523837/how-do-you-force-garbage-collection-from-the-shell
+https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/tooldescr006.html
+
 ### Maven ranting 
 https://www.reddit.com/r/programming/comments/1ns6ae/maven_is_broken_by_design/
 https://johlrogge.wordpress.com/2010/12/14/why-i-dont-like-maven/
