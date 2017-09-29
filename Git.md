@@ -1,6 +1,20 @@
 ### Links 
 https://www.alexkras.com/getting-started-with-git/
 
+#### How to revert commits with history 
+The last commit 
+```
+git revert HEAD
+```
+https://stackoverflow.com/questions/12305668/how-to-delete-commit-that-is-pushed-to-the-remote-repository
+
+Last multiple commits
+```
+$ git revert --no-commit B..HEAD  
+$ git commit -m 'message'
+```
+https://stackoverflow.com/questions/1463340/revert-multiple-git-commits
+
 #### How to delete commits 
 
 delete remote commits 
