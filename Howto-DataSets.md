@@ -4,7 +4,7 @@ val newNames = Seq("id", "x1", "x2", "x3")
 val dfRenamed = df.toDF(newNames: _*)
 ```
 
-How to make alias for an specific column 
+### How to make alias for an specific column 
 
 ```bash 
 df.select($"_1".alias("x1"))
@@ -47,3 +47,14 @@ val inputRowRdd = inputWithZipIndex.map{case (row, zipIndex) => Row.fromSeq(row.
 val inputWithIndex = spark.createDataFrame(inputRowRdd, newSchema) 
 // now at this point we have a data set with a new column named "myIndex" which goes from [0, elements_in_rdd - 1] 
 ```
+
+### How to check is a DS is cached or not
+```
+scala> :type q2
+org.apache.spark.sql.Dataset[org.apache.spark.sql.Row]
+
+val cache = spark.sharedState.cacheManager
+scala> cache.lookupCachedData(q2.queryExecution.logical).isDefined
+res0: Boolean = false
+```
+https://jaceklaskowski.gitbooks.io/mastering-apache-spark/spark-sql-caching.html
