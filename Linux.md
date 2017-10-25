@@ -2,3 +2,204 @@
 ```bash
 cat /sys/class/net/[NIC]/device/numa_node
 ```
+
+### Set a device IRQ affinity
+```
+sudo /usr/sbin/set_irq_affinity_cpulist.sh 8 enp134s0f1
+```
+
+
+#### Bash history of TCP tuning 
+```
+sudo /usr/sbin/set_irq_affinity_cpulist.sh 8 enp134s0f1
+top
+sudo /usr/sbin/set_irq_affinity_cpulist.sh 16 enp134s0f1
+sudo /usr/sbin/set_irq_affinity_cpulist.sh 15 enp134s0f1
+cd src/
+s
+ls
+sudo ./a.out 
+cd zrl/netperf/
+ll
+./src/netserver -D 
+cat ~/crail-deployment/crail/bin/crail
+cat ~/crail-deployment/crail/bin/crail~
+numactl 
+numactl -N 1 -m 1 ./src/netserver -D 
+sudo cpufreq-set -r -g performance
+numactl -N 1 -m 1 ./src/netserver -D 
+./src/netserver -D 
+numactl -N 1 -m 1 ./src/netserver -D 
+numactl -C 8 -m 1 ./src/netserver -D 
+numactl -C 16 -m 1 ./src/netserver -D 
+numactl -C 15 -m 1 ./src/netserver -D 
+top
+sudo /usr/sbin/set_irq_affinity_cpulist.sh 8 enp134s0f1
+top
+sudo /usr/sbin/set_irq_affinity_cpulist.sh 16 enp134s0f1
+sudo /usr/sbin/set_irq_affinity_cpulist.sh 15 enp134s0f1
+cd src/
+s
+ls
+sudo ./a.out 
+htop
+ifstat -l
+cp ./backup/sysctl-100g.conf /etc/sysctl.conf 
+sudo cp ./backup/sysctl-100g.conf /etc/sysctl.conf  
+sudo sysctl -p 
+cd backup/
+sudo cp ./sysctl.conf /etc/sysctl.conf
+sudo sysctl -p 
+ifstat -l
+ifconfig 
+cd zrl/netperf/ ; 10.100.0.15
+ll
+./src/netperf -H 10.100.0.14 -t RDMA_READ_BW -- -m 4K 
+./src/netperf -H 10.100.0.14 -t RDMA_SEND_LAT 
+./src/netperf -H 10.100.0.14 -t RDMA_SEND_LAT -- -m 128
+./src/netperf -H 10.100.0.14 -t RDMA_SEND_LAT -- -m 128,128
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t RDMA_SEND_LAT -- -m 128,128
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t RDMA_READ_BW -- -m 128K -s 1 -i 1 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t RDMA_READ_BW -- -m 128K -s 1 -i 1 -h 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t RDMA_READ_BW -- -m 256K -s 1 -i 1 -P 1,1 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t RDMA_READ_BW -- -m 512K -s 1 -i 1 -P 1,1 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t RDMA_READ_BW -- -m 1M -s 1 -i 1 -P 1,1 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t RDMA_READ_BW -- -m 1M  -i 1 -P 1,1 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t RDMA_READ_BW -- -m 1M  -P 1,1 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 8M 
+ifconfig 
+vim README_STORAGE 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -s 128K -S 128K -- -m 8M 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -s 64K -S 64K -- -m 8M 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -s 64K -S 64K -h -- -m 8M 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -s 64K -S 64K -- -m 8M -h 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 8M -s 128K,128K -S 128K,128K 
+B=64K; numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 8M -s $B,$B -S $B,$B 
+B=32K; numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 8M -s $B,$B -S $B,$B 
+B=16K; numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 8M -s $B,$B -S $B,$B 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 8M 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 8M -S ,128K
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 8M -S ,64K
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 8M -S ,45K
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 8M -S ,43690
+cpufreq-set
+cat /proc/cpuinfo 
+cpufreq-set -r -g performance
+sudo cpufreq-set -r -g performance 
+cat /proc/cpuinfo 
+sudo cpufreq-set -r -g performance 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 8M
+watch -n 1 grep MHz /proc/cpuinfo
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 8M
+for ((i=1; i < 64; i*=2)); do echo $i; done ; numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M
+for ((i=1; i < ; i*=2)); do numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m "$i"M; done 
+iconv
+ifconfig 
+ethtool enp134s0f1
+ethtool -i enp134s0f1
+ethtool -a enp134s0f1
+ethtool -c enp134s0f1
+ethtool -k enp134s0f1
+for ((i=1; i < 64; i*=2)); do echo $i; done ; numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M -h 
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M -P 22221,22222 &&  numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M -P 22223,22224
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M -P 22221,22222 &  numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M -P 22223,22224
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M -P 22221,22222 &  numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M -P 22223,22224 & numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M -P 22225,22226
+./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M
+numactl -N 1 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M
+cat /sys/class/net/enp134s0f1/device/numa_node
+cat/sys/devices/system/node/node1/cpulist
+cat /sys/devices/system/node/node1/cpulist
+cat /sys/devices/system/node/node0/cpulist
+/usr/sbin/set_irq_affinity_cpulist.sh 8 ethN
+/usr/sbin/set_irq_affinity_cpulist.sh 
+/usr/sbin/set_irq_affinity_cpulist.sh 8 enp134s0f1 
+sudo /usr/sbin/set_irq_affinity_cpulist.sh 8 enp134s0f1  
+numactl 
+numactl -C 8 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M
+numactl -C 15 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -- -m 1M
+numactl -C 15 -m 1 ./src/netperf -H 10.100.0.14 -t TCP_STREAM -l 20 -- -m 1M
+w
+ifconfig 
+mlnx_tune
+sudo mlnx_tune 
+sudo mlnx_tune -h
+ls -l /home/jpf/test.c 
+cat  /home/jpf/test.c 
+sudo cp -r /home/jpf/Tools/i7z/ src/
+cd src/
+ll
+cd i7z/
+ll
+./i7z 
+sudo ./i7z  
+cd ..
+ll
+cp /home/jpf/test.c . 
+ll
+cpp test.c 
+man cpp
+gcc test.c 
+ll
+./a.out 
+sudo ./a.out  
+vim test.c 
+gcc test.c 
+./a.out 
+sudo ./a.out  
+sudo cpufreq-set -r -g
+sudo cpufreq-set -r -g performance 
+sudo cpufreq-set -r -g performance --min 3.8
+cat /proc/cpuinfo 
+sudo cpufreq-set -r -g performance --min 2.9GHz --max 2.9GHz 
+cat /proc/cpuinfo 
+vim ~/local/bin/watch-cpufreq.sh 
+chmod +x ~/local/bin/watch-cpufreq.sh 
+watch-cpufreq.sh 
+vim ~/local/bin/set-cpufreq.sh 
+chmod +x  ~/local/bin/set-cpufreq.sh 
+sudo cpufreq-set -r -g userspace --min 2.9GHz --max 2.9GHz 
+lsmod | grep pstate
+lsmod | grep gov
+lsmod | grep intel
+modinfo cpufreq_userspace
+modinfo intel_powerclamp 
+modinfo acpi-cpufreq
+cat /sys/devices/system/cpu/intel_pstate/no_turbo
+echo 1 cat /sys/devices/system/cpu/intel_pstate/no_turbo 
+echo 1 >  /sys/devices/system/cpu/intel_pstate/no_turbo 
+sudo echo 1 >  /sys/devices/system/cpu/intel_pstate/no_turbo  
+sudo su 
+watch-cpufreq.sh 
+cpupower freq-info
+cpupower frequency-info
+sudo cpupower frequency-info
+cat /proc/sys/net/core/rmem_max 
+cat /proc/sys/net/core/rmem_default 
+cat /proc/sys/net/ipv4/tcp_rmem 
+cat /proc/sys/net/ipv4/tcp_wmem 
+sysctl -p
+sudo sysctl -p 
+man sysctl
+lspci | grep Ethernet
+lspci -s 86:00.0 -vvv | grep PCIeGen
+lspci -s 86:00.0 -vvv 
+sudo lspci -s 86:00.0 -vvv  
+sudo lspci -s 86:00.0 -vvv  | grep PCIeGen
+sudo lspci -s 86:00.0 -vvv  | grep MaxReadReq
+cd src/i7z/
+sudo ./i7z 
+top
+sudo ./i7z 
+top
+sudo ./i7z 
+cd crail-deployment/spark
+ll
+jps -l 
+numactl 
+numactl -a
+numactl 
+numactl -s
+```
