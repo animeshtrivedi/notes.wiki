@@ -1,5 +1,12 @@
 ## Misc notes about spark and API 
 
+### What is the DecimalType size? 
+
+`override def defaultSize: Int = if (precision <= Decimal.MAX_LONG_DIGITS) 8 else 16`
+MAX_LONG_DIGITS is 18 
+So for Decimal(7,2) for store_sales, it is 8
+
+
 ### How to specify schema manually 
 You can specify the schema of a parquet file using:
 
