@@ -1,5 +1,7 @@
 ## Details of JVM specific performance/debugging setting 
 
+[[jvm-interpreter-issue]]
+
 ### Oracle JVM tools 
 https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/toc.html
 
