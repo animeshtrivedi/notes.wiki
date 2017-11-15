@@ -1,5 +1,12 @@
 ### Links 
 https://www.alexkras.com/getting-started-with-git/
+#### How to create and push tags for releases 
+```bash
+git tag <tagname>
+git push origin --tags # for all tags 
+git push origin <tagname> # for one tag
+```
+https://stackoverflow.com/questions/18216991/create-a-tag-in-github-repository
 
 #### How to revert commits with history 
 The last commit 
