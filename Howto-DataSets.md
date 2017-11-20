@@ -1,3 +1,8 @@
+### Filter out values 
+
+```bash
+scala> orc.filter(orc.col("ss_sold_date_sk").isNull).count
+```
 ### Sum of a column in a dataset 
 
 ```bash
