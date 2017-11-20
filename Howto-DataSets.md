@@ -1,4 +1,4 @@
-### Filter out values 
+### Filter out values or null condition
 
 ```bash
 scala> orc.filter(orc.col("ss_sold_date_sk").isNull).count
