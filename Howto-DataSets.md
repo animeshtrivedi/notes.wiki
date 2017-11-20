@@ -1,3 +1,9 @@
+### Sum of a column in a dataset 
+
+```bash
+scala> daatset.aggr(sum("col_name")).show
+```
+
 ### How to rename column in DS
 ```bash 
 val newNames = Seq("id", "x1", "x2", "x3")
