@@ -7,3 +7,20 @@
 https://stackoverflow.com/questions/22908662/difference-between-optionvalue-and-somevalue
 
 `Option(x)` is basically just saying `if (x != null) Some(x) else None`
+
+#### What is Scala lifting of partial functions 
+```
+scala> val pf: PartialFunction[Int, Boolean] = { case i if i > 0 => i % 2 == 0}
+pf: PartialFunction[Int,Boolean] = <function1>
+
+scala> pf.lift
+res1: Int => Option[Boolean] = <function1>
+
+scala> res1(-1)
+res2: Option[Boolean] = None
+
+scala> res1(1)
+res3: Option[Boolean] = Some(false)
+```
+https://stackoverflow.com/questions/17965059/what-is-lifting-in-scala
+
