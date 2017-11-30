@@ -1,3 +1,8 @@
+### Find min and max values 
+```bash
+scala>input.agg(min("value"), max("value")).show
+```
+https://stackoverflow.com/questions/43232363/get-min-and-max-from-a-specific-column-scala-spark-dataframe
 ### Filter out values or null condition
 
 ```bash
