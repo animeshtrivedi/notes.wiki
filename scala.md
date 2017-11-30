@@ -8,6 +8,8 @@ https://stackoverflow.com/questions/22908662/difference-between-optionvalue-and-
 
 `Option(x)` is basically just saying `if (x != null) Some(x) else None`
 
+In terms of defining the type used, always use Option[XYZ]. Some(x) and None are just used for the pattern matching to extract the value.
+
 #### What is Scala lifting of partial functions 
 ```
 scala> val pf: PartialFunction[Int, Boolean] = { case i if i > 0 => i % 2 == 0}
