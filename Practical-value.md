@@ -72,3 +72,6 @@ payload:  BINARY UNCOMPRESSED DO:0 FPO:440 SZ:104887/104887/1.00 VC:100 ENC:BIT_
     ----------------------------------------------------------------------------
     page 0:  DLE:RLE RLE:BIT_PACKED VLE:PLAIN ST:[no stats for this column] SZ:102807 VC:100
 ```
+
+https://db-blog.web.cern.ch/blog/luca-canali/2017-06-diving-spark-and-parquet-workloads-example
+This one shows how to use the CPP tool to show more information. 
