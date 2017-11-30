@@ -1,3 +1,5 @@
+[[Practical value]]
+
 #### Parquet code commentary 
 Parquet-77 allows ByteBuffer in the code read path. 
 
