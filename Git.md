@@ -1,5 +1,12 @@
 ### Links 
 https://www.alexkras.com/getting-started-with-git/
+
+#### How to remove a file that git was tracking 
+```bash
+git rm --cached _file_
+```
+https://stackoverflow.com/questions/1274057/how-to-make-git-forget-about-a-file-that-was-tracked-but-is-now-in-gitignore
+
 #### How to create and push tags for releases 
 ```bash
 git tag <tagname>
