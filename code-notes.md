@@ -1,3 +1,19 @@
+`Field` 
+```java
+/**
+ * ----------------------------------------------------------------------
+ * A field represents a named column in a record / row batch or child of a
+ * nested type.
+ *
+ * - children is only for nested Arrow arrays
+ * - For primitive types, children will have length 0
+ * - nullable should default to true in general
+ */
+public final class Field extends Table 
+```
+Field has details about the layout with content like : (BIT, DATA, OFFSET) etc. 
+*** 
+
 `ValueVector` : 
 ```java
 /**
