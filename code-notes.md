@@ -22,5 +22,7 @@ ArrowReader<T extends ReadChannel>
 implements DictionaryProvider, AutoCloseable 
 ```
 ***
+`VectorSchemaRoot` is where all the schema and buffering related objected are acquired. 
 
+***
 
