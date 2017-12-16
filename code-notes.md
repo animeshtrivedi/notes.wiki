@@ -17,7 +17,9 @@ public class ArrowBlock implements FBSerializable {
 `ArrowReader` is also a dictionary provider which is then implemented by `ArrowFileReader` and `ArrowStreamReader`
 
 ```java
-public abstract class ArrowReader<T extends ReadChannel> implements DictionaryProvider, AutoCloseable 
+public abstract class 
+ArrowReader<T extends ReadChannel> 
+implements DictionaryProvider, AutoCloseable 
 ```
 ***
 
