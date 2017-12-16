@@ -25,4 +25,13 @@ implements DictionaryProvider, AutoCloseable
 `VectorSchemaRoot` is where all the schema and buffering related objected are acquired. 
 
 ***
+Is the Row count is done block by block basis? Yes. `loadNextBatch` function in `ArrowReader` sets the `root.setRowCount(0);` to zero and then loads the next data set which I presume sets the row count. 
 
+```java
+public Boolean visit(ArrowRecordBatch message) {
+        try {
+          loader.load(message);
+```
+There is a `VectorLoader` class that loads "something" and sets the row count. 
+
+***
