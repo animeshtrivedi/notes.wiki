@@ -4,6 +4,17 @@
 
 [[bash-scripts]]
 
+### How to print hex 
+```java 
+public String firstX(int items){
+        StringBuilder sb = new StringBuilder();
+        for(int i = 0; i < items; i++) {
+            sb.append(String.format("0x%02x", this.arr[i])+ " ");
+        }
+        return sb.toString();
+    }
+```
+
 ### How to trigger GC from outside 
 ```
 jcmd <pid> GC.run
