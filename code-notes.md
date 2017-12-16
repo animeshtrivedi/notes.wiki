@@ -11,7 +11,7 @@
  */
 public final class Field extends Table 
 ```
-Field has details about the layout with content like : (BIT, DATA, OFFSET, LENGTH) etc. This by my understanding dictates how data is encoded and stored. For example, a not-nullable content will _NOT_ have BIT map or only variable length data sets like VARBINARY have OFFSET and LENGHT etc. 
+Field has details about the layout with content like : (BIT, DATA, OFFSET, LENGTH) etc. This by my understanding dictates how data is encoded and stored. For example, a not-nullable content will _NOT_ have BIT map or only variable length data sets like VARBINARY have OFFSET and LENGHT etc. The corresponding data locations are then can be acquired from the `FieldVector` class. 
 *** 
 
 `ValueVector` : 
