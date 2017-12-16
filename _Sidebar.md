@@ -14,6 +14,8 @@
 
 [Parquet](https://github.com/animeshtrivedi/notes/wiki/Parquet) 
 
+[Arrow](https://github.com/animeshtrivedi/notes/wiki/Arrow) 
+
 [Misc](https://github.com/animeshtrivedi/notes/wiki/Misc) 
 
 [Posts](https://github.com/animeshtrivedi/notes/wiki/posts)
