@@ -13,5 +13,12 @@ public class ArrowBlock implements FBSerializable {
   private final int metadataLength;
   private final long bodyLength;
 ```
+*** 
+`ArrowReader` is also a dictionary provider which is then implemented by `ArrowFileReader` and `ArrowStreamReader`
+
+```java
+public abstract class ArrowReader<T extends ReadChannel> implements DictionaryProvider, AutoCloseable 
+```
+***
 
 
