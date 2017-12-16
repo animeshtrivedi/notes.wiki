@@ -38,10 +38,14 @@ public interface FieldVector extends ValueVector
 ```
 *** 
 
-There are a bunch of Writers all coming down from 
+There are a bunch of Writers and Readers around 
 ```java
 public interface BaseWriter extends AutoCloseable, Positionable 
 ```
+```java
+public interface BaseReader extends Positionable
+```
+
 How do I use them? 
 ***
 
