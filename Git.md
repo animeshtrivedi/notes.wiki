@@ -1,7 +1,22 @@
 # https://github.com/git-tips/tips
+# http://ohshitgit.com/
 
 ### Links 
 https://www.alexkras.com/getting-started-with-git/
+
+#### Oh shit, I accidentally committed to the wrong branch!
+
+```bash
+# undo the last commit, but leave the changes available
+git reset HEAD~ --soft
+git stash
+# move to the correct branch
+git checkout name-of-the-correct-branch
+git stash pop
+git add . # or add individual files
+git commit -m "your message here"
+# now your changes are on the correct branch
+```
 
 #### How to remove a file that git was tracking 
 ```bash
