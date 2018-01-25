@@ -1,3 +1,5 @@
+#### Whenever you can, always prefer LENGTH over size() which is a function over Sequence. 
+
 #### How to increase the JVM heap size for a scala experiment 
 ```
  ./bin/scala  -J-Xmx128g
