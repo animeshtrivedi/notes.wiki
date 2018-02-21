@@ -4,6 +4,18 @@
 ### Links 
 https://www.alexkras.com/getting-started-with-git/
 
+#### Setting up email for 
+```
+git config user.email "atrivedi@apache.org"
+git config user.name "Animesh Trivedi"
+```
+
+#### Sign off 
+```
+git commit --amend --sign-off 
+git commit --sign-off 
+```
+
 #### Oh shit, I accidentally committed to the wrong branch!
 
 ```bash
