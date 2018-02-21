@@ -15,6 +15,22 @@ git config user.name "Animesh Trivedi"
 git commit --amend --signoff 
 git commit --signoff 
 ```
+https://stackoverflow.com/questions/1962094/what-is-the-sign-off-feature-in-git-for
+
+#### Setting up upstream 
+```
+git remote -v 
+git remote add upstream https://
+```
+
+and then 
+```
+git checkout master
+git fetch upstream
+git merge upstream
+```
+https://help.github.com/articles/syncing-a-fork/#platform-linux
+https://help.github.com/articles/configuring-a-remote-for-a-fork/
 
 #### Oh shit, I accidentally committed to the wrong branch!
 
