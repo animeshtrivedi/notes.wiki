@@ -12,8 +12,8 @@ git config user.name "Animesh Trivedi"
 
 #### Sign off 
 ```
-git commit --amend --sign-off 
-git commit --sign-off 
+git commit --amend --signoff 
+git commit --signoff 
 ```
 
 #### Oh shit, I accidentally committed to the wrong branch!
