@@ -65,6 +65,12 @@ git push origin :old-name new-name
 git push origin -u new-name
 ```
 
+#### How to recover a local deleted branch 
+```
+git branch branchName <sha1>
+```
+https://stackoverflow.com/questions/4025916/git-undo-local-branch-delete
+
 #### How to remove a file that git was tracking 
 ```bash
 git rm --cached _file_
