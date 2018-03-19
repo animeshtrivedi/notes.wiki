@@ -4,6 +4,13 @@
 ### Links 
 https://www.alexkras.com/getting-started-with-git/
 
+#### Commit diff 
+```bash 
+git show COMMIT
+git diff COMMIT^ COMMIT
+```
+https://stackoverflow.com/questions/17563726/how-to-see-the-changes-in-a-git-commit
+
 #### Setting up email for 
 ```
 git config user.email "atrivedi@apache.org"
