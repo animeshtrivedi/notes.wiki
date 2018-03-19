@@ -2,6 +2,8 @@
 This page contains atr's notes about Spark SQL performance investigation. 
 
 ## Themes
+[[Spark-context-cleaner]]
+
 [[How-spark-reads-parquet]]
 
 [[Parquet-io-performance]]
