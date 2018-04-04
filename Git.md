@@ -52,6 +52,11 @@ git add . # or add individual files
 git commit -m "your message here"
 # now your changes are on the correct branch
 ```
+#### Git selective commit 
+```bash
+git add -p [filename]
+```
+
 #### Renaming branches 
 https://multiplestates.wordpress.com/2015/02/05/rename-a-local-and-remote-branch-in-git/
 
