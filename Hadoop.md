@@ -14,7 +14,7 @@ HADOOP_OPTS="$HADOOP_OPTS $HADOOP_CLIENT_OPTS -Djava.library.path=$LD_LIBRARY_PA
 ```
 this is to start with. 
 
-Now we need to create a UNIX socket domain. I created on at `/var/lib/hadoop-hdfs/` and gave access to me user. Then in the `hdfs-site.xml` put these 
+Now we need to create a UNIX socket domain. I created a `folder` at `/var/lib/hadoop-hdfs/` and gave access to `me` user. And that was it. Then in the `hdfs-site.xml` put these 
 ```xml
 <configuration>
   <property>
