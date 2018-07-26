@@ -2,6 +2,9 @@
 This page contains atr's notes about Spark SQL performance investigation. 
 
 ## Themes
+[[Spark-JIRAs]]
+
+[[Upgrading-Albis-to-VectorAPI]]
 
 [[Spark-session]]
 
