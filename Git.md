@@ -56,7 +56,12 @@ git commit -m "your message here"
 ```bash
 git add -p [filename]
 ```
+#### pushing a local branch to a remote new repo 
+https://stackoverflow.com/questions/35736116/making-a-git-push-from-a-detached-head/35736137
 
+```bash
+git push -u new_remote_name local_branch:new_remote_branch
+```
 #### Renaming branches 
 https://multiplestates.wordpress.com/2015/02/05/rename-a-local-and-remote-branch-in-git/
 
