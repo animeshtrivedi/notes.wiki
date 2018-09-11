@@ -273,3 +273,6 @@ bar
   - the bottom half is from the commit that you are trying to merge in
 
 https://wincent.com/wiki/Understanding_Git_conflict_markers
+
+### Importing git with history and branches 
+https://help.github.com/articles/importing-a-git-repository-using-the-command-line/
