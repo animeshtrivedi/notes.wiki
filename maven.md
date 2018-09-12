@@ -9,3 +9,7 @@ mvn dependency:tree
 ```
 https://maven.apache.org/plugins/maven-dependency-plugin/examples/resolving-conflicts-using-the-dependency-tree.html
 
+### How to collect all the dependencies 
+`mvn dependency:copy-dependencies`
+
+
