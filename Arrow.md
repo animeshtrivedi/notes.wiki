@@ -7,6 +7,8 @@ My repo is : https://github.com/animeshtrivedi/ArrowExample
 [[code-notes]]
 
 ## Round 2 
+  * `io.netty.util.internal.PlatformDependent` is used to handle Unsafe transformations. 
+
 ### What is the difference between a `Field` and a `MinorType`?
 ### How values and bitmaps are encoded?
 `ValueVector.setInitialCapacity(int value)` this call sets the "value" buffer size, and "Validity" buffer size as value/8.0 - as shown in `BaseValueVector`
