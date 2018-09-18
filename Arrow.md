@@ -72,3 +72,6 @@ Number of arrow block are : 13 who sets these?
 	 arrow row count is 702149
 	 [0] totalRows: 18000399 || ints: 172712190 , long 18000399 , float4 0 , double 206280767 , binary 0 binarySize 0 || runtimeInNS 4545486155 , totalBytesProcessed 2485098088 , bandwidth 4.37 Gbps.
 ```
+
+### Best possible split size?
+`this.arrowVectorSchemaRoot.setRowCount` -> takes an integer, so that means I cannot save 100 billion rows in a single block. So how do I know what is the best possible split size? 
