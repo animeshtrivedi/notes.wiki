@@ -39,6 +39,14 @@ git merge upstream
 https://help.github.com/articles/syncing-a-fork/#platform-linux
 https://help.github.com/articles/configuring-a-remote-for-a-fork/
 
+### Keeping Fork up to date 
+``bash
+git fetch upstream
+git pull upstream master
+git push origin master
+```
+https://gist.github.com/CristinaSolana/1885435
+
 #### Oh shit, I accidentally committed to the wrong branch!
 
 ```bash
