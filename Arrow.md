@@ -34,4 +34,41 @@ then
 # This takes the schema + root allocator 
 this.arrowVectorSchemaRoot = VectorSchemaRoot.create(this.arrowSchema, this.ra);
 ```
+## Parquet and Arrow formats 
+The way things are written right now, the Arrow blocks reflect how the parquet was. So, here is how many rowgroup we get from Parquet: 
+```bash
+Test prep finished, starting the execution now ...
+ 	 setting up row count as 1441650
+ 	 setting up row count as 1441650
+ 	 setting up row count as 1441650
+ 	 setting up row count as 1441650
+ 	 setting up row count as 1441650
+ 	 setting up row count as 1441650
+ 	 setting up row count as 1441650
+ 	 setting up row count as 1440100
+ 	 setting up row count as 1441650
+ 	 setting up row count as 1441650
+ 	 setting up row count as 1441650
+ 	 setting up row count as 1441650
+ 	 setting up row count as 702149
+	 [0] totalRows: 18000399 || ints: 172712190 , long 18000399 , float4 0 , double 206280767 , binary 0 binarySize 0 || runtimeInNS 26408439683 , totalBytesProcessed 2485098088 , bandwidth 0.75 Gbps.
+```
 
+Here is how Arrow reader looks like: 
+```
+Number of arrow block are : 13 who sets these?
+	 arrow row count is 1441650
+	 arrow row count is 1441650
+	 arrow row count is 1441650
+	 arrow row count is 1441650
+	 arrow row count is 1441650
+	 arrow row count is 1441650
+	 arrow row count is 1441650
+	 arrow row count is 1440100
+	 arrow row count is 1441650
+	 arrow row count is 1441650
+	 arrow row count is 1441650
+	 arrow row count is 1441650
+	 arrow row count is 702149
+	 [0] totalRows: 18000399 || ints: 172712190 , long 18000399 , float4 0 , double 206280767 , binary 0 binarySize 0 || runtimeInNS 4545486155 , totalBytesProcessed 2485098088 , bandwidth 4.37 Gbps.
+```
