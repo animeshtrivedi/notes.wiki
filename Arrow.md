@@ -39,7 +39,7 @@ public void writeBatch() throws IOException {
 ```
 
 
-# `ArrowWriter`, `ArrowFileWriter`, and `ArrowStreamWriter` (and associated readers) 
+### `ArrowWriter`, `ArrowFileWriter`, and `ArrowStreamWriter` (and associated readers) 
 There is an `ArrowWriter` abstract class that is implemented by `ArrowFileWriter` and `ArrowStreamWriter`. I am assuming that File writer can do seek and footer checks, and stream writer is more concerned about the network RPC type data transfer.
 
 The general pattern of work is to 
