@@ -7,9 +7,18 @@ My repo is : https://github.com/animeshtrivedi/ArrowExample
 [[code-notes]]
 
 ## Round 2 
-### What is the difference between a `Field` and a `MinorType`
+### What is the difference between a `Field` and a `MinorType`?
+### How values and bitmaps are encoded?
+`ValueVector.setInitialCapacity(int value)` this call sets the "value" buffer size, and "Validity" buffer size as value/8.0 - as shown in `BaseValueVector`
+```bash
+ /* number of bytes for the validity buffer for the given valueCount */
+  protected static int getValidityBufferSizeFromCount(final int valueCount) {
+    return (int) Math.ceil(valueCount / 8.0);
+  }
+```
 
 
+# `ArrowWriter`, `ArrowFileWriter`, and `ArrowStreamWriter` (and associated readers) 
 There is an `ArrowWriter` abstract class that is implemented by `ArrowFileWriter` and `ArrowStreamWriter`. I am assuming that File writer can do seek and footer checks, and stream writer is more concerned about the network RPC type data transfer.
 
 The general pattern of work is to 
