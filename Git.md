@@ -40,7 +40,7 @@ https://help.github.com/articles/syncing-a-fork/#platform-linux
 https://help.github.com/articles/configuring-a-remote-for-a-fork/
 
 ### Keeping Fork up to date 
-``bash
+```bash
 git fetch upstream
 git pull upstream master
 git push origin master
