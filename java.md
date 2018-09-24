@@ -31,5 +31,9 @@ https://stackoverflow.com/questions/861382/why-does-maven-have-such-a-bad-rep
 #### final variable in the lamba expression 
 https://stackoverflow.com/questions/34865383/variable-used-in-lambda-expression-should-be-final-or-effectively-final
 
-
+##### format long integers 
+```
+System.out.println(NumberFormat.getNumberInstance(Locale.US).format(35634646));
+```
+https://stackoverflow.com/questions/7070209/converting-integer-to-string-with-comma-for-thousands
 
