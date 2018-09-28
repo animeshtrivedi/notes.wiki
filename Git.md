@@ -4,6 +4,22 @@
 ### Links 
 https://www.alexkras.com/getting-started-with-git/
 
+### Github contribution cycle: 
+Always clone and make your modification in a separate branch. You can keep pushing changes there, and the pull request will update accordingly. 
+
+How to rebase: 
+```bash 
+git rebase upstream/master master
+```
+Q: What does --ff-only does? 
+
+git merge? what does it do
+
+#### Reset to origin master 
+```bash 
+git reset --hard origin/master
+```
+
 #### Commit diff 
 ```bash 
 git show COMMIT
