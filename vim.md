@@ -1,3 +1,16 @@
+### Setup 80 column 
+https://stackoverflow.com/questions/235439/vim-80-column-layout-concerns
+in .vimrc 
+```bash
+if exists('+colorcolumn')
+  set colorcolumn=80
+else
+  au BufWinEnter * let w:m2=matchadd('ErrorMsg', '\%>80v.\+', -1)
+endif
+```
+```bash
+set colorcolumn=80 (set cc=80 for short).
+```
 ### Setting up the environment 
 Step 1: copy the vimrc file 
 
