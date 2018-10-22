@@ -15,6 +15,10 @@ Q: What does --ff-only does?
 
 git merge? what does it do
 
+```bash
+git merge JIRA-61 master
+```
+
 #### Reset to origin master 
 ```bash 
 git reset --hard origin/master
