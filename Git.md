@@ -12,6 +12,10 @@ How to rebase:
 git rebase upstream/master master
 ```
 Q: What does --ff-only does? 
+```bash
+git merge --ff-only origin/master
+```
+When you have a linear history from the current branch to the master. Then checkout the branch and then call merge with --ff-only.
 
 git merge? what does it do
 
