@@ -308,3 +308,6 @@ https://wincent.com/wiki/Understanding_Git_conflict_markers
 
 ### Importing git with history and branches 
 https://help.github.com/articles/importing-a-git-repository-using-the-command-line/
+
+## Bare import 
+https://help.github.com/articles/importing-a-git-repository-using-the-command-line/
