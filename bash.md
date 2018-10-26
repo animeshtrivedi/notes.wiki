@@ -1,3 +1,9 @@
+#### Pass arguments to xargs 
+```bash
+cat items | xargs -I % git clone --mirror %
+```
+https://unix.stackexchange.com/questions/3593/using-xargs-with-input-from-a-file
+
 #### Reset a hung ssh session 
 ```bash
 ~.
