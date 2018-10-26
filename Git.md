@@ -311,3 +311,12 @@ https://help.github.com/articles/importing-a-git-repository-using-the-command-li
 
 ## Bare import 
 https://help.github.com/articles/importing-a-git-repository-using-the-command-line/
+```bash 
+git clone --bare 
+git clone --mirror 
+```
+and then you can clone from the local folder to anther place to get a working copy
+```bash
+git clone /bare/repo/dir.git mycheckout 
+```
+https://stackoverflow.com/questions/12450245/getting-a-working-copy-of-a-bare-repository
