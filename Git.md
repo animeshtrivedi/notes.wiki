@@ -7,6 +7,12 @@ https://www.alexkras.com/getting-started-with-git/
 ### Github contribution cycle: 
 Always clone and make your modification in a separate branch. You can keep pushing changes there, and the pull request will update accordingly. 
 
+### Rename a remote 
+```
+git remote rename old_name new_name
+```
+https://support.beanstalkapp.com/article/1000-how-do-i-rename-an-existing-git-remote
+
 How to rebase: 
 ```bash 
 git rebase upstream/master master
