@@ -50,3 +50,5 @@
 [[log4j]]
 
 [[readthedocs]]
+
+[[ubuntu-settings]]
