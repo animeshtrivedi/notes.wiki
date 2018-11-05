@@ -7,6 +7,26 @@ https://www.alexkras.com/getting-started-with-git/
 ### Github contribution cycle: 
 Always clone and make your modification in a separate branch. You can keep pushing changes there, and the pull request will update accordingly. 
 
+### What happens in case you are out of sync
+```
+atr@valva:~/zrl/external/github/apache/incubator-crail$ git push apache master 
+Username for 'https://git1-us-west.apache.org': atrivedi
+Password for 'https://atrivedi@git1-us-west.apache.org': 
+To http://git-wip-us.apache.org/repos/asf/incubator-crail.git
+ ! [rejected]        master -> master (fetch first)
+error: failed to push some refs to 'http://git-wip-us.apache.org/repos/asf/incubator-crail.git'
+hint: Updates were rejected because the remote contains work that you do
+hint: not have locally. This is usually caused by another repository pushing
+hint: to the same ref. You may want to first integrate the remote changes
+hint: (e.g., 'git pull ...') before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+```
+git fetch apache
+git rebase apache/master 
+git push --force origin master
+git push apache master
+``` 
 ### Rename a remote 
 ```
 git remote rename old_name new_name
