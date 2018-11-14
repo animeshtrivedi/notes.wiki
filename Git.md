@@ -74,6 +74,15 @@ git commit --signoff
 ```
 https://stackoverflow.com/questions/1962094/what-is-the-sign-off-feature-in-git-for
 
+When to sign multiple previous commits: 
+Example for 2 
+```bash
+git filter-branch --msg-filter "cat - && echo && echo 'Signed-off-by: Your Name <Your.Name@example.com>'" HEAD~2..HEAD
+#then 
+git push -f origin
+```
+https://gist.github.com/kwk/d70f20d17b18c4f3296d
+
 #### Setting up upstream 
 ```
 git remote -v 
