@@ -1,3 +1,7 @@
+## JVM performance optimization notes
+
+https://jakubstransky.com/category/java/
+
 ## Details of JVM specific performance/debugging setting 
 
 [[jvm-interpreter-issue]]
