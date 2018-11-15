@@ -17,6 +17,8 @@ https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/tooldescr006
 
 http://www.oracle.com/technetwork/articles/java/vmoptions-jsp-140102.html
 
+`-XX:MaxInlineSize=35`
+
 #### `XX:CompileThreshold` 
 This makes JVM to compile the class at certain access frequency. 1 means the first time. 
 `-XX:CompileThreshold=1`
