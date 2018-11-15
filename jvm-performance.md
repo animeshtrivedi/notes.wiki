@@ -19,6 +19,9 @@ http://www.oracle.com/technetwork/articles/java/vmoptions-jsp-140102.html
 
 `-XX:MaxInlineSize=35`
 
+To disable everything 
+`-XX:InlineSmallCode=0 -XX:MaxInlineSize=0 -XX:FreqInlineSize=0`
+
 #### `XX:CompileThreshold` 
 This makes JVM to compile the class at certain access frequency. 1 means the first time. 
 `-XX:CompileThreshold=1`
