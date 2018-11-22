@@ -1,6 +1,8 @@
 ## notes 
   * if you get netty errors of missing functions then delete the old netty files. 
 
+`cmake -DCMAKE_BUILD_TYPE=Release -DARROW_USE_SSE=ON -DCMAKE_INSTALL_PREFIX=/home/atr/local/ ..`
+
 ```bash
 atr@flex13:~/zrl/github/external/apache/arrow$ git diff
 diff --git a/cpp/CMakeLists.txt b/cpp/CMakeLists.txt
