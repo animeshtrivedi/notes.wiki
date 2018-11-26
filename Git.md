@@ -93,7 +93,7 @@ and then
 ```
 git checkout master
 git fetch upstream
-git merge upstream
+git merge --ff-only upstream/master 
 ```
 https://help.github.com/articles/syncing-a-fork/#platform-linux
 https://help.github.com/articles/configuring-a-remote-for-a-fork/
