@@ -7,6 +7,18 @@ https://www.alexkras.com/getting-started-with-git/
 ### Github contribution cycle: 
 Always clone and make your modification in a separate branch. You can keep pushing changes there, and the pull request will update accordingly. 
 
+### Remove unwanted file from the last commit 
+```
+git reset --soft HEAD^ 
+#or
+git reset --soft HEAD~1
+#Then reset the unwanted files in order to leave them out from the commit:
+git reset HEAD path/to/unwanted_file
+#Now commit again, you can even re-use the same commit message:
+git commit -c ORIG_HEAD  
+```
+https://stackoverflow.com/questions/12481639/remove-files-from-git-commit
+
 ### What happens in case you are out of sync
 ```
 atr@valva:~/zrl/external/github/apache/incubator-crail$ git push apache master 
