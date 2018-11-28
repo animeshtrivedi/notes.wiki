@@ -1,3 +1,16 @@
+#### Global search and replace 
+
+```
+find vector/ -type f -exec sed -i 's/BitVectorHelper.setValidityBit(validityBuffer, thisIndex, from.isSet(fromIndex));/setValidityBit(thisIndex, from.isSet(fromIndex));/g' {} \;
+```
+```
+find /path/to/files -type f -exec sed -i 's/oldstring/new string/g' {} \;
+```
+
+https://stackoverflow.com/questions/15402770/how-to-grep-and-replace
+
+Modifies the time for every file. Hence, some IDE or build systems might get confused. 
+
 #### Pass arguments to xargs 
 ```bash
 cat items | xargs -I % git clone --mirror %
