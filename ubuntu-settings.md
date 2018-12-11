@@ -38,3 +38,7 @@ xinput --set-prop 'Microsoft Basic Optical Mouse' 'libinput Accel Speed' 1
 Source and more details taken from here: How to change mouse speed/sensitivity?
 ```
 https://askubuntu.com/questions/1067062/change-mouse-speed-on-ubuntu-18-04
+
+
+"open Terminal" 
+https://askubuntu.com/questions/908201/how-to-restore-open-new-terminal-by-right-click-in-unity
