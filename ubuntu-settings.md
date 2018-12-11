@@ -17,3 +17,24 @@ sudo apt install ubuntu-unity-desktop
 sudo apt purge ubuntu-unity-desktop
 
 
+Mouse setting: 
+```
+This worked for me:
+
+xinput --set-prop 11 294 1
+where:
+
+11: is my mouse id, you should find and replace with yours
+
+xinput --list --short
+294: is the "Accel Speed" property id of my mouse. Just change 11 with your id and you can find your desired prop id with
+
+xinput --list-props 11
+1: the final number is the property value. For me default was 0, 1 accelerated the pointer up.
+
+You can add the first command to the startup applications to keep the settings after a reboot. Instead of the device and prop id you can quote them in case they change after a reboot, ex:
+
+xinput --set-prop 'Microsoft Basic Optical Mouse' 'libinput Accel Speed' 1
+Source and more details taken from here: How to change mouse speed/sensitivity?
+```
+https://askubuntu.com/questions/1067062/change-mouse-speed-on-ubuntu-18-04
