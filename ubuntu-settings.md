@@ -42,3 +42,6 @@ https://askubuntu.com/questions/1067062/change-mouse-speed-on-ubuntu-18-04
 
 "open Terminal" 
 https://askubuntu.com/questions/908201/how-to-restore-open-new-terminal-by-right-click-in-unity
+
+"slack setting" 
+somehow slack is not starting from the Ubuntu menu. So make a command from /snap/slack/current/usr/lib/slack/slack
