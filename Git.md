@@ -173,6 +173,7 @@ git rm --cached _file_
 ```
 https://stackoverflow.com/questions/1274057/how-to-make-git-forget-about-a-file-that-was-tracked-but-is-now-in-gitignore
 
+
 #### How to create and push tags for releases 
 ```bash
 git tag <tagname>
@@ -180,6 +181,12 @@ git push origin --tags # for all tags
 git push origin <tagname> # for one tag
 ```
 https://stackoverflow.com/questions/18216991/create-a-tag-in-github-repository
+
+Adding a tag to a specific commit 
+```bash 
+$ git tag -a v1.2 9fceb02 -m "message"
+```
+https://git-scm.com/book/en/v2/Git-Basics-Tagging
 
 #### How to revert commits with history 
 The last commit 
