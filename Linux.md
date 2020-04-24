@@ -1,3 +1,7 @@
+### Linux dev
+Setting up kdump : https://www.linuxjournal.com/content/oops-debugging-kernel-panics-0
+(might not work with Virtual Box) 
+
 ### How to find NIC NUMA node 
 ```bash
 cat /sys/class/net/[NIC]/device/numa_node
