@@ -86,6 +86,12 @@ git commit --signoff
 ```
 https://stackoverflow.com/questions/1962094/what-is-the-sign-off-feature-in-git-for
 
+In case you have pushed already then do the same and then 
+```bash
+git push --force example-branch
+```
+https://help.github.com/en/github/committing-changes-to-your-project/changing-a-commit-message
+
 When to sign multiple previous commits: 
 Example for 2 
 ```bash
