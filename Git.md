@@ -7,6 +7,13 @@ https://www.alexkras.com/getting-started-with-git/
 ### Github contribution cycle: 
 Always clone and make your modification in a separate branch. You can keep pushing changes there, and the pull request will update accordingly. 
 
+### Add missing file from the last commit 
+https://stackoverflow.com/questions/40503417/how-to-add-a-file-to-the-last-commit-in-git
+```bash
+git add the_left_out_file
+git commit --amend --no-edit
+git push --force original master # make sure that you dont mess up history
+```
 ### Remove unwanted file from the last commit 
 ```
 git reset --soft HEAD^ 
