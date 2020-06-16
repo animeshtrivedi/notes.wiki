@@ -57,4 +57,4 @@
 
 [[eBPF]]
 
-[[cnf-dnf-]]
+[[cnf-dnf]]
