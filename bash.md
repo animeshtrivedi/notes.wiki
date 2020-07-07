@@ -1,3 +1,8 @@
+#### Check if a port is in use 
+https://www.cyberciti.biz/faq/unix-linux-check-if-port-is-in-use-command/
+```bash
+sudo lsof -i -P -n | grep LISTEN 
+```
 #### PDF rotate and compress 
 
 ```
