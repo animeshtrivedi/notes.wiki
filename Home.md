@@ -1,4 +1,6 @@
 ## Welcome to the atr notes wiki!
+[[Cmake]]
+
 [[Conference]]
 
 [[Spark SQL]]
