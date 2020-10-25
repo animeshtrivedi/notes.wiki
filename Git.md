@@ -4,6 +4,12 @@
 ### Links 
 https://www.alexkras.com/getting-started-with-git/
 
+### Local remote branch commits with different names 
+```
+git push upstream local-name:remote-name
+```
+https://penandpants.com/2013/02/07/git-pushing-to-a-remote-branch-with-a-different-name/
+
 ### Github contribution cycle: 
 Always clone and make your modification in a separate branch. You can keep pushing changes there, and the pull request will update accordingly. 
 
