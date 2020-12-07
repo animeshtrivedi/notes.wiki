@@ -1,3 +1,10 @@
+#### Striping the first pages from a pdf 
+
+```bash
+for i in *pdf ; do pdftk "$i" cat 2-end output "trimmed/$i" ; done
+```
+https://askubuntu.com/questions/146375/remove-only-1st-page-from-a-lot-of-pdf-files
+
 #### Check if a port is in use 
 https://www.cyberciti.biz/faq/unix-linux-check-if-port-is-in-use-command/
 ```bash
