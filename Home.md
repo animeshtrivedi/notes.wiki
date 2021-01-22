@@ -1,4 +1,6 @@
 ## Welcome to the atr notes wiki!
+[[papers]] 
+
 [[qemu]] 
 
 [[Cmake]]
