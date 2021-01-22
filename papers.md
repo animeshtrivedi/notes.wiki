@@ -1,0 +1,4 @@
+## ML 
+  * Putting Machine Learning into Production Systems Data validation and software engineering for machine learning, https://queue-acm-org.vu-nl.idm.oclc.org/detail.cfm?id=3365847 
+  * https://github.com/mcanini/SysML-reading-list/blob/master/README.md 
+  * Challenges in Deploying Machine Learning: a Survey of Case Studies, https://arxiv.org/abs/2011.09926v1 
