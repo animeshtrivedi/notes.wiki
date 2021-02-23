@@ -1,3 +1,20 @@
+#### Rotate images 
+```bash
+convert input.jpg -rotate 180 out.jpg
+```
+https://unix.stackexchange.com/questions/365592/how-to-rotate-a-set-of-pictures-from-the-command-line
+
+#### JPEG to PDF 
+```bash
+convert -compress jpeg *.jpg my-jpegs.pdf
+```
+https://stackoverflow.com/questions/4234164/bash-convert-to-pdf/16325857
+
+Security error about authorization: 
+https://askubuntu.com/questions/1081895/trouble-with-batch-conversion-of-png-to-pdf-using-convert
+
+Comment out this line: `<policy domain="coder" rights="none" pattern="PDF" />` in `/etc/ImageMagick-6/policy.xml` 
+
 #### Striping the first pages from a pdf 
 
 ```bash
