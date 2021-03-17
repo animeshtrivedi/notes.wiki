@@ -1,3 +1,8 @@
+#### Key management 
+https://www.redhat.com/sysadmin/manage-multiple-ssh-key-pairs
+https://czarpino.medium.com/how-to-tell-git-which-ssh-key-to-use-c8574fb243fd
+
+
 #### Rotate images 
 ```bash
 convert input.jpg -rotate 180 out.jpg
