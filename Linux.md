@@ -1,3 +1,22 @@
+#### Setup NAT forwarding 
+sysctl file `cat  /etc/sysctl.conf`
+```
+# sysctl -w net.ipv4.ip_forward=1
+net.ipv4.ip_forward = 1
+```
+
+```bash
+echo 1 > /proc/sys/net/ipv4/ip_forward
+sudo iptables -t nat -I POSTROUTING --out-interface eno2 -j MASQUERADE
+```
+
+https://linuxconfig.org/how-to-turn-on-off-ip-forwarding-in-linux
+
+#### User management 
+  * add a new user with sudo rights: `sudo useradd -s /bin/bash -d /home/atr/ -m -G sudo atr` 
+
+https://www.cyberciti.biz/faq/create-a-user-account-on-ubuntu-linux/
+
 ### SSH stuff 
 ssh-keygen -> generate a key pair and give it a name 
 ssh-copy-id -i file username@host or if you want to add manually then add the public key in the authorized_keys file as a new line 
@@ -21,8 +40,8 @@ Or in the ssh config file (~/.ssh/config`):
  10   User xxx
  11   ProxyJump vu-ssh
 ```
-
-
+https://linuxize.com/post/using-the-ssh-config-file/
+https://serverpilot.io/docs/how-to-use-ssh-public-key-authentication/
 
 
 ### Linux dev
