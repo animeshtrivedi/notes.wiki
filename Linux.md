@@ -1,3 +1,30 @@
+### SSH stuff 
+ssh-keygen -> generate a key pair and give it a name 
+ssh-copy-id -i file username@host or if you want to add manually then add the public key in the authorized_keys file as a new line 
+(making a new file,  (umask 077 && touch ~/.ssh/authorized_keys)) 
+
+ssh-copy-id -i key.pub demo@198.51.100.0
+
+when sshing: ssh -i key.pub username@host 
+
+Or in the ssh config file (~/.ssh/config`): 
+```bash 
+  1 ServerAliveInterval 10
+  2 
+  3 Host vu-ssh
+  4   HostName ssh.data.vu.nl
+  5   User xxxx
+  6   IdentityFile ~/.ssh/xxx.key
+  7 
+  8 Host das5
+  9   HostName fs0.das5.cs.vu.nl
+ 10   User xxx
+ 11   ProxyJump vu-ssh
+```
+
+
+
+
 ### Linux dev
 Setting up kdump : https://www.linuxjournal.com/content/oops-debugging-kernel-panics-0
 (might not work with Virtual Box) 
