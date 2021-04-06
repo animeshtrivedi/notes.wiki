@@ -1,3 +1,7 @@
+
+Default terminal sudo update-alternatives --config x-terminal-emulator
+
+
 install MATE Ubuntu 18
 
 libboost-all-dev, htop, gitk, tree, cmake, git, subversion, vim-gtk3, vim, ctags, 
