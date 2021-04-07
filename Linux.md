@@ -1,3 +1,9 @@
+#### Debugging network traffic 
+```
+netstat -pan | grep "10.149.0"
+```
+This should show you the applications that are using the network 
+
 #### Setup NAT forwarding 
 sysctl file `cat  /etc/sysctl.conf`
 ```
