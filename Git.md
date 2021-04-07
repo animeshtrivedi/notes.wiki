@@ -20,6 +20,36 @@ git add the_left_out_file
 git commit --amend --no-edit
 git push --force original master # make sure that you dont mess up history
 ```
+
+### Selectively staging commits 
+```bash
+git add --patch <filename>
+Stage this hunk [y,n,q,a,d,/,j,J,g,s,e,?]?
+
+    y stage this hunk for the next commit
+    n do not stage this hunk for the next commit
+    q quit; do not stage this hunk or any of the remaining hunks
+    a stage this hunk and all later hunks in the file
+    d do not stage this hunk or any of the later hunks in the file
+    g select a hunk to go to
+    / search for a hunk matching the given regex
+    j leave this hunk undecided, see next undecided hunk
+    J leave this hunk undecided, see next hunk
+    k leave this hunk undecided, see previous undecided hunk
+    K leave this hunk undecided, see previous hunk
+    s split the current hunk into smaller hunks
+    e manually edit the current hunk
+    ? print hunk help
+
+# then 
+
+  * git diff --staged to check that you staged the correct changes
+  * git reset -p to unstage mistakenly added hunks
+  * git commit -v --sign-off to view your commit while you edit the commit message.
+```
+https://stackoverflow.com/questions/1085162/commit-only-part-of-a-file-in-git
+
+
 ### Remove unwanted file from the last commit 
 ```
 git reset --soft HEAD^ 
