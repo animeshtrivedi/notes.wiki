@@ -31,3 +31,6 @@ atr@node3:/home/atr/src/fio$ fio --version
 fio-3.16
 atr@node3:/home/atr/src/fio$ 
 ``` 
+
+#### Hardware 
+  * SATA Flash Drive: https://ark.intel.com/content/www/us/en/ark/products/134920/intel-ssd-d3-s4510-series-480gb-2-5in-sata-6gb-s-3d2-tlc.html  (`/dev/sda`) 
