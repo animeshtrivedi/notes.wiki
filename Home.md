@@ -65,4 +65,4 @@
 
 [[cnf-dnf]]
 
-[[storage]] 
+[[storage-notes]] 
