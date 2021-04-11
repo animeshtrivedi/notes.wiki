@@ -1,3 +1,10 @@
+### Hyperlink boxes 
+https://tex.stackexchange.com/questions/823/remove-ugly-borders-around-clickable-cross-references-and-hyperlinks
+
+### font style 
+```
+\renewcommand{\familydefault}{\sfdefault}
+```
 ### Table compression 
 ```latex
 \begin{table}[!t]
