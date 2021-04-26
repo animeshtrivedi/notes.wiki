@@ -3,7 +3,7 @@
 
 [[qemu]] 
 
-[[Cmake]]
+[[Cmake-make]]
 
 [[Conference]]
 
