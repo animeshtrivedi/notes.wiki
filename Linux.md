@@ -1,3 +1,6 @@
+#### Certificate compilation issue 
+https://unix.stackexchange.com/questions/293642/attempting-to-compile-kernel-yields-a-certification-error
+
 #### Debugging network traffic 
 ```
 netstat -pan | grep "10.149.0"
