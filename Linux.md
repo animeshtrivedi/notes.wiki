@@ -1,6 +1,34 @@
 #### Certificate compilation issue 
 https://unix.stackexchange.com/questions/293642/attempting-to-compile-kernel-yields-a-certification-error
 
+-> did not solve,  module_intall error. 
+
+Now trying 
+  * https://github.com/andikleen/simple-pt/issues/8 
+```bash
+cd /lib/modules/$(uname -r)/build/certs
+
+sudo tee x509.genkey > /dev/null << 'EOF'
+[ req ]
+default_bits = 4096
+distinguished_name = req_distinguished_name
+prompt = no
+string_mask = utf8only
+x509_extensions = myexts
+[ req_distinguished_name ]
+CN = Modules
+[ myexts ]
+basicConstraints=critical,CA:FALSE
+keyUsage=digitalSignature
+subjectKeyIdentifier=hash
+authorityKeyIdentifier=keyid
+EOF
+
+sudo openssl req -new -nodes -utf8 -sha512 -days 36500 -batch -x509 -config x509.genkey -outform DER -out signing_key.x509 -keyout signing_key.pem
+```
+  * scripts/config --disable SYSTEM_TRUSTED_KEYS , https://askubuntu.com/questions/1329538/compiling-the-kernel-5-11-11
+
+
 #### Debugging network traffic 
 ```
 netstat -pan | grep "10.149.0"
