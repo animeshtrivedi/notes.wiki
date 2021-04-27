@@ -1,3 +1,8 @@
+#### Color scheme 
+https://phoenixnap.com/kb/vim-color-schemes 
+
+default, morning, evening 
+
 ### Setup 80 column 
 https://stackoverflow.com/questions/235439/vim-80-column-layout-concerns
 in .vimrc 
