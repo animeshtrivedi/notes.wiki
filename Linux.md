@@ -28,6 +28,7 @@ sudo openssl req -new -nodes -utf8 -sha512 -days 36500 -batch -x509 -config x509
 ```
   * scripts/config --disable SYSTEM_TRUSTED_KEYS , https://askubuntu.com/questions/1329538/compiling-the-kernel-5-11-11
 
+WORKED! 
 
 #### Debugging network traffic 
 ```
