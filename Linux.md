@@ -1,3 +1,11 @@
+#### Deb management 
+```bash 
+dpkg -l | grep urserver 
+dpkg -P urserver # remove 
+dpkg -i ./*.deb #install 
+```
+* https://unix.stackexchange.com/questions/195794/how-to-uninstall-a-deb-installed-with-dpkg
+
 #### Certificate compilation issue 
 https://unix.stackexchange.com/questions/293642/attempting-to-compile-kernel-yields-a-certification-error
 
