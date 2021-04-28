@@ -20,7 +20,22 @@ http://zonedstorage.io/introduction/zns/
 
   * ZONE APPEND: is a cool feature. The point being that the device is doing the block allocation for you, and freeing the CPU. Shows in the performance gain, see this https://www.youtube.com/watch?v=9yVWb3rbces. Build a tx log, or other applications? Build a single machine Tango design. 
 
-  * 
+  * Write Ordering Control -- so now the new problem, with the zone writing on SCSI devices - if the kernel reorders the writes then the offsets will be wrong, and hence, failed writes. To avoid this, there is a serialization point in the kernel, which is now only enabled with mq-deadline scheduled, not noop, http://zonedstorage.io/getting-started/prerequisite/ 
+    * How does this work with NVMe? With deep queues? 
+    * util-linux is missing blkzone command on Ubuntu 18 
+  * What is `libzbc` --> libzbc is a user space library providing functions for manipulating ZBC and ZAC disks.
+  
+#### Adding the util-linux 
+```bash
+git clone https://github.com/karelzak/util-linux.git 
+# install autopoint and then usual configure --prefix=/home/atr/local; make; make install 
+# make install fails due to 
+# chgrp tty /home/atr/local/bin/wall # atr not being part of the tty group 
+# add an existing user to an exisiting group 
+usermod -a -G tty atr 
+#only comes into effect log out :( 
+# for now I have added the build path in the $PATH, works 
+`
 
 
 
