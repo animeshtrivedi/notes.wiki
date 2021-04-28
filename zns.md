@@ -31,12 +31,32 @@ git clone https://github.com/karelzak/util-linux.git
 # install autopoint and then usual configure --prefix=/home/atr/local; make; make install 
 # make install fails due to 
 # chgrp tty /home/atr/local/bin/wall # atr not being part of the tty group 
-# add an existing user to an exisiting group 
+# add an existing user to an exisiting group, https://askubuntu.com/questions/79565/how-to-add-existing-user-to-an-existing-group 
 usermod -a -G tty atr 
 #only comes into effect log out :( 
 # for now I have added the build path in the $PATH, works 
-`
+```
 
-
-
+#### Setting up the practical part 
+```bash
+# modprobe null_blk nr_devices=1 zoned=1 # works 
+# modinfo 
+...
+parm:           no_sched:No io scheduler (int)
+parm:           submit_queues:Number of submission queues (int)
+parm:           home_node:Home node for the device (int)
+parm:           queue_mode:Block interface to use (0=bio,1=rq,2=multiqueue)
+parm:           gb:Size in GB (int)
+parm:           bs:Block size (in bytes) (int)
+parm:           nr_devices:Number of devices to register (uint)
+parm:           blocking:Register as a blocking blk-mq driver device (bool)
+parm:           shared_tags:Share tag set between devices for blk-mq (bool)
+parm:           irqmode:IRQ completion handler. 0-none, 1-softirq, 2-timer
+parm:           completion_nsec:Time in ns to complete a request in hardware. Default: 10,000ns (ulong)
+parm:           hw_queue_depth:Queue depth for each hardware queue. Default: 64 (int)
+parm:           use_per_node_hctx:Use per-node allocation for hardware context queues. Default: false (bool)
+parm:           zoned:Make device as a host-managed zoned block device. Default: false (bool)
+parm:           zone_size:Zone size in MB when block device is zoned. Must be power-of-two: Default: 256 (ulong)
+parm:           zone_nr_conv:Number of conventional zones when block device is zoned. Default: 0 (uint)
+```
 
