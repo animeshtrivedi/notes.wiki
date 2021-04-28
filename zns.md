@@ -4,9 +4,20 @@ The kernel build is badly broken, tried multiple things, now doing a deb package
 
 Unlike SMR disks, NVMe ZNS do not mix conventional and SMR zones in a same namespace: http://zonedstorage.io/introduction/zns/ . A single drive, or controller can have different namespaces, one with the conventional tracks and the other with ZNS tracks. 
 
+http://zonedstorage.io/introduction/zns/
+
   * ZAC/ZBA commands: zone size as the total number of logical blocks
-  * NVMe: zone capacity, the number of usable logical blocks within each zone, capacity <= size. Why this distinction? GC issues? Other internal provisioning? 
+  * NVMe ZNS: zone capacity, the number of usable logical blocks within each zone, capacity <= size. Why this distinction? GC issues? Other internal provisioning? 
     * This new attribute was introduced to allow for the zone size to remain a power of two number of logical blocks (facilitating easy logical block to zone number conversions) while allowing optimized mapping of a zone storage capacity to the underlying media characteristics. For instance, in the case a flash based device, a zone capacity can be aligned to the size of flash erase blocks without requiring that the device implements a power-of-two sized erased block.
+  * Hence, an actual NVMe ZNS size is actually the sum of individual "capacities" not the sizes of different zones. 
+  * Limits: 
+    * General ZNS limit: simultaneously in the implicit open or explicit open conditions 
+    * NVMe ZNS limit: Active zones, which are number of zones that can be in the implicit open, explicit open or closed conditions.  limit on the maximum number of "Active" zones. 
+      * the maximum number of active zones imposes a limit on the number of zones that an application can choose for storing data. How do you deal with it? Isn't this the maximum amount of data storage possible? 
+  * ZNS NVMe: Zone Append -- special nameless write type command, that let the device have multiple outstanding requests, and let the host know the written location instead of the host telling the device where to write. 
+    * Based on the command responses in the zone append, the host can discover the write order. In a case where the host was to force a certain order, the host must issue command one by one with the right zone write pointer offset, otherwise fail. 
+
+
 
 
 
