@@ -122,3 +122,5 @@ The following are all implemented sub-commands:
 See 'nvme zns help <command>' for more information on a specific command
 atr@atr-XPS-13:~/vu/github/storage/nvme-cli$ 
 ```
+
+The nullb0 device is not recognize as a NVMe device, hence, no interaction with the nvme zns command. 
