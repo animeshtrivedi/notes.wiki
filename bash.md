@@ -1,3 +1,8 @@
+#### Look up file in which package 
+```bash
+$ dpkg -S /bin/ls
+coreutils: /bin/ls
+```
 #### Key management 
 https://www.redhat.com/sysadmin/manage-multiple-ssh-key-pairs
 
