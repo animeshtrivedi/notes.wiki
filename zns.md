@@ -89,3 +89,36 @@ atr@atr-XPS-13:~$ cat /sys/block/nullb0/queue/zoned
 host-managed
 atr@atr-XPS-13:~$ 
 
+### Day 2 
+installed nvme-cli tools, the old one do not have support for ZNS 
+```
+/home/atr/vu/github/storage/nvme-cli
+atr@atr-XPS-13:~/vu/github/storage/nvme-cli$ nvme zns 
+nvme-1.14
+usage: nvme zns <command> [<device>] [<args>]
+
+The '<device>' may be either an NVMe character device (ex: /dev/nvme0) or an
+nvme block device (ex: /dev/nvme0n1).
+
+Zoned Namespace Command Set
+
+The following are all implemented sub-commands:
+  id-ctrl             Retrieve ZNS controller identification
+  id-ns               Retrieve ZNS namespace identification
+  zone-mgmt-recv      Sends the zone management receive command
+  zone-mgmt-send      Sends the zone management send command
+  report-zones        Retrieve the Report Zones report
+  close-zone          Closes one or more zones
+  finish-zone         Finishes one or more zones
+  open-zone           Opens one or more zones
+  reset-zone          Resets one or more zones
+  offline-zone        Offlines one or more zones
+  set-zone-desc       Attaches zone descriptor extension data
+  zone-append         Writes data and metadata (if applicable), appended to the end of the requested zone
+  changed-zone-list   Retrieves the changed zone list log
+  version             Shows the program version
+  help                Display this help
+
+See 'nvme zns help <command>' for more information on a specific command
+atr@atr-XPS-13:~/vu/github/storage/nvme-cli$ 
+```
