@@ -1,5 +1,10 @@
 # https://github.com/git-tips/tips
 # http://ohshitgit.com/
+### Get tag creation dates 
+```
+git log --tags --simplify-by-decoration --pretty="format:%ci %d"
+```
+https://stackoverflow.com/questions/13208734/get-the-time-and-date-of-git-tags/13208830
 
 ### Links 
 https://www.alexkras.com/getting-started-with-git/
