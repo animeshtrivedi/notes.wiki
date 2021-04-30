@@ -35,6 +35,7 @@ git clone https://github.com/karelzak/util-linux.git
 usermod -a -G tty atr 
 #only comes into effect log out :( 
 # for now I have added the build path in the $PATH, works 
+# I installed this for /home/atr/vu/github/util-linux//blkzone command (and other new utilities?)
 ```
 
 #### Setting up the practical part 
