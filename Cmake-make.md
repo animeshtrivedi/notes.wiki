@@ -25,7 +25,14 @@ export CPATH=:/home/atr/local/include/:
 C_INCLUDE_PATH
 CPLUS_INCLUDE_PATH
 OBJC_INCLUDE_PATH 
+
+# others 
+$ export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}:`pwd`/include
+$ export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:`pwd`
+$ export LIBRARY_PATH=${LIBRARY_PATH}:`pwd`
+# see here: https://stackoverflow.com/questions/4250624/ld-library-path-vs-library-path 
 ```
+
 https://gcc.gnu.org/onlinedocs/gcc/Environment-Variables.html
 
 ### Giving install path to make 
