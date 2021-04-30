@@ -1,3 +1,22 @@
+### Library mess 
+LD_LIBRARY_PATH is the runtime, at the compile time it searches with -L 
+https://unix.stackexchange.com/questions/168340/where-is-ld-library-path-how-do-i-set-the-ld-library-path-env-variable
+
+setting up in an environment variable? 
+```
+#There is no env variable here, the best is to set CFLAGS or CXXFLAGS 
+# a good make file should pick them up 
+```
+
+Also other examples: 
+```
+cc -o myprog obj1.o ... objn.o -Wl,-rpath=/path/to/lib \
+   -L/path/to/lib -lmylib
+gcc -luring -L/home/atr/local/lib/
+```
+https://www.hpc.dtu.dk/?page_id=1180
+https://unix.stackexchange.com/questions/168340/where-is-ld-library-path-how-do-i-set-the-ld-library-path-env-variable
+
 ### setting up non-standard include path 
 in bashrc 
 ```
@@ -13,7 +32,23 @@ https://gcc.gnu.org/onlinedocs/gcc/Environment-Variables.html
 make DESTDIR=/home/atr/local/ install
 ```
 
-CMAKE include non-standard library and include path 
+effect of $LD_LIBRARY_PATH 
+```
+atr@atr-XPS-13:~/vu/github/animeshtrivedi/sapi-examples/src$ unset LD_LIBRARY_PATH 
+atr@atr-XPS-13:~/vu/github/animeshtrivedi/sapi-examples/src$ gcc libiouring_copy.c -I /home/atr/local/include/ -luring -L /home/atr/local/lib/
+atr@atr-XPS-13:~/vu/github/animeshtrivedi/sapi-examples/src$ ./a.out 
+./a.out: error while loading shared libraries: liburing.so.2: cannot open shared object file: No such file or directory
+atr@atr-XPS-13:~/vu/github/animeshtrivedi/sapi-examples/src$ ldd ./a.out 
+	linux-vdso.so.1 (0x00007ffcccf7c000)
+	libgtk3-nocsd.so.0 => /usr/lib/x86_64-linux-gnu/libgtk3-nocsd.so.0 (0x00007f2a415f2000)
+	liburing.so.2 => not found
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f2a41201000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f2a40ffd000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f2a40dde000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f2a419fc000)
+atr@atr-XPS-13:~/vu/github/animeshtrivedi/sapi-examples/src$ 
+```
+#### CMAKE include non-standard library and include path 
 
 arrow example: https://github.com/animeshtrivedi/benchmarking-arrow/blob/master/cpp/CMakeLists.txt 
 
