@@ -6,6 +6,7 @@ setting up in an environment variable?
 ```
 #There is no env variable here, the best is to set CFLAGS or CXXFLAGS 
 # a good make file should pick them up 
+export CFLAGS="-L /home/atr/local/lib/ $CFLAGS"
 ```
 
 Also other examples: 
