@@ -138,10 +138,12 @@ Follow the instructions and it mostly worked.
 What did not work
 ### Non standard building, compiling and linking paths 
 so much pain, so much pain 
-#### How to include non standard path 
   * gcc option is -I (modify it in the Makefile, but somehow it did not pick properly) 
   * export CPATH=:/home/atr/local/include/:/home/atr/local/usr/local/include/: (put this in the bashrc) 
-#### How to include shared libary execution path for a loader 
+#### Rocksb compilcation guide: 
+https://github.com/facebook/rocksdb/blob/master/INSTALL.md 
+
+#### How to include shared library execution path for a loader 
 ```bash
 atr@node3:/home/atr/src/storage/rocksdb$ ldd ./plugin/zenfs/util/zenfs 
 	linux-vdso.so.1 (0x00007fff8d54c000)
@@ -201,6 +203,7 @@ Initializing RocksDB Options from command-line flags
 open error: Invalid argument: Compression type Snappy is not linked with the binary.
 ``` 
 ### Disable compression setup for now 
+https://github.com/facebook/rocksdb/issues/761 
 ```bash
 atr@node3:/home/atr/src/storage/rocksdb$ sudo ./db_bench --fs_uri=zenfs://dev:nullb0 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction  --compression_type=none 
  I am here withthe path nullb0 
