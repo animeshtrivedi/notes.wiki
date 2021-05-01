@@ -1,3 +1,9 @@
+#### hung ssh connection 
+```
+~. #reset 
+``` 
+https://www.cyberciti.biz/faq/openssh-linux-unix-osx-kill-hung-ssh-session/
+
 #### Deb management 
 ```bash 
 dpkg -l | grep urserver 
