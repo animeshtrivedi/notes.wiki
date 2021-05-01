@@ -89,7 +89,7 @@ atr@atr-XPS-13:~$ sudo /home/atr/vu/github/util-linux//blkzone report /dev/nullb
 atr@atr-XPS-13:~$ cat /sys/block/nullb0/queue/zoned
 host-managed
 atr@atr-XPS-13:~$ 
-
+```
 ### Day 2 
 installed nvme-cli tools, the old one do not have support for ZNS 
 ```
