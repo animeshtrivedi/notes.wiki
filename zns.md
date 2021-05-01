@@ -123,5 +123,111 @@ The following are all implemented sub-commands:
 See 'nvme zns help <command>' for more information on a specific command
 atr@atr-XPS-13:~/vu/github/storage/nvme-cli$ 
 ```
-
+With the new compiled nvme commands 
+```
 The nullb0 device is not recognize as a NVMe device, hence, no interaction with the nvme zns command. 
+```
+
+## Setting up LevelDB with ZNS 
+Links 
+  * RocksDB used zenfs which internally uses libzbd. 
+    * https://github.com/westerndigitalcorporation/libzbd 
+    * https://github.com/westerndigitalcorporation/zenfs 
+Follow the instructions and it mostly worked. 
+
+What did not work
+### Non standard building, compiling and linking paths 
+so much pain, so much pain 
+#### How to include non standard path 
+  * gcc option is -I (modify it in the Makefile, but somehow it did not pick properly) 
+  * export CPATH=:/home/atr/local/include/:/home/atr/local/usr/local/include/: (put this in the bashrc) 
+#### How to include shared libary execution path for a loader 
+```bash
+atr@node3:/home/atr/src/storage/rocksdb$ ldd ./plugin/zenfs/util/zenfs 
+	linux-vdso.so.1 (0x00007fff8d54c000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fc3b17b4000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007fc3b17ae000)
+	libgflags.so.2.2 => /lib/x86_64-linux-gnu/libgflags.so.2.2 (0x00007fc3b1783000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007fc3b1767000)
+	libzbd-1.3.0.so => /home/atr/local/lib/libzbd-1.3.0.so (0x00007fc3b175e000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fc3b157b000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fc3b142c000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fc3b1411000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fc3b121f000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fc3b1ca1000)
+atr@node3:/home/atr/src/storage/rocksdb$ sudo ldd ./plugin/zenfs/util/zenfs 
+	linux-vdso.so.1 (0x00007ffd17f9b000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fb2f8f13000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007fb2f8f0d000)
+	libgflags.so.2.2 => /lib/x86_64-linux-gnu/libgflags.so.2.2 (0x00007fb2f8ee2000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007fb2f8ec6000)
+	libzbd-1.3.0.so => not found
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fb2f8ce3000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fb2f8b94000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fb2f8b79000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fb2f8987000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fb2f9400000)
+```
+I had to modify the Makefile to explicity put in the path with the loader flags 
+```bash
+-Wl,-rpath,/home/atr/local/lib/ -Wl,/home/atr/local/usr/local/lib/ 
+```
+Again there was a bit of mess where to put these flags in the Makefile, AF_LINK flags from RocsDB file did not pick it up. 
+
+#### PKG config 
+These build and compile dependencies are picked up (unsuccessfuly by zenfs building) 
+```bash
+export PKG_CONFIG_PATH=/home/atr/local/usr/local/lib/pkgconfig/:$PKG_CONFIG_PATH
+``` 
+#### What is the device name? 
+```
+./plugin/zenfs/util/zenfs mkfs --zbd=/dev/<zoned block device> --aux-path=<path to store LOG and LOCK files>
+``` 
+What is the name you should pass here? there is a typo, it should be just  `--zbd=<zoned block device>` (without the dev) 
+
+#### Creation of the aux file? 
+```bash
+atr@node3:/home/atr/src/storage/rocksdb$ sudo ./db_bench --fs_uri=zenfs://dev:nullb0 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction
+ I am here withthe path nullb0 
+HERE zdb_open with /dev/nullb0 ret code 3 
+Error: Not implemented: IO error: No such file or directory: While mkdir if missing: ~/tmp/: No such file or directory: zenfs://dev:nullb0
+# At this point, I recreated the zenfs setup 
+atr@node3:/home/atr/src/storage/rocksdb$ sudo ./plugin/zenfs/util/zenfs mkfs --zbd=nullb0 --aux-path=/home/atr/tmp/zns/  --force
+INFO: For ZBD nullb0, device scheduler is set to mq-deadline.
+ZenFS file system created. Free space: 1856 MB
+atr@node3:/home/atr/src/storage/rocksdb$ sudo ./db_bench --fs_uri=zenfs://dev:nullb0 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction 
+Initializing RocksDB Options from the specified file
+Initializing RocksDB Options from command-line flags
+open error: Invalid argument: Compression type Snappy is not linked with the binary.
+``` 
+### Disable compression setup for now 
+```bash
+atr@node3:/home/atr/src/storage/rocksdb$ sudo ./db_bench --fs_uri=zenfs://dev:nullb0 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction  --compression_type=none 
+ I am here withthe path nullb0 
+HERE zdb_open with /dev/nullb0 ret code 3 
+Initializing RocksDB Options from the specified file
+Initializing RocksDB Options from command-line flags
+RocksDB:    version 6.19
+Date:       Sat May  1 09:56:17 2021
+CPU:        40 * Intel(R) Xeon(R) Silver 4210R CPU @ 2.40GHz
+CPUCache:   14080 KB
+Keys:       16 bytes each (+ 0 bytes user-defined timestamp)
+Values:     100 bytes each (50 bytes after compression)
+Entries:    1000000
+Prefix:    0 bytes
+Keys per prefix:    0
+RawSize:    110.6 MB (estimated)
+FileSize:   62.9 MB (estimated)
+Write rate: 0 bytes/second
+Read rate: 0 ops/second
+Compression: NoCompression
+Compression sampling rate: 0
+Memtablerep: skip_list
+Perf Level: 1
+------------------------------------------------
+Initializing RocksDB Options from the specified file
+Initializing RocksDB Options from command-line flags
+DB path: [rocksdbtest/dbbench]
+fillrandom   :       3.258 micros/op 306884 ops/sec;   33.9 MB/s
+atr@node3:/home/atr/src/storage/rocksdb$
+``` 
