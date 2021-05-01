@@ -64,3 +64,7 @@ arrow example: https://github.com/animeshtrivedi/benchmarking-arrow/blob/master/
 ```
 gcc libiouring_copy.c -I /home/atr/local/include/ -luring -L /home/atr/local/lib/
 ```
+
+### sudo env 
+`sudo env "PATH=$PATH;LD_LIBRARY_PATH=$LD_LIBRARY_PATH" zbd`
+`
