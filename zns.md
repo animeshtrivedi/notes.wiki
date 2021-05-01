@@ -135,6 +135,9 @@ Links
     * https://github.com/westerndigitalcorporation/zenfs 
 Follow the instructions and it mostly worked. 
 
+```
+sudo apt-get install libgflags-dev
+``` 
 What did not work
 ### Non standard building, compiling and linking paths 
 so much pain, so much pain 
