@@ -147,6 +147,8 @@ so much pain, so much pain
 https://github.com/facebook/rocksdb/blob/master/INSTALL.md 
 
 #### How to include shared library execution path for a loader 
+Some part of bash/sudo can be preserved with `sudo env "PATH=$PATH;LD_LIBRARY_PATH=$LD_LIBRARY_PATH" zbd` 
+
 ```bash
 atr@node3:/home/atr/src/storage/rocksdb$ ldd ./plugin/zenfs/util/zenfs 
 	linux-vdso.so.1 (0x00007fff8d54c000)
