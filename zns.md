@@ -138,6 +138,11 @@ Follow the instructions and it mostly worked.
 ```
 sudo apt-get install libgflags-dev
 ``` 
+### Compilation and run commands
+```bash
+$ DEBUG_LEVEL=0 ROCKSDB_PLUGINS=zenfs DESTDIR=/home/atr/local/ make -j db_bench install
+$ sudo ./db_bench --fs_uri=zenfs://dev:nullb0 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction  --compression_type=none
+```
 What did not work
 ### Non standard building, compiling and linking paths 
 so much pain, so much pain 
