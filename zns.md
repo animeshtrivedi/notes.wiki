@@ -439,5 +439,8 @@ atr@node3:/home/atr/src/storage/rocksdb$
 
   * libnvme : in the same spirit libnvme is an open source user library providing defintions and functions for interacting with nvme devices. While nvme-cli provides convenient ways for a user to interact with nvme devices from the shell, libnvme provides similiar access for other programs. http://zonedstorage.io/projects/libnvme/ 
 
+### fio support 
 What does `fio` supports, 
+  * libzbc : https://github.com/axboe/fio/blob/master/engines/libzbc.c 
+  * libzbd : https://github.com/axboe/fio/blob/master/zbd.h 
 
