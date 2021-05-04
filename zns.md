@@ -448,3 +448,40 @@ What does `fio` supports, http://zonedstorage.io/benchmarking/fio/
   * libzbc : https://github.com/axboe/fio/blob/master/engines/libzbc.c 
   * libzbd : https://github.com/axboe/fio/blob/master/zbd.h 
 
+```bash
+atr@node3:/home/atr/src/storage/fio$ sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=io_uring --iodepth=8 --rw=write --bs=4K 
+animesh: (g=0): rw=write, bs=(R) 4096B-4096B, (W) 4096B-4096B, (T) 4096B-4096B, ioengine=io_uring, iodepth=8
+fio-3.26-39-g6308
+Starting 1 process
+/dev/nullb0: rounded down io_size from 4294967296 to 2147483648
+Jobs: 1 (f=0): [f(1)][100.0%][w=522MiB/s][w=134k IOPS][eta 00m:00s]
+animesh: (groupid=0, jobs=1): err= 0: pid=973937: Tue May  4 12:37:48 2021
+  write: IOPS=136k, BW=531MiB/s (557MB/s)(2048MiB/3855msec); 32 zone resets
+    slat (usec): min=4, max=444, avg= 6.64, stdev= 2.05
+    clat (nsec): min=1633, max=516246, avg=51482.56, stdev=13817.98
+     lat (usec): min=7, max=524, avg=58.24, stdev=15.55
+    clat percentiles (usec):
+     |  1.00th=[   43],  5.00th=[   44], 10.00th=[   44], 20.00th=[   45],
+     | 30.00th=[   45], 40.00th=[   45], 50.00th=[   49], 60.00th=[   50],
+     | 70.00th=[   50], 80.00th=[   52], 90.00th=[   66], 95.00th=[   95],
+     | 99.00th=[  103], 99.50th=[  104], 99.90th=[  122], 99.95th=[  159],
+     | 99.99th=[  225]
+   bw (  KiB/s): min=511640, max=569544, per=100.00%, avg=547178.29, stdev=19402.23, samples=7
+   iops        : min=127910, max=142384, avg=136794.57, stdev=4850.23, samples=7
+  lat (usec)   : 2=0.01%, 4=0.01%, 10=0.01%, 20=0.01%, 50=68.81%
+  lat (usec)   : 100=29.19%, 250=1.97%, 500=0.01%, 750=0.01%
+  cpu          : usr=11.11%, sys=36.22%, ctx=524329, majf=0, minf=28
+  IO depths    : 1=0.1%, 2=0.1%, 4=0.1%, 8=100.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.1%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=0,524288,0,0 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0, window=0, percentile=100.00%, depth=8
+
+Run status group 0 (all jobs):
+  WRITE: bw=531MiB/s (557MB/s), 531MiB/s-531MiB/s (557MB/s-557MB/s), io=2048MiB (2147MB), run=3855-3855msec
+
+Disk stats (read/write):
+  nullb0: ios=31/494194, merge=0/0, ticks=1/1904, in_queue=0, util=96.87%
+atr@node3:/home/atr/src/storage/fio$ 
+```
+  * the size determines the amount to be written, hence the number of zones reset. 
