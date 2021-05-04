@@ -1,3 +1,12 @@
+#### Disabling kernel smt 
+```
+vim /etc/defaults/grub
+"nosmt=force" 
+```
+#### Ubuntu services 
+  * https://www.configserverfirewall.com/ubuntu-linux/ubuntu-list-services-command/
+  * https://askubuntu.com/questions/972215/a-start-job-is-running-for-wait-for-network-to-be-configured-ubuntu-server-17-1 
+
 #### List user sessions 
 ```
 loginctl list-sessions
