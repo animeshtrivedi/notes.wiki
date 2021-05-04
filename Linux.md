@@ -1,3 +1,9 @@
+#### List user sessions 
+```
+loginctl list-sessions
+```
+https://unix.stackexchange.com/questions/394709/how-to-return-the-currently-active-user-session-on-a-graphical-linux-desktop-ses
+
 #### disable hyperthreading 
 ```
 #echo off > /sys/devices/system/cpu/smt/control
