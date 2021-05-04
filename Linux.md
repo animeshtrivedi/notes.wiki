@@ -1,3 +1,9 @@
+#### io monitoring 
+-d is duration, watch -n 1 is a wrong way as it always prints the stats from the boot time. 
+```
+sudo iostat -d 1 /dev/nullb0
+```
+
 #### hung ssh connection 
 ```
 ~. #reset 
