@@ -305,3 +305,79 @@ atr@node3:/home/atr/src/storage/rocksdb/plugin/zenfs$ cat /tmp/zenfs_nullb0_2021
 2021/05/04-09:28:38.193608 7f16fc196700 [DEBUG] New writable file: rocksdbtest/dbbench/000011.sst direct: 1
 atr@node3:/home/atr/src/storage/rocksdb/plugin/zenfs$ 
 ``` 
+#### What was written and where after the RocksDB test 
+DB log 
+
+```bash
+atr@node3:/home/atr/src/storage/rocksdb$ sudo ./db_bench --fs_uri=zenfs://dev:nullb0 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction --compression_type=none
+[atr] Allocating a new NewZenFS from uri = zenfs://dev:nullb0 and dev = nullb0 
+[atr] readonly = 0 read_f_ 4 read_direct_f (why a second pointer) 5 and write_f_ 6 , info.mode is ZBD_DM_HOST_MANAGED 
+[atr] total number of zones reported are 40 
+ 	 [all] m = 0 and i = 0 , addr 00000000000000 and wp 00000067108864 capacity is 00000067108864 len is 00000067108864 
+	 [all] m = 0 and i = 1 , addr 00000067108864 and wp 00000134217728 capacity is 00000067108864 len is 00000067108864 
+	 [all] m = 0 and i = 2 , addr 00000134217728 and wp 00000201326592 capacity is 00000067108864 len is 00000067108864 
+	 [all] m = 0 and i = 3 , addr 00000201326592 and wp 00000268435456 capacity is 00000067108864 len is 00000067108864 
+	 [all] m = 0 and i = 4 , addr 00000268435456 and wp 00000335544320 capacity is 00000067108864 len is 00000067108864 
+	 [all] m = 0 and i = 5 , addr 00000335544320 and wp 00000402653184 capacity is 00000067108864 len is 00000067108864 
+	 [all] m = 0 and i = 6 , addr 00000402653184 and wp 00000469762048 capacity is 00000067108864 len is 00000067108864 
+	 [all] m = 0 and i = 7 , addr 00000469762048 and wp 00000536870912 capacity is 00000067108864 len is 00000067108864 
+	 [all] m = 0 and i = 8 , addr 00000536870912 and wp 00000537174016 capacity is 00000067108864 len is 00000067108864 
+		 [atr] metadata zone being pushed, start 00000536870912 and write pointers 00000537174016 written data: 00000000303104
+	 [all] m = 1 and i = 9 , addr 00000603979776 and wp 00000603979776 capacity is 00000067108864 len is 00000067108864 
+		 [atr] metadata zone being pushed, start 00000603979776 and write pointers 00000603979776 written data: 00000000000000
+	 [all] m = 2 and i = 10 , addr 00000671088640 and wp 00000671088640 capacity is 00000067108864 len is 00000067108864 
+		 [atr] metadata zone being pushed, start 00000671088640 and write pointers 00000671088640 written data: 00000000000000
+Initializing RocksDB Options from the specified file
+Initializing RocksDB Options from command-line flags
+RocksDB:    version 6.19
+Date:       Tue May  4 09:41:39 2021
+CPU:        40 * Intel(R) Xeon(R) Silver 4210R CPU @ 2.40GHz
+CPUCache:   14080 KB
+Keys:       16 bytes each (+ 0 bytes user-defined timestamp)
+Values:     100 bytes each (50 bytes after compression)
+Entries:    1000000
+Prefix:    0 bytes
+Keys per prefix:    0
+RawSize:    110.6 MB (estimated)
+FileSize:   62.9 MB (estimated)
+Write rate: 0 bytes/second
+Read rate: 0 ops/second
+Compression: NoCompression
+Compression sampling rate: 0
+Memtablerep: skip_list
+Perf Level: 1
+WARNING: Optimization is disabled: benchmarks unnecessarily slow
+WARNING: Assertions are enabled; benchmarks unnecessarily slow
+------------------------------------------------
+Initializing RocksDB Options from the specified file
+Initializing RocksDB Options from command-line flags
+DB path: [rocksdbtest/dbbench]
+fillrandom   :      19.850 micros/op 50378 ops/sec;    5.6 MB/s
+$
+```
+From the log, what was eventually written and where 
+```bash
+2021/05/04-09:28:40.083910 7f170499aac0 ZenFS shutting down
+2021/05/04-09:28:40.083918 7f170499aac0 [DEBUG] Zone 0x2C000000 used capacity: 304 bytes (0 MB)
+2021/05/04-09:28:40.083923 7f170499aac0 [DEBUG] Zone 0x30000000 used capacity: 6152 bytes (0 MB)
+2021/05/04-09:28:40.083927 7f170499aac0 [DEBUG] Zone 0x34000000 used capacity: 44053053 bytes (42 MB)
+2021/05/04-09:28:40.083930 7f170499aac0 [DEBUG] Zone 0x38000000 used capacity: 58307167 bytes (55 MB)
+2021/05/04-09:28:40.083936 7f170499aac0   Files:
+2021/05/04-09:28:40.083942 7f170499aac0     rocksdbtest/dbbench/000009.sst                sz: 43993188 lh: 3
+2021/05/04-09:28:40.083946 7f170499aac0           Extent 0 {start=0x38000000, zone=14, len=43993188} 
+2021/05/04-09:28:40.083952 7f170499aac0     rocksdbtest/dbbench/000010.log                sz: 14313979 lh: 2
+2021/05/04-09:28:40.083955 7f170499aac0           Extent 0 {start=0x3a9f5000, zone=14, len=14313979} 
+2021/05/04-09:28:40.083959 7f170499aac0     rocksdbtest/dbbench/000011.sst                sz: 44053053 lh: 3
+2021/05/04-09:28:40.083963 7f170499aac0           Extent 0 {start=0x34000000, zone=13, len=44053053} 
+2021/05/04-09:28:40.083967 7f170499aac0     rocksdbtest/dbbench/CURRENT                   sz: 16 lh: 0
+2021/05/04-09:28:40.083970 7f170499aac0           Extent 0 {start=0x30000000, zone=12, len=16} 
+2021/05/04-09:28:40.083974 7f170499aac0     rocksdbtest/dbbench/IDENTITY                  sz: 37 lh: 0
+2021/05/04-09:28:40.083977 7f170499aac0           Extent 0 {start=0x2c000000, zone=11, len=37} 
+2021/05/04-09:28:40.083981 7f170499aac0     rocksdbtest/dbbench/MANIFEST-000004           sz: 267 lh: 0
+2021/05/04-09:28:40.083984 7f170499aac0           Extent 0 {start=0x2c003000, zone=11, len=57} 
+2021/05/04-09:28:40.083987 7f170499aac0           Extent 1 {start=0x2c004000, zone=11, len=104} 
+2021/05/04-09:28:40.083991 7f170499aac0           Extent 2 {start=0x2c005000, zone=11, len=106} 
+2021/05/04-09:28:40.083995 7f170499aac0     rocksdbtest/dbbench/OPTIONS-000007            sz: 6136 lh: 0
+2021/05/04-09:28:40.083998 7f170499aac0           Extent 0 {start=0x30001000, zone=12, len=6136} 
+2021/05/04-09:28:40.084001 7f170499aac0 Sum of all files: 97 MB of data 
+``` 
