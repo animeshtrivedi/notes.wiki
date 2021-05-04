@@ -1,3 +1,9 @@
+#### disable hyperthreading 
+```
+#echo off > /sys/devices/system/cpu/smt/control
+```
+https://serverfault.com/questions/235825/disable-hyperthreading-from-within-linux-no-access-to-bios
+
 #### io monitoring 
 -d is duration, watch -n 1 is a wrong way as it always prints the stats from the boot time. 
 ```
