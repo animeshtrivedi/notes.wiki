@@ -439,6 +439,7 @@ atr@node3:/home/atr/src/storage/rocksdb$
     * See about the generic SCSI target /dev/sgX in the README,  https://github.com/westerndigitalcorporation/libzbc#library-overview 
     * http://sg.danny.cz/sg/ 
     * https://olegkutkov.me/2020/02/10/linux-block-device-driver/ 
+    * https://www.opennet.ru/docs/FAQ/OS/Linux/SCSI-Generic-FAQ.html 
 
   * libnvme : in the same spirit libnvme is an open source user library providing defintions and functions for interacting with nvme devices. While nvme-cli provides convenient ways for a user to interact with nvme devices from the shell, libnvme provides similiar access for other programs. http://zonedstorage.io/projects/libnvme/ 
 
