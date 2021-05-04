@@ -436,11 +436,12 @@ atr@node3:/home/atr/src/storage/rocksdb$
 ```
 
   * libzbc : http://zonedstorage.io/projects/libzbc/ libzbc is a user library providing functions for manipulating ZBC and ZAC disks. libzbc command implementation is compliant with the latest published versions of the ZBC and ZAC standards defined by INCITS technical committees T10 and T13 (respectively).  See the image here: http://zonedstorage.io/assets/img/projects-libzbc.png
+    * See about the generic SCSI target /dev/sgX in the README,  https://github.com/westerndigitalcorporation/libzbc#library-overview 
 
   * libnvme : in the same spirit libnvme is an open source user library providing defintions and functions for interacting with nvme devices. While nvme-cli provides convenient ways for a user to interact with nvme devices from the shell, libnvme provides similiar access for other programs. http://zonedstorage.io/projects/libnvme/ 
 
 ### fio support 
-What does `fio` supports, 
+What does `fio` supports, http://zonedstorage.io/benchmarking/fio/ 
   * libzbc : https://github.com/axboe/fio/blob/master/engines/libzbc.c 
   * libzbd : https://github.com/axboe/fio/blob/master/zbd.h 
 
