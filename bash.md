@@ -1,3 +1,22 @@
+#### Eliminate all free space lines 
+```bash
+awk 'NF' filename 
+```
+https://stackoverflow.com/questions/16414410/delete-empty-lines-using-sed
+
+#### print every Nth line 
+lets say 3rd 
+```bash
+awk 'NR % 3 == 0' file.txt
+```
+https://unix.stackexchange.com/questions/369181/printing-every-nth-line-out-of-a-large-file-into-a-new-file/369220
+
+#### file patterns search from one file to another 
+```bash
+grep -f inputfile.txt inputfile2.txt 
+```
+https://stackoverflow.com/questions/21287389/how-to-find-words-from-one-file-in-another-file
+
 #### Look up file in which package 
 ```bash
 $ dpkg -S /bin/ls
