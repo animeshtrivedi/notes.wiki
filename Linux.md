@@ -1,5 +1,6 @@
 ### Sudo management 
 https://unix.stackexchange.com/questions/215412/allow-certain-guests-to-execute-certain-commands
+
 https://kifarunix.com/run-only-specific-commands-with-sudo-in-linux/
 ```
 john ALL=(ALL) NOPASSWD: /bin/systemctl restart NetworkManager
