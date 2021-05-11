@@ -1,3 +1,11 @@
+### Evince/AppArmor issue 
+```
+libmount.so.1: failed to map segment from shared object AppArmor
+```
+https://askubuntu.com/questions/486150/evince-error-while-loading-shared-libraries-permission-denied
+
+Did `sudo aa-complain /usr/bin/evince` 
+
 ### Sudo management 
 https://unix.stackexchange.com/questions/215412/allow-certain-guests-to-execute-certain-commands
 
