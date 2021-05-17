@@ -48,6 +48,18 @@ sudo iostat -d 1 /dev/nullb0
 ``` 
 https://www.cyberciti.biz/faq/openssh-linux-unix-osx-kill-hung-ssh-session/
 
+#### Compiling kernel on ubuntu from scratch 
+https://wiki.ubuntu.com/KernelTeam/GitKernelBuild
+```bash
+#make olddefconfig
+make menuconfig
+make -j $(getconf _NPROCESSORS_ONLN) deb-pkg LOCALVERSION=-custom
+sudo dpkg -i linux-image-2.6.24-rc5-custom_2.6.24-rc5-custom-10.00.Custom_i386.deb
+sudo dpkg -i linux-headers-2.6.24-rc5-custom_2.6.24-rc5-custom-10.00.Custom_i386.deb
+sudo update-grub2 
+sudo sync 
+sudo reboot
+```
 #### Deb management 
 ```bash 
 dpkg -l | grep urserver 
