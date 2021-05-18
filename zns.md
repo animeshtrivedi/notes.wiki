@@ -561,3 +561,4 @@ atr@stosys-qemu-vm:/home/atr/src/zns-resources/scripts$ echo "hello world" | sud
 Success appended data to LBA 2
 atr@stosys-qemu-vm:/home/atr/src/zns-resources/scripts$ 
 ```
+test
