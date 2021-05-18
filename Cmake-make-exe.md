@@ -1,3 +1,6 @@
+### library order matters 
+https://stackoverflow.com/questions/30273089/undefined-reference-to-uuid-generate-even-though-i-use-luuid
+
 ### debugging make 
 ```
 make --just-print
