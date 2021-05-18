@@ -521,4 +521,32 @@ index 1620622..aafd2de 100644
         rm -f $(all_targets)
 atr@atr-XPS-13:~/vu/github/storage/libnvme$ 
 ```
+### all nvme cli examples 
+http://zonedstorage.io/projects/zns/ 
 
+they have basic r/w tests with zone appends as well. It worked in the VM
+
+```bash
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/scripts$ cat /sys/block/nvme0n1/queue/zoned
+host-managed
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/scripts$ cat /sys/block/nvme0n1/queue/chunk_sectors
+256
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/scripts$ cat /sys/block/nvme0n1/queue/nr_zones 
+128
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/scripts$ sudo nvme zns id-ctrl /dev/nvme0n1 
+NVMe ZNS Identify Controller:
+zasl    : 7
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/scripts$ sudo nvme zns id-ns /dev/nvme0n1
+ZNS Command Set Identify Namespace:
+zoc     : 0
+ozcs    : 0
+mar     : 0xffffffff
+mor     : 0xffffffff
+rrl     : 0
+frl     : 0
+lbafe  0: zsze:0x20 zdes:0
+lbafe  1: zsze:0x20 zdes:0 (in use)
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/scripts$ echo "hello world" | sudo nvme zns zone-append /dev/nvme0n1 -z 4096
+Success appended data to LBA 2
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/scripts$ 
+```
