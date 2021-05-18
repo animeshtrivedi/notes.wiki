@@ -521,6 +521,17 @@ index 1620622..aafd2de 100644
         rm -f $(all_targets)
 atr@atr-XPS-13:~/vu/github/storage/libnvme$ 
 ```
+### QEMU boot 
+```
+sudo /home/atr/src/qemu-6.0.0/build/qemu-system-x86_64 -name qemuzns -m 4G --enable-kvm -cpu host -smp 2 \
+	-hda /home/atr/xfs/images/ubuntu-20.04-zns.qcow \
+	-net user,hostfwd=tcp::7777-:22,hostfwd=tcp::2222-:2000 -net nic \
+	-drive file=/home/atr/xfs/images/znsssd.img,id=mynvme,format=raw,if=none \
+	-device nvme,serial=baz,id=nvme2,zoned.zasl=7\
+	-device nvme-ns,id=ns2,drive=mynvme,nsid=2,logical_block_size=4096,physical_block_size=4096,zoned=true,zoned.zone_size=131072,zoned.zone_capacity=131072,zoned.max_open=0,zoned.max_active=0,bus=nvme2
+```
+All code is at https://github.com/animeshtrivedi/zns-resources 
+
 ### all nvme cli examples 
 http://zonedstorage.io/projects/zns/ 
 
