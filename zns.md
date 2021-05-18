@@ -491,3 +491,33 @@ atr@node3:/home/atr/src/storage/fio$
   * the ioctl interface and primay code is 
     * oslib/blkzoned.h https://github.com/axboe/fio/blob/master/oslib/blkzoned.h 
     * oslib/linux-blkzoned.c https://github.com/axboe/fio/blob/master/oslib/linux-blkzoned.c (includes, #include <linux/blkzoned.h>) 
+### Compiling libnvme 
+Makefile is broken 
+```
+atr@atr-XPS-13:~/vu/github/storage/libnvme$ git diff 
+diff --git a/test/Makefile b/test/Makefile
+index 1620622..aafd2de 100644
+--- a/test/Makefile
++++ b/test/Makefile
+@@ -1,5 +1,5 @@
+ CFLAGS ?= -g -O2
+-override CFLAGS += -Wall -D_GNU_SOURCE -L../src/ -I../src/ -luuid
++override CFLAGS += -Wall -D_GNU_SOURCE -L../src/ -I../src/
+ 
+ include ../Makefile.quiet
+ 
+@@ -23,10 +23,10 @@ all: $(all_targets)
+ CXXFLAGS ?= -lstdc++
+ 
+ %: %.cc
+-       $(QUIET_CC)$(CC) $(CFLAGS) $(LDFLAGS) $(CXXFLAGS) -o $@ $< -lnvme
++       $(QUIET_CC)$(CXX) $(CFLAGS) $(LDFLAGS) $(CXXFLAGS) -o $@ $< -lnvme
+ 
+ %: %.c
+-       $(QUIET_CC)$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $< -lnvme
++       $(QUIET_CC)$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $< -lnvme -luuid
+ 
+ clean:
+        rm -f $(all_targets)
+atr@atr-XPS-13:~/vu/github/storage/libnvme$ 
+```
