@@ -1,3 +1,9 @@
+### debugging make 
+```
+make --just-print
+```
+https://www.oreilly.com/library/view/managing-projects-with/0596006101/ch12.html
+
 ### Library mess 
 LD_LIBRARY_PATH is the runtime, at the compile time it searches with -L 
 https://unix.stackexchange.com/questions/168340/where-is-ld-library-path-how-do-i-set-the-ld-library-path-env-variable
