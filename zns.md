@@ -485,3 +485,9 @@ Disk stats (read/write):
 atr@node3:/home/atr/src/storage/fio$ 
 ```
   * the size determines the amount to be written, hence the number of zones reset. 
+
+## 2nd round with NVMe ZNS in QEMU 
+### What does fio uses 
+  * the ioctl interface and primay code is 
+    * oslib/blkzoned.h https://github.com/axboe/fio/blob/master/oslib/blkzoned.h 
+    * oslib/linux-blkzoned.c https://github.com/axboe/fio/blob/master/oslib/linux-blkzoned.c (includes, #include <linux/blkzoned.h>) 
