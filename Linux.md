@@ -1,3 +1,9 @@
+### Change default editor 
+```bash
+    sudo update-alternatives --config editor
+```
+https://www.howtogeek.com/howto/ubuntu/change-the-default-editor-from-nano-on-ubuntu-linux/
+
 ### Evince/AppArmor issue 
 ```
 libmount.so.1: failed to map segment from shared object AppArmor
