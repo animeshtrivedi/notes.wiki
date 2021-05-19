@@ -54,6 +54,11 @@ Stage this hunk [y,n,q,a,d,/,j,J,g,s,e,?]?
 ```
 https://stackoverflow.com/questions/1085162/commit-only-part-of-a-file-in-git
 
+### Since 2.23 git 
+```
+git restore .
+```
+clean up the current working directory 
 
 ### Remove unwanted file from the last commit 
 ```
