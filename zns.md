@@ -635,6 +635,65 @@ atr@node3:/home/atr/src/storage/fio$
 ```
   * the size determines the amount to be written, hence the number of zones reset. 
 
+FIO example combinations
+```shell
+ 1071  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=140660178944 --size=$((512*1024*1024))
+ 1073  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024))--size=1G 
+ 1074  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024))--size=2G 
+ 1075  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024))--size=20G 
+ 1076  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024))--size=20G --ioengine=libaio --iodepth=8 --rw=write --bs=256K 
+ 1077  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024))--size=20G --ioengine=io_uring --iodepth=8 --rw=write --bs=256K 
+ 1078  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024))--size=1G --ioengine=io_uring --iodepth=8 --rw=write --bs=256K 
+ 1079  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024))--size=1G --ioengine=io_uring --iodepth=8 --rw=write --bs=64M 
+ 1080  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024))--size=1G --ioengine=io_uring --iodepth=8 --rw=write --bs=128K 
+ 1081  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024))--size=1G --ioengine=io_uring --iodepth=8 --rw=write --bs=4K 
+ 1084  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024))--size=512M --ioengine=io_uring --iodepth=8 --rw=write --bs=4K 
+ 1085  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=512M --ioengine=io_uring --iodepth=8 --rw=write --bs=4K 
+ 1086  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=1G --ioengine=io_uring --iodepth=8 --rw=write --bs=4K 
+ 1087  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=io_uring --iodepth=8 --rw=write --bs=4K 
+ 1088  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=io_uring --iodepth=8 --rw=write --bs=4K 
+ 1089  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=io_uring --iodepth=8 --rw=write --bs=4K --time_based 
+ 1090  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=io_uring --iodepth=8 --rw=write --bs=4K --help
+ 1091  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=io_uring --iodepth=8 --rw=write --bs=4K  runtime=30s --time_based
+ 1092  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=io_uring --iodepth=8 --rw=write --bs=4K  --runtime=30s --time_based
+ 1102  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=io_uring --iodepth=8 --rw=write --bs=4K  --runtime=30s --time_based
+ 1103  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=libaio --iodepth=1 --rw=write --bs=4K  --runtime=10s --time_based
+ 1104  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=libaio --iodepth=2 --rw=write --bs=4K  --runtime=10s --time_based
+ 1105  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=libaio --iodepth=2 --rw=write --bs=4K  --runtime=10s --time_based --thread=2
+ 1106  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=libaio --iodepth=1 --rw=write --bs=4K  --runtime=20s --time_based --thread=2
+ 1107  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=libaio --iodepth=1 --rw=write --bs=4K  --runtime=20s --time_based --thread=4
+ 1108  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=libaio --iodepth=1 --rw=write --bs=4K  --runtime=20s --time_based --thread=1
+ 1146  cd /home/atr/src/storage/fio
+ 1147  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=libaio --iodepth=1 --rw=write --bs=4K  --runtime=20s --time_based --thread=1 
+ 1148  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=libaio --iodepth=1 --rw=write --bs=4K  --runtime=20s --time_based --thread=1x 
+ 1149  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=libaio --iodepth=1 --rw=write --bs=4K  --runtime=20s --time_based --thread=2
+ 1150  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=libaio --iodepth=64 --rw=write --bs=4K  --runtime=20s --time_based --thread=2
+ 1151  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=libaio --iodepth=64 --rw=write --bs=4K  --runtime=20s --time_based --thread=1
+ 1152  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=libaio --iodepth=64 --rw=write --bs=4K  --runtime=30s --time_based --thread=1
+ 1153  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=libaio --iodepth=64 --rw=read --bs=4K  --runtime=30s --time_based --thread=1
+ 1171  cd /home/atr/src/storage/fio
+ 1172  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=libaio --iodepth=64 --rw=read --bs=4K  --runtime=30s --time_based --thread=1 
+ 1205  cd /home/atr/src/storage/fio
+ 1206  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=libaio --iodepth=64 --rw=read --bs=4K  --runtime=30s --time_based --thread=1
+ 1208  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=libaio --iodepth=64 --rw=write --bs=4K  --runtime=30s --time_based --thread=1
+ 1266  cd /home/atr/src/storage/fio 
+ 1267  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=libaio --iodepth=64 --rw=write --bs=4K  --runtime=30s --time_based --thread=1
+ 1271  #sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=libaio --iodepth=64 --rw=write --bs=4K  --runtime=30s --time_based --thread=1
+ 1272  sudo ./fio --name=animesh --filename=/dev/ram0 --direct=1 --offset=$((0*1024*1024)) --size=1G --ioengine=libaio --iodepth=64 --rw=write --bs=4K  --runtime=30s --time_based --thread=1
+ 1273  sudo ./fio --name=animesh --filename=/dev/ram0 --direct=1 --offset=$((0*1024*1024)) --size=1G --ioengine=libaio --iodepth=1 --rw=write --bs=4K  --runtime=30s --time_based --thread=1
+ 1274  sudo ./fio --name=animesh --filename=/dev/ram0 --direct=1 --offset=$((0*1024*1024)) --size=1G --ioengine=libaio --iodepth=1 --rw=read --bs=4K  --runtime=30s --time_based --thread=1
+ 1275  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=libaio --iodepth=1 --rw=write --bs=4K  --runtime=30s --time_based --thread=1
+ 1276  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=iouring --iodepth=1 --rw=write --bs=4K  --runtime=30s --time_based --thread=1
+ 1277  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=uring --iodepth=1 --rw=write --bs=4K  --runtime=30s --time_based --thread=1
+ 1278  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=ioring --iodepth=1 --rw=write --bs=4K  --runtime=30s --time_based --thread=1
+ 1279  sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=io_uring --iodepth=1 --rw=write --bs=4K  --runtime=30s --time_based --thread=1
+ 1280  sudo ./fio --name=animesh --numjobs=2 --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=io_uring --iodepth=1 --rw=write --bs=4K  --runtime=30s --time_based --thread=1
+ 1281  sudo ./fio --name=animesh --numjobs=2 --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=io_uring --iodepth=1 --rw=write --bs=4K  --runtime=30s --time_based --thread
+ 1282  sudo ./fio --name=animesh --numjobs=2 --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=io_uring --iodepth=1 --rw=write --bs=4K  --runtime=30s --time_based 
+ 1283  sudo ./fio --name=animesh --numjobs=2 --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=io_uring --iodepth=1 --rw=write --bs=4K  --runtime=30s --time_based --group_reporting 
+ 1284  sudo ./fio --name=animesh --numjobs=2 --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=2G --ioengine=io_uring --iodepth=1 --rw=write --bs=4K  --runtime=30s --time_based --group_reporting --thread
+
+```
 ## 2nd round with NVMe ZNS in QEMU 
 ### What does fio uses 
   * the ioctl interface and primay code is 
@@ -1558,3 +1617,10 @@ SLBA: 0x8f00     WP: 0x8f00     Cap: 0x100      State: EMPTY        Type: SEQWRI
 ..to 1024 zones (not shown)
 ...
 ```
+
+### Multiple version of libnvme 
+  * https://github.com/hgst/libnvme -- fork from SPDK
+        * Needs hugepages and probably a true direct access API (no support for ZNS)
+  * https://github.com/linux-nvme/libnvme/ -- using the driver passthrough ioctl interface
+  * https://blogs.oracle.com/linux/how-to-emulate-block-devices-with-qemu QEMU device emulation 
+
