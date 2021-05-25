@@ -1,3 +1,9 @@
+#### Convert PNGs printscreens to a PDF 
+```bash
+convert *.png file.pdf 
+```
+https://askubuntu.com/questions/158093/how-do-i-convert-a-png-to-pdf-with-only-the-default-packages-on-11-10
+
 #### Eliminate all free space lines 
 ```bash
 awk 'NF' filename 
