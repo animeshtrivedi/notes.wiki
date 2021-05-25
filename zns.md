@@ -349,7 +349,30 @@ export PKG_CONFIG_PATH=/home/atr/local/usr/local/lib/pkgconfig/:$PKG_CONFIG_PATH
 ```
 ./plugin/zenfs/util/zenfs mkfs --zbd=/dev/<zoned block device> --aux-path=<path to store LOG and LOCK files>
 ``` 
-What is the name you should pass here? there is a typo, it should be just  `--zbd=<zoned block device>` (without the dev) 
+What is the name you should pass here? there is a typo, it should be just  `--zbd=<zoned block device>` (without the dev)
+
+Also there is a size issue, 
+```shell
+atr@stosys-qemu-vm:/home/atr/src/rocksdb$ ~/src/zns-resources/scripts/create-nullblk-zone.sh 
+Usage: /home/atr//src/zns-resources/scripts/create-nullblk-zone.sh <sect size (B)> <zone size (MB)> <nr conv zones> <nr seq zones>
+atr@stosys-qemu-vm:/home/atr/src/rocksdb$ sudo ~/src/zns-resources/scripts/create-nullblk-zone.sh 4096 1 0 8 
+Created /dev/nullb0
+atr@stosys-qemu-vm:/home/atr/src/rocksdb$ sudo ./plugin/zenfs/util/zenfs mkfs --zbd=nullb0 --aux-path=/home/atr/rocksdb-aux-path/ 
+Error: aux path exists
+atr@stosys-qemu-vm:/home/atr/src/rocksdb$ sudo ./plugin/zenfs/util/zenfs mkfs --zbd=nullb0 --aux-path=/home/atr/rocksdb-aux-path-nullb0/ 
+Failed to open zoned block device: nullb0, error: Not implemented: To few zones on zoned block device (32 required)
+atr@stosys-qemu-vm:/home/atr/src/rocksdb$ sudo ~/src/zns-resources/scripts/destroy-nullblk-zone.sh 
+Usage: /home/atr//src/zns-resources/scripts/destroy-nullblk-zone.sh <nullb ID>
+atr@stosys-qemu-vm:/home/atr/src/rocksdb$ sudo ~/src/zns-resources/scripts/destroy-nullblk-zone.sh nullb0 
+/dev/nullbnullb0: No such device
+atr@stosys-qemu-vm:/home/atr/src/rocksdb$ sudo ~/src/zns-resources/scripts/destroy-nullblk-zone.sh 0 
+Destroyed /dev/nullb0
+atr@stosys-qemu-vm:/home/atr/src/rocksdb$ sudo ~/src/zns-resources/scripts/create-nullblk-zone.sh 4096 1 0 32 
+Created /dev/nullb0
+atr@stosys-qemu-vm:/home/atr/src/rocksdb$ sudo ./plugin/zenfs/util/zenfs mkfs --zbd=nullb0 --aux-path=/home/atr/rocksdb-aux-path-nullb0/ 
+INFO: For ZBD nullb0, device scheduler is set to mq-deadline.
+ZenFS file system created. Free space: 29 MB
+```
 
 #### Creation of the aux file? 
 ```shell
@@ -619,7 +642,7 @@ atr@node3:/home/atr/src/storage/fio$
     * oslib/linux-blkzoned.c https://github.com/axboe/fio/blob/master/oslib/linux-blkzoned.c (includes, #include <linux/blkzoned.h>) 
 ### Compiling libnvme 
 Makefile is broken 
-```
+```shell
 atr@atr-XPS-13:~/vu/github/storage/libnvme$ git diff 
 diff --git a/test/Makefile b/test/Makefile
 index 1620622..aafd2de 100644
