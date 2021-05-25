@@ -26,7 +26,7 @@ http://zonedstorage.io/introduction/zns/
   * What is `libzbc` --> libzbc is a user space library providing functions for manipulating ZBC and ZAC disks.
   
 #### Adding the util-linux 
-```bash
+```shell
 git clone https://github.com/karelzak/util-linux.git 
 # install autopoint and then usual configure --prefix=/home/atr/local; make; make install 
 # make install fails due to 
@@ -39,7 +39,7 @@ usermod -a -G tty atr
 ```
 
 #### Setting up the practical part 
-```bash
+```shell
 # modprobe null_blk nr_devices=1 zoned=1 # works 
 # modinfo 
 ...
@@ -61,14 +61,14 @@ parm:           zone_size:Zone size in MB when block device is zoned. Must be po
 parm:           zone_nr_conv:Number of conventional zones when block device is zoned. Default: 0 (uint)
 ```
 Features
-```bash
+```shell
 atr@atr-XPS-13:~$ cat /sys/kernel/config/nullb/features
 memory_backed,discard,bandwidth,cache,badblocks,zoned,zone_size
 atr@atr-XPS-13:~$ 
 ```
 
 #### Creating scripts and configuration 
-```bash
+```shell
 # location of the script, http://zonedstorage.io/getting-started/nullblk/ 
 atr@atr-XPS-13:~/local/bin$ ./create-nullblk-zone.sh 4096 64 4 8 
 
@@ -136,10 +136,111 @@ Links
 Follow the instructions and it mostly worked. 
 
 ```
+sudo apt install autoconf
 sudo apt-get install libgflags-dev
+sudo apt-get install libtool
+sudo apt install autoconf-archive
 ``` 
+The autoconf-archive is confusing...without it got error like
+
+```shell
+atr@stosys-qemu-vm:/home/atr/src/libzbd$ ./configure 
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make supports nested variables... (cached) yes
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ISO C89... none needed
+checking whether gcc understands -c and -o together... yes
+checking whether make supports the include directive... yes (GNU style)
+checking dependency style of gcc... gcc3
+checking how to run the C preprocessor... gcc -E
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking minix/config.h usability... no
+checking minix/config.h presence... no
+checking for minix/config.h... no
+checking whether it is safe to define __EXTENSIONS__... yes
+checking for special C compiler options needed for large files... no
+checking for _FILE_OFFSET_BITS value needed for large files... no
+checking for ar... ar
+checking the archiver (ar) interface... ar
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by gcc... /usr/bin/ld
+checking if the linker (/usr/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+checking the name lister (/usr/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/bin/ld option to reload object files... -r
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /usr/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... yes
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+./configure: line 9226: AX_PTHREAD: command not found
+checking for rpmbuild... notfound
+checking for rpm... notfound
+checking for libgen.h... no
+configure: error: Couldn't find libgen.h
+atr@stosys-qemu-vm:/home/atr/src/libzbd$ locate libgen.h
+/usr/include/libgen.h
+```
+Hint: https://github.com/ANSSI-FR/libapn/issues/1
+
+
 ### Compilation and run commands
-```bash
+```shell
 $# Update the make file to locate the path of the library 
 atr@atr-XPS-13:~/vu/github/storage/rocksdb$ git diff 
 diff --git a/Makefile b/Makefile
@@ -167,9 +268,31 @@ index 8571facaa..67dda5456 100644
  trace_analyzer: $(OBJ_DIR)/tools/trace_analyzer.o $(ANALYZE_OBJECTS) $(TOOLS_LIBRARY) $(LIBRARY)
         $(AM_LINK)
 atr@atr-XPS-13:~/vu/github/storage/rocksdb$ 
-
+```
+Building and running 
+```shell
 $ DEBUG_LEVEL=0 ROCKSDB_PLUGINS=zenfs DESTDIR=/home/atr/local/ make -j db_bench install
 $ sudo ./db_bench --fs_uri=zenfs://dev:nullb0 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction  --compression_type=none
+```
+
+Some more issues, if I do not do an install then failed compilation like this: 
+```text
+atr@stosys-qemu-vm:/home/atr/src/rocksdb/plugin/zenfs/util$ make
+Package rocksdb was not found in the pkg-config search path.
+Perhaps you should add the directory containing `rocksdb.pc'
+to the PKG_CONFIG_PATH environment variable
+No package 'rocksdb' found
+Package rocksdb was not found in the pkg-config search path.
+Perhaps you should add the directory containing `rocksdb.pc'
+to the PKG_CONFIG_PATH environment variable
+No package 'rocksdb' found
+g++   -o zenfs zenfs.cc 
+zenfs.cc:15:10: fatal error: rocksdb/file_system.h: No such file or directory
+   15 | #include <rocksdb/file_system.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Makefile:12: zenfs] Error 1
+atr@stosys-qemu-vm:/home/atr/src/rocksdb/plugin/zenfs/util$ cd -
 ```
 What did not work
 ### Non standard building, compiling and linking paths 
@@ -178,11 +301,14 @@ so much pain, so much pain
   * export CPATH=:/home/atr/local/include/:/home/atr/local/usr/local/include/: (put this in the bashrc) 
 #### Rocksb compilcation guide: 
 https://github.com/facebook/rocksdb/blob/master/INSTALL.md 
+```
+$DEBUG_LEVEL=0 ROCKSDB_PLUGINS=zenfs make -j db_bench #(i skipped the install step, but include db_bench) 
+```
 
 #### How to include shared library execution path for a loader 
 Some part of bash/sudo can be preserved with `sudo env "PATH=$PATH;LD_LIBRARY_PATH=$LD_LIBRARY_PATH" zbd` 
 
-```bash
+```shell
 atr@node3:/home/atr/src/storage/rocksdb$ ldd ./plugin/zenfs/util/zenfs 
 	linux-vdso.so.1 (0x00007fff8d54c000)
 	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fc3b17b4000)
@@ -209,14 +335,14 @@ atr@node3:/home/atr/src/storage/rocksdb$ sudo ldd ./plugin/zenfs/util/zenfs
 	/lib64/ld-linux-x86-64.so.2 (0x00007fb2f9400000)
 ```
 I had to modify the Makefile to explicity put in the path with the loader flags 
-```bash
+```shell
 -Wl,-rpath,/home/atr/local/lib/ -Wl,/home/atr/local/usr/local/lib/ 
 ```
 Again there was a bit of mess where to put these flags in the Makefile, AF_LINK flags from RocsDB file did not pick it up. 
 
 #### PKG config 
 These build and compile dependencies are picked up (unsuccessfuly by zenfs building) 
-```bash
+```shell
 export PKG_CONFIG_PATH=/home/atr/local/usr/local/lib/pkgconfig/:$PKG_CONFIG_PATH
 ``` 
 #### What is the device name? 
@@ -226,7 +352,7 @@ export PKG_CONFIG_PATH=/home/atr/local/usr/local/lib/pkgconfig/:$PKG_CONFIG_PATH
 What is the name you should pass here? there is a typo, it should be just  `--zbd=<zoned block device>` (without the dev) 
 
 #### Creation of the aux file? 
-```bash
+```shell
 atr@node3:/home/atr/src/storage/rocksdb$ sudo ./db_bench --fs_uri=zenfs://dev:nullb0 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction
  I am here withthe path nullb0 
 HERE zdb_open with /dev/nullb0 ret code 3 
@@ -242,7 +368,7 @@ open error: Invalid argument: Compression type Snappy is not linked with the bin
 ``` 
 ### Disable compression setup for now 
 https://github.com/facebook/rocksdb/issues/761 
-```bash
+```shell
 atr@node3:/home/atr/src/storage/rocksdb$ sudo ./db_bench --fs_uri=zenfs://dev:nullb0 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction  --compression_type=none 
  I am here withthe path nullb0 
 HERE zdb_open with /dev/nullb0 ret code 3 
@@ -274,7 +400,7 @@ atr@node3:/home/atr/src/storage/rocksdb$
 ``` 
 
 Doing ls -l on the zenfs, kind of primitive and broken 
-```bash
+```shell
 atr@node3:/home/atr/src/storage/rocksdb/plugin/zenfs$ sudo ./util/zenfs list --zbd nullb0 --path rocksdbtest/dbbench/ 
 HDHDHDHD
  I am here withthe path nullb0 
@@ -308,7 +434,7 @@ atr@node3:/home/atr/src/storage/rocksdb/plugin/zenfs$
 #### What was written and where after the RocksDB test 
 DB log 
 
-```bash
+```shell
 atr@node3:/home/atr/src/storage/rocksdb$ sudo ./db_bench --fs_uri=zenfs://dev:nullb0 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction --compression_type=none
 [atr] Allocating a new NewZenFS from uri = zenfs://dev:nullb0 and dev = nullb0 
 [atr] readonly = 0 read_f_ 4 read_direct_f (why a second pointer) 5 and write_f_ 6 , info.mode is ZBD_DM_HOST_MANAGED 
@@ -356,7 +482,7 @@ fillrandom   :      19.850 micros/op 50378 ops/sec;    5.6 MB/s
 $
 ```
 From the log, what was eventually written and where 
-```bash
+```shell
 2021/05/04-09:28:40.083910 7f170499aac0 ZenFS shutting down
 2021/05/04-09:28:40.083918 7f170499aac0 [DEBUG] Zone 0x2C000000 used capacity: 304 bytes (0 MB)
 2021/05/04-09:28:40.083923 7f170499aac0 [DEBUG] Zone 0x30000000 used capacity: 6152 bytes (0 MB)
@@ -390,7 +516,7 @@ From the log, what was eventually written and where
       * Zenfs says that: ZenFS depends on libzbd and Linux kernel 5.4 or later to perform zone management operations. To use ZenFS on SSDs with Zoned Namespaces kernel 5.9 or later is required. 
     * libzdb also have a nice GUI visualizer 
     * `sudo blkzone report /dev/nullb0` command is somehow broken in the size of zones it reports. 
-```bash
+```shell
 atr@node3:/home/atr/src/storage/rocksdb$ sudo blkzone report /dev/nullb0
   start: 0x000000000, len 0x020000, wptr 0x000000 reset:0 non-seq:0, zcond: 0(nw) [type: 1(CONVENTIONAL)]
   start: 0x000020000, len 0x020000, wptr 0x000000 reset:0 non-seq:0, zcond: 0(nw) [type: 1(CONVENTIONAL)]
@@ -448,7 +574,7 @@ What does `fio` supports, http://zonedstorage.io/benchmarking/fio/
   * libzbc : https://github.com/axboe/fio/blob/master/engines/libzbc.c 
   * libzbd : https://github.com/axboe/fio/blob/master/zbd.h 
 
-```bash
+```shell
 atr@node3:/home/atr/src/storage/fio$ sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=io_uring --iodepth=8 --rw=write --bs=4K 
 animesh: (g=0): rw=write, bs=(R) 4096B-4096B, (W) 4096B-4096B, (T) 4096B-4096B, ioengine=io_uring, iodepth=8
 fio-3.26-39-g6308
@@ -523,6 +649,55 @@ atr@atr-XPS-13:~/vu/github/storage/libnvme$
 ```
 ### QEMU boot 
 ```
+#!/bin/bash 
+
+#qemu-img create -f raw znsssd.img 16777216
+echo "needs qemu 6.0.0 or above" 
+
+sudo /home/atr/src/qemu-6.0.0/build/qemu-system-x86_64 -name qemuzns -m 4G --enable-kvm -cpu host -smp 2 \
+	-hda /home/atr/xfs/images/ubuntu-20.04-zns.qcow \
+	-net user,hostfwd=tcp::7777-:22,hostfwd=tcp::2222-:2000 -net nic \
+	-drive file=/home/atr/xfs/images/znsssd.img,id=znsd,format=raw,if=none \
+	-drive file=/home/atr/xfs/images/nvmessd.img,id=nvmd,format=raw,if=none \
+	-device nvme,drive=nvmd,serial=1234,physical_block_size=4096,logical_block_size=4096\
+	-device nvme,serial=baz,id=nvme2,zoned.zasl=7\
+	-device nvme-ns,id=ns2,drive=znsd,nsid=2,logical_block_size=4096,physical_block_size=4096,zoned=true,zoned.zone_size=131072,zoned.zone_capacity=131072,zoned.max_open=0,zoned.max_active=0,bus=nvme2
+
+
+# https://github.com/qemu/qemu/blob/master/hw/nvme/ctrl.c
+# * - `zoned.zasl`
+# *   Indicates the maximum data transfer size for the Zone Append command. Like
+# *   `mdts`, the value is specified as a power of two (2^n) and is in units of
+# *   the minimum memory page size (CAP.MPSMIN). The default value is 0 (i.e.
+# *   defaulting to the value of `mdts`).
+# *
+
+#  * Setting `zoned` to true selects Zoned Command Set at the namespace.
+# * In this case, the following namespace properties are available to configure
+# * zoned operation:
+# *     zoned.zone_size=<zone size in bytes, default: 128MiB>
+# *         The number may be followed by K, M, G as in kilo-, mega- or giga-.
+# *
+# *     zoned.zone_capacity=<zone capacity in bytes, default: zone size>
+# *         The value 0 (default) forces zone capacity to be the same as zone
+# *         size. The value of this property may not exceed zone size.
+# *
+# *     zoned.descr_ext_size=<zone descriptor extension size, default 0>
+# *         This value needs to be specified in 64B units. If it is zero,
+# *         namespace(s) will not support zone descriptor extensions.
+# *
+# *     zoned.max_active=<Maximum Active Resources (zones), default: 0>
+# *         The default value means there is no limit to the number of
+# *         concurrently active zones.
+# *
+# *     zoned.max_open=<Maximum Open Resources (zones), default: 0>
+# *         The default value means there is no limit to the number of
+# *         concurrently open zones.
+# *
+# *     zoned.cross_read=<enable RAZB, default: false>
+# *         Setting this property to true enables Read Across Zone Boundaries.
+# */
+# --older verion 
 sudo /home/atr/src/qemu-6.0.0/build/qemu-system-x86_64 -name qemuzns -m 4G --enable-kvm -cpu host -smp 2 \
 	-hda /home/atr/xfs/images/ubuntu-20.04-zns.qcow \
 	-net user,hostfwd=tcp::7777-:22,hostfwd=tcp::2222-:2000 -net nic \
@@ -537,7 +712,7 @@ http://zonedstorage.io/projects/zns/
 
 they have basic r/w tests with zone appends as well. It worked in the VM
 
-```bash
+```shell
 atr@stosys-qemu-vm:/home/atr/src/zns-resources/scripts$ cat /sys/block/nvme0n1/queue/zoned
 host-managed
 atr@stosys-qemu-vm:/home/atr/src/zns-resources/scripts$ cat /sys/block/nvme0n1/queue/chunk_sectors
@@ -574,7 +749,7 @@ atr@stosys-qemu-vm:/home/atr/src/zns-resources/scripts$
 https://github.com/qemu/qemu/blob/master/hw/nvme/ctrl.c#L23
 
 ### example of feature-id 
-```bash
+```shell
 atr@node3:/home/atr/src/zns-resources$ sudo nvme get-feature -H -f 1  /dev/nvme1n1  
 get-feature:0x1 (Arbitration), Current value:00000000
 	High Priority Weight   (HPW): 1
@@ -607,7 +782,7 @@ I have not tired supporting the extended report attributes.
 
 #### How do I find out the transfer units for an NVMe device?
 the LBA size can be extracted from identify the namespace command, like 
-```bash
+```shell
 atr@node3:/home/atr/src/zns-resources/zns-rw-example$ sudo nvme id-ns /dev/nvme1n1 
 NVME Identify Namespace 1:
 nsze    : 0x209a97b0
@@ -644,7 +819,7 @@ lbaf  0 : ms:0   lbads:9  rp:0x2 (in use)  # This is 9, 2^9 = 512 bytes
 atr@node3:/home/atr/src/zns-resources/zns-rw-example$
 ```
 Another examples from the VM  
-```bash
+```shell
 atr@stosys-qemu-vm:~$ sudo nvme id-ns /dev/nvme0n1 
 NVME Identify Namespace 1:
 nsze    : 0x800
@@ -689,7 +864,7 @@ atr@stosys-qemu-vm:~$
 It has two supported sizes, 512 bytes and 4096 bytes. The latter one is in use. 
 
 I also print this in the ZNS example code 
-```bash
+```shell
 a specific device name is passed : /dev/nvme1n1 
 device /dev/nvme1n1 opened successfully 3 
 nsze    : 0x1000
@@ -778,7 +953,7 @@ asociated with the controller too, like
   * CAP.MPSMIN 
 
 ##### Getting MDTS 
-```bash
+```shell
 atr@stosys-qemu-vm:~$ sudo nvme id-ctrl /dev/nvme0n1 
 NVME Identify Controller:
 vid       : 0x1b36
@@ -877,7 +1052,7 @@ CC.MPS that is smaller than this value.
 
 This information is in the Offset 0h: CAP – Controller Capabilities register. See section 3.1.1 in the NVMe specification (figure 69). 
 How do I read this register? Using nvme-cli command 
-```bash
+```shell
 atr@stosys-qemu-vm:~$ sudo nvme show-regs -H /dev/nvme1 
 cap     : 4018200f0107ff
 	Controller Memory Buffer Supported (CMBS): The Controller Memory Buffer is Not Supported
@@ -1068,13 +1243,295 @@ So now, there are few combinations possible:
       * `NVME_IDENTIFY_CNS_NS` with `NVM_CSI_NVM` = `struct nvme_id_ns` (I am not sure if NVMe CSI have other ds?) (works with normal QEMU NVMe and ZNS devices)
       * `NVME_IDENTIFY_CNS_NS` with `NVM_CSI_ZNS` = `struct nvme_zns_id_ns` (Defined in the ZNS specification at figure 10, section 3.1.2) (fails with normal NVMe device, works with ZNS devices)
 The failure of the identify ZNS namespace is how currently I am figuring out a ZNS device.
-        
+
 ### QEMU NVMe ZNS device are not persistent 
 QEMU VM restart unconditionally initialized Zones inside the device. See here https://github.com/qemu/qemu/blob/master/hw/nvme/ns.c#L235
 
 This could be a small project to fix this. There are clear shutdown and init functions that can be used to read/write metadata and data back to the device. 
 
-####Using sudo alias to resolve path issues 
-```bash
+### Zone Append Example 
+```shell
+
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/zns-rw-example$ sudo nvme zns zone-append -zslba 0 -z 4096 -d ./4096slba0 -f /dev/nvme1n1 
+Success appended data to LBA 2
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/zns-rw-example$ sudo nvme zns zone-append -zslba 0 -z 4096 -d ./4096slba0 -f /dev/nvme1n1 
+Success appended data to LBA 3
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/zns-rw-example$ sudo nvme zns zone-append -zslba 0 -z 4096 -d ./4096slba0 -f /dev/nvme1n1 
+Success appended data to LBA 4
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/zns-rw-example$ sudo nvme zns zone-append -zslba 0 -z 4096 -d ./4096slba0 -f /dev/nvme1n1 
+Success appended data to LBA 5
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/zns-rw-example$ sudo nvme zns zone-append -zslba 0 -z 4096 -d ./4096slba0 -f /dev/nvme1n1 
+Success appended data to LBA 6
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/zns-rw-example$ sudo nvme zns zone-append -zslba 0 -z 4096 -d ./4096slba0 -f /dev/nvme1n1 
+Success appended data to LBA 7
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/zns-rw-example$ sudo nvme zns zone-append -zslba 0 -z 4096 -d ./4096slba0 -f /dev/nvme1n1 
+Success appended data to LBA 8
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/zns-rw-example$ sudo nvme zns report-zones /dev/nvme1n1 | less
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/zns-rw-example$ sudo nvme zns report-zones /dev/nvme1n1 | head -5 
+nr_zones: 128
+SLBA: 0x0        WP: 0x9        Cap: 0x20       State: IMP_OPENED   Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x20       WP: 0x20       Cap: 0x20       State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x40       WP: 0x40       Cap: 0x20       State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x60       WP: 0x60       Cap: 0x20       State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+atr@stosys-qemu-vm:/home/atr/src/zns-resources/zns-rw-example$
+```
+
+#### Using sudo alias to resolve path issues 
+```shell
 alias sudo='sudo env "PATH=$PATH;LD_LIBRARY_PATH=$LD_LIBRARY_PATH"'
+```
+#### QEMU 
+```shell
+atr@atr-XPS-13:~/vu/github/animeshtrivedi/qemu$ ./configure --target-list=x86_64-softmmu --enable-kvm --enable-linux-aio --enable-trace-backends=log --disable-werror 
+```
+
+All QEMU NVMe config 
+```shell
+atr@node3:/home/atr/src/zns-resources/scripts$ qemu-system-x86_64 -device nvme,help
+nvme options:
+  acpi-index=<uint32>    -  (default: 0)
+  addr=<int32>           - Slot and optional function number, example: 06.0 or 06 (default: -1)
+  aer_max_queued=<uint32> -  (default: 64)
+  aerl=<uint8>           -  (default: 3)
+  bootindex=<int32>
+  cmb_size_mb=<uint32>   -  (default: 0)
+  discard_granularity=<size> -  (default: 4294967295)
+  drive=<str>            - Node name or ID of a block device to use as a backend
+  failover_pair_id=<str>
+  logical_block_size=<size> - A power of two between 512 B and 2 MiB (default: 0)
+  max_ioqpairs=<uint32>  -  (default: 64)
+  mdts=<uint8>           -  (default: 7)
+  min_io_size=<size>     -  (default: 0)
+  msix_qsize=<uint16>    -  (default: 65)
+  multifunction=<bool>   - on/off (default: false)
+  num_queues=<uint32>    -  (default: 0)
+  opt_io_size=<size>     -  (default: 0)
+  physical_block_size=<size> - A power of two between 512 B and 2 MiB (default: 0)
+  pmrdev=<link<memory-backend>>
+  rombar=<uint32>        -  (default: 1)
+  romfile=<str>
+  romsize=<uint32>       -  (default: 4294967295)
+  serial=<str>
+  share-rw=<bool>        -  (default: false)
+  smart_critical_warning=<uint8>
+  subsys=<link<nvme-subsys>>
+  use-intel-id=<bool>    -  (default: false)
+  vsl=<uint8>            -  (default: 7)
+  write-cache=<OnOffAuto> - on/off/auto (default: "auto")
+  x-pcie-extcap-init=<bool> - on/off (default: true)
+  x-pcie-lnksta-dllla=<bool> - on/off (default: true)
+  zoned.zasl=<uint8>     -  (default: 0)
+atr@node3:/home/atr/src/zns-resources/scripts$
+
+```
+
+## RocksDB setup 
+the device is too small 
+```shell
+atr@stosys-qemu-vm:/home/atr/src/rocksdb$ sudo ./db_bench --fs_uri=zenfs://dev:nvme1n1 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction  --compression_type=none 
+Initializing RocksDB Options from the specified file
+Initializing RocksDB Options from command-line flags
+RocksDB:    version 6.20
+Date:       Tue May 25 13:09:47 2021
+CPU:        8 * Intel(R) Xeon(R) Silver 4210R CPU @ 2.40GHz
+CPUCache:   16384 KB
+Keys:       16 bytes each (+ 0 bytes user-defined timestamp)
+Values:     100 bytes each (50 bytes after compression)
+Entries:    1000000
+Prefix:    0 bytes
+Keys per prefix:    0
+RawSize:    110.6 MB (estimated)
+FileSize:   62.9 MB (estimated)
+Write rate: 0 bytes/second
+Read rate: 0 ops/second
+Compression: NoCompression
+Compression sampling rate: 0
+Memtablerep: skip_list
+Perf Level: 1
+------------------------------------------------
+Initializing RocksDB Options from the specified file
+Initializing RocksDB Options from command-line flags
+DB path: [rocksdbtest/dbbench]
+put error: IO error: No space left on device: Zone allocation failure
+```
+Now I made a device with 1MB zones, 4096 LBA and size 1GB, then 
+```shell
+atr@stosys-qemu-vm:/home/atr/src/rocksdb$ sudo ./db_bench --fs_uri=zenfs://dev:nvme1n1 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction  --compression_type=none 
+Initializing RocksDB Options from the specified file
+Initializing RocksDB Options from command-line flags
+RocksDB:    version 6.20
+Date:       Tue May 25 13:24:08 2021
+CPU:        8 * Intel(R) Xeon(R) Silver 4210R CPU @ 2.40GHz
+CPUCache:   16384 KB
+Keys:       16 bytes each (+ 0 bytes user-defined timestamp)
+Values:     100 bytes each (50 bytes after compression)
+Entries:    1000000
+Prefix:    0 bytes
+Keys per prefix:    0
+RawSize:    110.6 MB (estimated)
+FileSize:   62.9 MB (estimated)
+Write rate: 0 bytes/second
+Read rate: 0 ops/second
+Compression: NoCompression
+Compression sampling rate: 0
+Memtablerep: skip_list
+Perf Level: 1
+------------------------------------------------
+Initializing RocksDB Options from the specified file
+Initializing RocksDB Options from command-line flags
+DB path: [rocksdbtest/dbbench]
+fillrandom   :       2.448 micros/op 408442 ops/sec;   45.2 MB/s
+```
+
+then the zone reports as 
+
+```shell
+atr@stosys-qemu-vm:/home/atr/src/rocksdb$ sudo nvme zns report-zones /dev/nvme1n1 
+nr_zones: 1024
+SLBA: 0x0        WP: 0x0        Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x100      WP: 0x142      Cap: 0x100      State: IMP_OPENED   Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x200      WP: 0x200      Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x300      WP: 0x305      Cap: 0x100      State: IMP_OPENED   Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x400      WP: 0x403      Cap: 0x100      State: IMP_OPENED   Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x500      WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x600      WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x700      WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x800      WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x900      WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0xa00      WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0xb00      WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0xc00      WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0xd00      WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0xe00      WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0xf00      WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1000     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1100     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1200     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1300     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1400     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1500     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1600     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1700     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1800     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1900     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1a00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1b00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1c00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1d00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1e00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x1f00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2000     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2100     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2200     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2300     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2400     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2500     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2600     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2700     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2800     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2900     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2a00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2b00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2c00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2d00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2e00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x2f00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3000     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3100     WP: 0x318d     Cap: 0x100      State: IMP_OPENED   Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3200     WP: 0x3254     Cap: 0x100      State: IMP_OPENED   Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3300     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3400     WP: 0x3400     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3500     WP: 0x3500     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3600     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3700     WP: 0x3700     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3800     WP: 0x3800     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3900     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3a00     WP: 0x3a00     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3b00     WP: 0x3b00     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3c00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3d00     WP: 0x3d00     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3e00     WP: 0x3e00     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x3f00     WP: 0x3f00     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4000     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4100     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4200     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4300     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4400     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4500     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4600     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4700     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4800     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4900     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4a00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4b00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4c00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4d00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4e00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x4f00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5000     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5100     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5200     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5300     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5400     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5500     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5600     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5700     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5800     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5900     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5a00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5b00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5c00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5d00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5e00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x5f00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6000     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6100     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6200     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6300     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6400     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6500     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6600     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6700     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6800     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6900     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6a00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6b00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6c00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6d00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6e00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x6f00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7000     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7100     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7200     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7300     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7400     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7500     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7600     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7700     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7800     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7900     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7a00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7b00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7c00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7d00     WP: 0x7d00     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7e00     WP: 0x7e00     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x7f00     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8000     WP: 0x8000     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8100     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8200     WP: 0x8200     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8300     WP: 0x8300     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8400     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8500     WP: 0x8500     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8600     WP: 0x8600     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8700     WP: 0xffffffffffffffff Cap: 0x100      State: FULL         Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8800     WP: 0x8800     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8900     WP: 0x8900     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8a00     WP: 0x8a00     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8b00     WP: 0x8b00     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8c00     WP: 0x8c00     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8d00     WP: 0x8d00     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8e00     WP: 0x8e00     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+SLBA: 0x8f00     WP: 0x8f00     Cap: 0x100      State: EMPTY        Type: SEQWRITE_REQ   Attrs: 0x0
+..to 1024 zones (not shown)
+...
 ```
