@@ -1,3 +1,31 @@
+# Setting up submodules 
+
+```shell 
+# in an already other git 
+git submodule add git@github.com:animeshtrivedi/test.git test 
+Cloning into '/home/atr/vu/github/animeshtrivedi/zns-resources/test'...
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Total 3 (delta 0), reused 3 (delta 0), pack-reused 0
+Receiving objects: 100% (3/3), done.
+$ git submodule update --init --recursive
+$ cd test/
+$ ls
+README.md
+```
+https://github.blog/2016-02-01-working-with-submodules/
+
+
+For error about the branch 
+
+```shell
+fatal: You are on a branch yet to be born
+Unable to checkout submodule 'test'
+# delete the .git/submodule/test <-- whatever folder was the repo name
+```
+https://stackoverflow.com/questions/11887203/you-are-on-a-branch-yet-to-be-born-when-adding-git-submodule
+
+
 # https://github.com/git-tips/tips
 # http://ohshitgit.com/
 ### Get tag creation dates 
