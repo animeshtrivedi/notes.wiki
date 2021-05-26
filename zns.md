@@ -334,9 +334,26 @@ atr@node3:/home/atr/src/storage/rocksdb$ sudo ldd ./plugin/zenfs/util/zenfs
 	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fb2f8987000)
 	/lib64/ld-linux-x86-64.so.2 (0x00007fb2f9400000)
 ```
-I had to modify the Makefile to explicity put in the path with the loader flags 
+I had to modify the Makefile in `zenfs/utils/Makefile` to explicity put in the path with the loader flags 
 ```shell
 -Wl,-rpath,/home/atr/local/lib/ -Wl,/home/atr/local/usr/local/lib/ 
+
+atr@atr-XPS-13:~/vu/github/storage/rocksdb/plugin/zenfs$ git diff 
+diff --git a/util/Makefile b/util/Makefile
+index 3bd0ea1..e3dc5b4 100644
+--- a/util/Makefile
++++ b/util/Makefile
+@@ -9,7 +9,7 @@ LIBS = $(shell pkg-config --static --libs rocksdb)
+ all: $(TARGET)
+ 
+ $(TARGET): $(TARGET).cc
+-       $(CC) $(CPPFLAGS)  -o $(TARGET) $< $(LIBS)
++       $(CC) $(CPPFLAGS) -L/home/atr/local/lib/ -L/home/atr/local/usr/local/lib/ -Wl,-rpath=/home/atr/local/lib  -o $(TARGET) $< $(LIBS)
+ 
+ clean:
+        $(RM) $(TARGET)
+atr@atr-XPS-13:~/vu/github/storage/rocksdb/plugin/zenfs$ 
+
 ```
 Again there was a bit of mess where to put these flags in the Makefile, AF_LINK flags from RocsDB file did not pick it up. 
 
