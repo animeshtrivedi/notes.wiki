@@ -409,6 +409,10 @@ open error: Invalid argument: Compression type Snappy is not linked with the bin
 ### Disable compression setup for now 
 https://github.com/facebook/rocksdb/issues/761 
 ```shell
+./db_bench --fs_uri=zenfs://dev:nullb0 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction  --compression_type=none 
+```
+
+```shell
 atr@node3:/home/atr/src/storage/rocksdb$ sudo ./db_bench --fs_uri=zenfs://dev:nullb0 --benchmarks=fillrandom --use_direct_io_for_flush_and_compaction  --compression_type=none 
  I am here withthe path nullb0 
 HERE zdb_open with /dev/nullb0 ret code 3 
