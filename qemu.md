@@ -1,3 +1,22 @@
+#### VNC tunnel example 
+```shell
+ssh -L 127.0.0.1:6000:127.0.0.1:5900 atr@node3
+```
+This makes the traffic on node3 127.0.0.1:5900 to be available on my local machine on 6000, via node3 
+
+#### Missing firmware files 
+```
+qemu: could not load PC BIOS 'bios-256k.bin'
+```
+something like this means that the build was messed up. Follow the readme 
+```
+mkdir build
+cd build
+../configure
+make
+```
+https://github.com/qemu/qemu
+
 #### Compressing images 
 ```
 qemu-img convert -c -O qcow2 ubuntu-20.04-stosys-fresh-installed.qcow shrunk.qcow2
