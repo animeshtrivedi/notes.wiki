@@ -4,6 +4,8 @@ ssh -L 127.0.0.1:6000:127.0.0.1:5900 atr@node3
 ```
 This makes the traffic on node3 127.0.0.1:5900 to be available on my local machine on 6000, via node3 
 
+See this: https://linuxize.com/post/how-to-setup-ssh-tunneling/ 
+
 #### Missing firmware files 
 ```
 qemu: could not load PC BIOS 'bios-256k.bin'
