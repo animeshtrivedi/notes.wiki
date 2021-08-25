@@ -1,4 +1,57 @@
 ### Packages on a fresh systems 
+#### uuid downgrade on ubuntu 20 
+```shell
+atr@atr-xps-13:~/vu/github/xnvme$ sudo apt-get install uuid-dev 
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+Some packages could not be installed. This may mean that you have
+requested an impossible situation or if you are using the unstable
+distribution that some required packages have not yet been created
+or been moved out of Incoming.
+The following information may help to resolve the situation:
+
+The following packages have unmet dependencies:
+ uuid-dev : Depends: libuuid1 (= 2.34-0.1ubuntu9) but 2.34-0.1ubuntu9.1 is to be installed
+E: Unable to correct problems, you have held broken packages.
+atr@atr-xps-13:~/vu/github/xnvme$ sudo apt-get install libuuid1=2.34-0.1ubuntu9
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+The following packages will be DOWNGRADED:
+  libuuid1
+0 upgraded, 0 newly installed, 1 downgraded, 0 to remove and 0 not upgraded.
+Need to get 20.1 kB of archives.
+After this operation, 0 B of additional disk space will be used.
+Do you want to continue? [Y/n] y
+Get:1 http://nl.archive.ubuntu.com/ubuntu focal/main amd64 libuuid1 amd64 2.34-0.1ubuntu9 [20.1 kB]
+Fetched 20.1 kB in 0s (290 kB/s)    
+dpkg: warning: downgrading libuuid1:amd64 from 2.34-0.1ubuntu9.1 to 2.34-0.1ubuntu9
+(Reading database ... 218997 files and directories currently installed.)
+Preparing to unpack .../libuuid1_2.34-0.1ubuntu9_amd64.deb ...
+Unpacking libuuid1:amd64 (2.34-0.1ubuntu9) over (2.34-0.1ubuntu9.1) ...
+Setting up libuuid1:amd64 (2.34-0.1ubuntu9) ...
+Processing triggers for libc-bin (2.31-0ubuntu9.2) ...
+atr@atr-xps-13:~/vu/github/xnvme$ sudo apt-get install uuid-dev 
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+The following NEW packages will be installed:
+  uuid-dev
+0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
+Need to get 33.6 kB of archives.
+After this operation, 171 kB of additional disk space will be used.
+Get:1 http://nl.archive.ubuntu.com/ubuntu focal/main amd64 uuid-dev amd64 2.34-0.1ubuntu9 [33.6 kB]
+Fetched 33.6 kB in 0s (1,022 kB/s)  
+Selecting previously unselected package uuid-dev:amd64.
+(Reading database ... 218997 files and directories currently installed.)
+Preparing to unpack .../uuid-dev_2.34-0.1ubuntu9_amd64.deb ...
+Unpacking uuid-dev:amd64 (2.34-0.1ubuntu9) ...
+Setting up uuid-dev:amd64 (2.34-0.1ubuntu9) ...
+Processing triggers for man-db (2.9.1-1) ...
+atr@atr-xps-13:~/vu/github/xnvme$ 
+```
+https://askubuntu.com/questions/881629/problem-installing-uuid-dev
 
 ### ssh need 600 files 
 ```shell
