@@ -1645,3 +1645,7 @@ SLBA: 0x8f00     WP: 0x8f00     Cap: 0x100      State: EMPTY        Type: SEQWRI
   * https://github.com/linux-nvme/libnvme/ -- using the driver passthrough ioctl interface
   * https://blogs.oracle.com/linux/how-to-emulate-block-devices-with-qemu QEMU device emulation 
 
+## Aug, 15th 2021 
+
+Compiling xNVMe, to disable SPDK BE (./configure --disable-be-spdk) 
+https://xnvme.io/docs/latest/getting_started/
