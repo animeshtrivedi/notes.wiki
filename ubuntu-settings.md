@@ -67,6 +67,10 @@ Just install with aptitude (first need to install), and then accept its suggesti
 `sudo apt install libpixman-1-dev libcairo2-dev libpango1.0-dev libjpeg8-dev libgif-dev `
 https://github.com/Automattic/node-canvas/issues/1065
 
+### The big missing stuff 
+```shell
+sudo apt-get install gdm3 gnome-characters gnome-shell gnome-shell-extension-appindicator gnome-shell-extension-desktop-icons gnome-shell-extension-ubuntu-dock gnome-software gnome-software-plugin-snap gstreamer1.0-packagekit gvfs-bin libglib2.0-bin lightdm nautilus packagekit packagekit-tools software-properties-common software-properties-gtk tracker tracker-extract tracker-miner-fs ubuntu-session ubuntu-settings ubuntu-software unity unity-session unity-tweak-tool
+```
 ## old 
 
 Default terminal sudo update-alternatives --config x-terminal-emulator
