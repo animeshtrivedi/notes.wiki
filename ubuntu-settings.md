@@ -1,3 +1,9 @@
+## Aug 24th 2021 
+* Remove nemo desktop (apt remove nemo) and then install again. 
+* install sudo apt-get install compizconfig-settings-manager (for increasing the number of workspaces) 
+* remove genome tracker: https://www.linuxuprising.com/2019/07/how-to-completely-disable-tracker.html 
+
+## old 
 
 Default terminal sudo update-alternatives --config x-terminal-emulator
 
