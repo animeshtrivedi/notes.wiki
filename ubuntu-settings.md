@@ -31,6 +31,41 @@ vlc                3.0.16                      2344   latest/stable    videolanâ
 ```
 https://techwiser.com/remove-snap-ubuntu/
 
+### the default has issues with gcc 9, multiple application fails to cleanly install 
+including linux kernel. (http://lkml.iu.edu/hypermail/linux/kernel/1906.3/01818.html, https://bugs.launchpad.net/ubuntu/+source/gcc-9/+bug/1830961)
+
+Switch to gcc 8. 
+```shell
+sudo update-alternatives --remove-all gcc 
+sudo update-alternatives --remove-all g++
+sudo apt-get install gcc-8 gcc-9 g++-8 g++-9
+
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-8 10
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 20
+
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-8 10
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-9 20
+
+sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc 30
+sudo update-alternatives --set cc /usr/bin/gcc
+
+sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++ 30
+sudo update-alternatives --set c++ /usr/bin/g++
+
+sudo update-alternatives --config gcc
+sudo update-alternatives --config g++
+```
+See here: https://askubuntu.com/questions/26498/how-to-choose-the-default-gcc-and-g-version
+
+#### installing libglib mess up on ubuntu 20 
+https://itectec.com/ubuntu/ubuntu-cant-install-package-libglib2-0-dev-because-it-depends-on-some-unknown-version/
+
+Just install with aptitude (first need to install), and then accept its suggestions 
+```sudo aptitude install libglib2.0-dev```
+
+### More missing packages when compiling QEMU or Kernel 
+`sudo apt install libpixman-1-dev libcairo2-dev libpango1.0-dev libjpeg8-dev libgif-dev `
+
 ## old 
 
 Default terminal sudo update-alternatives --config x-terminal-emulator
