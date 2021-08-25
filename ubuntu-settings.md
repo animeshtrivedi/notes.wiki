@@ -65,6 +65,7 @@ Just install with aptitude (first need to install), and then accept its suggesti
 
 ### More missing packages when compiling QEMU or Kernel 
 `sudo apt install libpixman-1-dev libcairo2-dev libpango1.0-dev libjpeg8-dev libgif-dev `
+https://github.com/Automattic/node-canvas/issues/1065
 
 ## old 
 
