@@ -2,6 +2,18 @@
 * Remove nemo desktop (apt remove nemo) and then install again. 
 * install sudo apt-get install compizconfig-settings-manager (for increasing the number of workspaces) 
 * remove genome tracker: https://www.linuxuprising.com/2019/07/how-to-completely-disable-tracker.html 
+```shell
+#listing all files and remove their permissions 
+chmod -x `find . -maxdepth 1 -type f`
+# But this does not handle the file name with spaces 
+#check directory permission 
+stat -c %a working-set/
+777
+atr@atr-xps-13:~$ stat -c %a Templates/
+755
+atr@atr-xps-13:~$ stat -c %a Templates/
+chmod 755 `find . -maxdepth 1 -type d`
+```
 
 ## old 
 
