@@ -1,3 +1,9 @@
+### ssh need 600 files 
+```shell
+atr@atr-xps-13:~/.ssh$ chmod 600 ~/.ssh/* 
+chown $USER:$USER ~/.ssh/config 
+```
+
 ### Change default editor 
 ```bash
     sudo update-alternatives --config editor
