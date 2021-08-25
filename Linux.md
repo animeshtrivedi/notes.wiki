@@ -1,5 +1,7 @@
 ### Packages on a fresh systems 
-#### uuid downgrade on ubuntu 20 
+#### uuid downgrade on ubuntu 20
+Generally you can downgrade the package by specifying the version in "="
+ 
 ```shell
 atr@atr-xps-13:~/vu/github/xnvme$ sudo apt-get install uuid-dev 
 Reading package lists... Done
