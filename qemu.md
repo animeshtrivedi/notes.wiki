@@ -1,3 +1,12 @@
+### Building QEMU 
+
+```shell 
+./configure --target-list=x86_64-softmmu --enable-kvm --enable-linux-aio--enable-virtfs --enable-trace-backends=log --disable-werror
+or 
+../configure --target-list=x86_64-softmmu --enable-kvm --enable-linux-aio --enable-trace-backends=log --disable-werror 
+```
+See here: https://github.com/animeshtrivedi/qemu-xzns/blob/xzns-qemu-6.0.0/atr-notes.txt 
+
 Arch wiki QEMU: https://wiki.archlinux.org/title/QEMU 
 
 #### VNC tunnel example 
