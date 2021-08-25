@@ -44,6 +44,17 @@ $ export LIBRARY_PATH=${LIBRARY_PATH}:`pwd`
 
 https://gcc.gnu.org/onlinedocs/gcc/Environment-Variables.html
 
+When compiling kernel, it can lead to 
+```
+In file included from /usr/include/gelf.h:32,
+                 from arch/x86/../../elf.h:22,
+                 from arch/x86/decode.c:26:
+/usr/include/libelf.h:46:4: error: unknown type name ‘Elf32_Word’
+   46 |    Elf32_Word   ch_type;        /* Compression format.  */
+      |    ^~~~~~~~~~
+```
+Then you must `unset CPATH` (https://www.linuxquestions.org/questions/linux-newbie-8/failed-to-build-linux-kernel-4-15-a-4175675058/) 
+
 ### Giving install path to make 
 ```bash
 make DESTDIR=/home/atr/local/ install
