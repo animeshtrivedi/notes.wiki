@@ -14,6 +14,22 @@ atr@atr-xps-13:~$ stat -c %a Templates/
 atr@atr-xps-13:~$ stat -c %a Templates/
 chmod 755 `find . -maxdepth 1 -type d`
 ```
+Not trying to remove snap - because it has core and gnome packages, not sure what they are needed for? 
+```shell
+Name               Version                     Rev    Tracking         Publisher        Notes
+brave              1.28.106                    126    latest/stable    brave            -
+chromium-ffmpeg    0.1                         17     latest/stable    canonical✓       -
+core               16-2.51.4                   11606  latest/stable    canonical✓       core
+core18             20210722                    2128   latest/stable    canonical✓       base
+gnome-3-28-1804    3.28.0-19-g98f9e67.98f9e67  161    latest/stable    canonical✓       -
+gnome-3-34-1804    0+git.3556cb3               72     latest/stable/…  canonical✓       -
+gtk-common-themes  0.1-52-gb92ac40             1515   latest/stable/…  canonical✓       -
+opera              78.0.4093.147               137    latest/stable    opera-software✓  -
+snap-store         3.38.0-64-g23c4c77          547    latest/stable/…  canonical✓       -
+snapd              2.51.4                      12883  latest/stable    canonical✓       snapd
+vlc                3.0.16                      2344   latest/stable    videolan✓        -
+```
+https://techwiser.com/remove-snap-ubuntu/
 
 ## old 
 
