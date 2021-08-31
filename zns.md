@@ -1649,3 +1649,10 @@ SLBA: 0x8f00     WP: 0x8f00     Cap: 0x100      State: EMPTY        Type: SEQWRI
 
 Compiling xNVMe, to disable SPDK BE (./configure --disable-be-spdk) 
 https://xnvme.io/docs/latest/getting_started/
+
+Which numa node pcie device is attached to 
+```shell
+atr@node1:/home/atr/tmp/libnvme$ sudo cat /sys/class/nvme/nvme0/numa_node 
+1
+atr@node1:/home/atr/tmp/libnvme$ 
+```
