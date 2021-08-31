@@ -1,3 +1,8 @@
+### top memory 
+https://www.tecmint.com/find-linux-processes-memory-ram-cpu-usage/ 
+```shell
+# ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%mem | head
+```
 ### Packages on a fresh systems 
 #### uuid downgrade on ubuntu 20
 Generally you can downgrade the package by specifying the version in "="
