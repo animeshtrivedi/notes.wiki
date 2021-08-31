@@ -1,3 +1,8 @@
+#### scp 
+```shell
+scp * scp://atr@localhost:7777:~/
+```
+
 ### top memory 
 https://www.tecmint.com/find-linux-processes-memory-ram-cpu-usage/ 
 ```shell
