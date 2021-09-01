@@ -1,3 +1,15 @@
+### GTK error 
+```shell
+atr@node3:/home/atr/src/qemu-6.0.0$ ./build/qemu-system-x86_64
+Unable to init server: Could not connect: Connection refused
+gtk initialization failed
+atr@node3:/home/atr/src/qemu-6.0.0$ 
+```
+not sure why it started to build with gtk but you can disable 
+```
+atr@node3:/home/atr/src/qemu-6.0.0$ ../configure --target-list=x86_64-softmmu --enable-kvm --enable-linux-aio --enable-trace-backends=log --disable-werror --disable-gtk
+``` 
+
 ### Building QEMU 
 
 ```shell 
