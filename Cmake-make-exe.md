@@ -1,3 +1,9 @@
+### compile and make executable but do not install them 
+https://stackoverflow.com/questions/13381742/cmake-exclude-executable-during-install
+
+install targets specifically needs to be identified 
+  * anp cmake only install the shared library, but not the anp_server and anp_client program
+ 
 ### library order matters 
 https://stackoverflow.com/questions/30273089/undefined-reference-to-uuid-generate-even-though-i-use-luuid
 
