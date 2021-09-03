@@ -35,3 +35,8 @@ ifconfig eth0:0 down
 ```
 https://linuxconfig.org/configuring-virtual-network-interfaces-in-linux
 
+### ifconfig examples 
+https://www.tecmint.com/ifconfig-command-examples/
+
+### dummy network interface 
+https://unix.stackexchange.com/questions/152331/how-can-i-create-a-virtual-ethernet-interface-on-a-machine-without-a-physical-ad
