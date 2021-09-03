@@ -88,6 +88,13 @@ git restore .
 ```
 clean up the current working directory 
 
+### do a git snapshot without the git mdata 
+
+```shell
+git archive master | bzip2 >source-tree.tar.bz2
+``` 
+https://stackoverflow.com/questions/160608/do-a-git-export-like-svn-export
+
 ### Remove unwanted file from the last commit 
 ```
 git reset --soft HEAD^ 
