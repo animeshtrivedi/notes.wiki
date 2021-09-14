@@ -1831,3 +1831,10 @@ collect2: error: ld returned 1 exit status
 make: *** [Makefile:17: m3] Error 1
 atr@atr-xps-13:~/vu/github/atr-zns-resources/stosys-class/stosys-project-code/src/m3$ 
 ```
+
+RocksbDB needs libraries: 
+```shell
+sudo apt install autoconf libgflags-dev libtool autoconf-archive
+sudo apt-get install libsnappy-dev zlib1g-dev libbz2-dev liblz4-dev libzstd-dev
+```
+see this: https://github.com/facebook/rocksdb/blob/main/INSTALL.md#dependencies 
