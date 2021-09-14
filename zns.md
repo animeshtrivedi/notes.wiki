@@ -1656,3 +1656,165 @@ atr@node1:/home/atr/tmp/libnvme$ sudo cat /sys/class/nvme/nvme0/numa_node
 1
 atr@node1:/home/atr/tmp/libnvme$ 
 ```
+
+## MTDS schenanigens 
+
+On node3 
+```shell 
+$ sudo nvme show-regs -H /dev/nvme1n1
+
+cap     : 2004010fff
+        Controller Memory Buffer Supported (CMBS): The Controller Memory Buffer is Not Supported
+        Persistent Memory Region Supported (PMRS): The Persistent Memory Region is Not Supported
+        Memory Page Size Maximum         (MPSMAX): 4096 bytes
+        Memory Page Size Minimum         (MPSMIN): 4096 bytes
+        Boot Partition Support              (BPS): No
+        Command Sets Supported              (CSS): NVM command set is Supported
+                                                   One or more I/O Command Sets are Not Supported
+        NVM Subsystem Reset Supported     (NSSRS): No
+        Doorbell Stride                   (DSTRD): 4 bytes
+        Timeout                              (TO): 2000 ms
+        Arbitration Mechanism Supported     (AMS): Weighted Round Robin with Urgent Priority Class is not supported
+        Contiguous Queues Required          (CQR): Yes
+        Maximum Queue Entries Supported    (MQES): 4096
+[...]
+$ sudo nvme id-ctrl -H /dev/nvme1n1 
+version : 10000
+        NVMe specification 1.0
+
+cc      : 460001
+        I/O Completion Queue Entry Size (IOCQES): 16 bytes
+        I/O Submission Queue Entry Size (IOSQES): 64 bytes
+        Shutdown Notification              (SHN): No notification; no effect
+        Arbitration Mechanism Selected     (AMS): Round Robin
+        Memory Page Size                   (MPS): 4096 bytes
+        I/O Command Set Selected           (CSS): NVM Command Set
+        Enable                              (EN): Yes
+
+NVME Identify Controller:
+vid       : 0x8086
+ssvid     : 0x8086
+sn        : PHM203410051280AGN  
+mn        : INTEL SSDPE21D280GA                     
+fr        : E2010480
+rab       : 0
+ieee      : 5cd2e4
+cmic      : 0
+  [3:3] : 0     ANA not supported
+  [2:2] : 0     PCI
+  [1:1] : 0     Single Controller
+  [0:0] : 0     Single Port
+
+mdts      : 5
+[...]
+```
+With MDTS being 5 => (4096 (minmps) * 2^5 (mdts)) => 128KB. Also remember LBA size is 512 bytes on Optane  
+testing 128 KB 
+```shell 
+atr@node3:~$ DD=256; sudo nvme read /dev/nvme1n1 -s 0x100 -b $(($DD -1)) -z $(($DD * 512)) -d 512KB
+read: Success
+atr@node3:~$ DD=256; sudo nvme write /dev/nvme1n1 -s 0x100 -b $(($DD -1)) -z $(($DD * 512)) -d 512KB
+write: Success
+atr@node3:~$ DD=257; sudo nvme write /dev/nvme1n1 -s 0x100 -b $(($DD -1)) -z $(($DD * 512)) -d 512KB
+submit-io: Invalid argument
+atr@node3:~$ DD=257; sudo nvme read /dev/nvme1n1 -s 0x100 -b $(($DD -1)) -z $(($DD * 512)) -d 512KB
+submit-io: Invalid argument
+atr@node3:~$ 
+```
+so 256 * 512 = 128KB - it works! 
+
+Now inside the VM with ZNS 
+```shell 
+cap     : 4018200f0107ff
+        Controller Memory Buffer Supported (CMBS): The Controller Memory Buffer is Not Supported
+        Persistent Memory Region Supported (PMRS): The Persistent Memory Region is Not Supported
+        Memory Page Size Maximum         (MPSMAX): 65536 bytes
+        Memory Page Size Minimum         (MPSMIN): 4096 bytes
+        Boot Partition Support              (BPS): No
+        Command Sets Supported              (CSS): NVM command set is Supported
+                                                   One or more I/O Command Sets are Supported
+        NVM Subsystem Reset Supported     (NSSRS): No
+        Doorbell Stride                   (DSTRD): 4 bytes
+        Timeout                              (TO): 7500 ms
+        Arbitration Mechanism Supported     (AMS): Weighted Round Robin with Urgent Priority Class is not supported
+        Contiguous Queues Required          (CQR): Yes
+        Maximum Queue Entries Supported    (MQES): 2048
+
+version : 10400
+        NVMe specification 1.4
+
+cc      : 460061
+        I/O Completion Queue Entry Size (IOCQES): 16 bytes
+        I/O Submission Queue Entry Size (IOSQES): 64 bytes
+        Shutdown Notification              (SHN): No notification; no effect
+        Arbitration Mechanism Selected     (AMS): Round Robin
+        Memory Page Size                   (MPS): 4096 bytes
+        I/O Command Set Selected           (CSS): All supported I/O Command Sets
+        Enable                              (EN): Yes
+[...]
+
+and the id-ctrl 
+
+NVME Identify Controller:
+vid       : 0x1b36
+ssvid     : 0x1af4
+sn        : zns-dev             
+mn        : QEMU NVMe Ctrl                          
+fr        : 1.0     
+rab       : 6
+ieee      : 525400
+cmic      : 0
+  [3:3] : 0     ANA not supported
+  [2:2] : 0     PCI
+  [1:1] : 0     Single Controller
+  [0:0] : 0     Single Port
+
+mdts      : 7
+cntlid    : 0
+ver       : 0x10400
+rtd3r     : 0
+rtd3e     : 0
+oaes      : 0x100
+```
+The default QEMU MDTS is 7. So here maximum I/O size is : (4096 * 2^7) => 512kB 
+the LBA block size in use here is 4096. 
+
+This is normal NVMe device, see the random pattern of failure  
+```shell
+atr@stosys-qemu-vm:/home/atr/new/zns-resources/stosys-class/stosys-project-code$ DD=128; for((i=0;i<10;i++)); do sudo nvme write /dev/nvme1n1 -s 0x0 -b $(($DD -1)) -z $(($DD * 4096)) -d 512KB; done 
+write: Success
+submit-io: Invalid argument
+submit-io: Invalid argument
+submit-io: Invalid argument
+submit-io: Invalid argument
+write: Success
+write: Success
+write: Success
+write: Success
+write: Success
+atr@stosys-qemu-vm:/home/atr/new/zns-resources/stosys-class/stosys-project-code$ DD=128; for((i=0;i<10;i++)); do sudo nvme write /dev/nvme1n1 -s 0x0 -b $(($DD -1)) -z $(($DD * 4096)) -d 512KB; done 
+submit-io: Invalid argument
+write: Success
+write: Success
+write: Success
+write: Success
+write: Success
+write: Success
+write: Success
+submit-io: Invalid argument
+submit-io: Invalid argument
+atr@stosys-qemu-vm:/home/atr/new/zns-resources/stosys-class/stosys-project-code$ DD=128; for((i=0;i<10;i++)); do sudo nvme write /dev/nvme1n1 -s 0x0 -b $(($DD -1)) -z $(($DD * 4096)) -d 512KB; done 
+write: Success
+submit-io: Invalid argument
+submit-io: Invalid argument
+submit-io: Invalid argument
+submit-io: Invalid argument
+submit-io: Invalid argument
+write: Success
+write: Success
+write: Success
+write: Success
+atr@stosys-qemu-vm:/home/atr/new/zns-resources/stosys-class/stosys-project-code$ 
+```
+
+Simillar story is on the zone devices, but with a reset. On actual Optane NVMe is always works properly. 
