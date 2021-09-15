@@ -1838,3 +1838,23 @@ sudo apt install autoconf libgflags-dev libtool autoconf-archive
 sudo apt-get install libsnappy-dev zlib1g-dev libbz2-dev liblz4-dev libzstd-dev
 ```
 see this: https://github.com/facebook/rocksdb/blob/main/INSTALL.md#dependencies 
+
+In case of missing references like: 
+
+```
+atr@atr-xps-13:~/vu/github/atr-zns-resources/stosys-class/stosys-project-code$ g++ -std=c++11 -frtti -faligned-new -DHAVE_ALIGNED_NEW -DROCKSDB_PLATFORM_POSIX -DROCKSDB_LIB_IO_POSIX -DOS_LINUX -fno-builtin-memcmp -DROCKSDB_FALLOCATE_PRESENT -DGFLAGS=1 -DZLIB -DNUMA -DROCKSDB_MALLOC_USABLE_SIZE -DROCKSDB_PTHREAD_ADAPTIVE_MUTEX -DROCKSDB_BACKTRACE -DROCKSDB_RANGESYNC_PRESENT -DROCKSDB_SCHED_GETCPU_PRESENT -DROCKSDB_AUXV_GETAUXVAL_PRESENT -march=native -DHAVE_SSE42 -DHAVE_PCLMUL -DHAVE_AVX2 -DHAVE_BMI -DHAVE_LZCNT -DHAVE_UINT128_EXTENSION -DROCKSDB_SUPPORT_THREAD_LOCAL -isystem third-party/gtest-1.8.1/fused-src -isystem ./third-party/folly -I/usr/local/include -I/home/atr/vu/github/storage/rocksdb/ -L/home/atr/local/lib/ -L/home/atr/local/usr/local/lib/ -Wl,-rpath=/home/atr/local/lib CMakeFiles/m3.dir/src/m3/src/m3_main.cpp.o CMakeFiles/m3.dir/src/m3/src/m3.cpp.o -o bin/m3 -L/usr/local/lib -ldl -lrocksdb -lpthread -lrt -ldl -lgflags -lz -lnuma -lzstd -lbz2 -llz4 -lsnappy -u m3_leveldb_reg
+/usr/bin/ld: CMakeFiles/m3.dir/src/m3/src/m3.cpp.o:(.data.rel.ro._ZTIN7rocksdb2M3E[_ZTIN7rocksdb2M3E]+0x10): undefined reference to `typeinfo for rocksdb::FileSystem'
+/usr/bin/ld: CMakeFiles/m3.dir/src/m3/src/m3.cpp.o:(.data.rel.ro._ZTIN7rocksdb17FileSystemWrapperE[_ZTIN7rocksdb17FileSystemWrapperE]+0x10): undefined reference to `typeinfo for rocksdb::FileSystem'
+collect2: error: ld returned 1 exit status
+atr@atr-xps-13:~/vu/github/atr-zns-resources/stosys-class/stosys-project-code$ 
+```
+
+use the RTTI flag to compile the rocksdb 
+
+```
+DEBUG_LEVEL=0 USE_RTTI=1 DESTDIR=/home/atr/local/ make -j 4 db_bench install
+```
+https://github.com/facebook/rocksdb/issues/4329
+https://stackoverflow.com/questions/307352/g-undefined-reference-to-typeinfo
+https://github.com/facebook/rocksdb/issues/4903
+
