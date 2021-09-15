@@ -1854,7 +1854,6 @@ use the RTTI flag to compile the rocksdb
 ```
 DEBUG_LEVEL=0 USE_RTTI=1 DESTDIR=/home/atr/local/ make -j 4 db_bench install
 ```
-https://github.com/facebook/rocksdb/issues/4329
-https://stackoverflow.com/questions/307352/g-undefined-reference-to-typeinfo
-https://github.com/facebook/rocksdb/issues/4903
-
+  * https://github.com/facebook/rocksdb/issues/4329
+  * https://stackoverflow.com/questions/307352/g-undefined-reference-to-typeinfo
+  * https://github.com/facebook/rocksdb/issues/4903
