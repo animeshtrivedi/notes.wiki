@@ -1,3 +1,18 @@
+#### change DNS with netplan 
+https://www.ricmedia.com/set-custom-dns-servers-on-ubuntu-18-or-20/
+
+```shell
+atr@stosys-qemu-vm:/home/atr/new/zns-resources/stosys-class/stosys-project-code$ cat /etc/netplan/00-installer-config.yaml 
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens3:
+      dhcp4: true
+      nameservers: 
+        addresses: [8.8.8.8, 8.8.4.4, 1.1.1.1]
+  version: 2
+atr@stosys-qemu-vm:/home/atr/new/zns-resources/stosys-class/stosys-project-code$ 
+```
 #### scp 
 ```shell
 scp * scp://atr@localhost:7777:~/
