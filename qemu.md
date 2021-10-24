@@ -1,3 +1,8 @@
+### get qcow image details 
+```shell
+qemu-img info <filename>
+```
+
 ### Resize QCOW image 
 
 https://www.randomhacks.co.uk/how-to-resize-a-qcow2-harddrive-images/
