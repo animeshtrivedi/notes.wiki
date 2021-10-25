@@ -13,8 +13,9 @@ qemu-img resize image.qcow2 +SIZE
 
 wget https://gparted.org/download.php
 
-Then as an example boot: 
-sudo /home/atr/src/qemu-6.1.0//build/qemu-system-x86_64 -name qemuzns -m 32G --enable-kvm -cpu host -smp 16 -hda ./gparted-live-1.3.1-1-amd64.iso -hdb /home/atr/xfs/images/ubuntu-20.04-zns.qcow -net user,hostfwd=tcp::7777-:22,hostfwd=tcp::2222-:2000 -net nic -drive file=/home/atr/xfs/images/znsssd-8M.img,id=zns-device,format=raw,if=none -drive file=/home/atr/xfs/images/nvmessd.img,id=nvme-device,format=raw,if=none -device nvme,serial=zns-dev,id=nvme2,zoned.zasl=5 -device nvme,drive=nvme-device,serial=nvme-dev,physical_block_size=4096,logical_block_size=4096 -device nvme-ns,drive=zns-device,bus=nvme2,nsid=1,logical_block_size=4096,physical_block_size=4096,zoned=true,zoned.zone_size=1M,zoned.zone_capacity=1M,zoned.max_open=0,zoned.max_active=0,uuid=5e40ec5f-eeb6-4317-bc5e-c919796a5f79 
+#Then as an example boot: 
+sudo /home/atr/src/qemu-6.1.0//build/qemu-system-x86_64 -name qemuzns -m 32G --enable-kvm -cpu host -smp 16 -hda /home/atr/src/zns-resources/stosys-class/bin/gparted-live-1.3.1-1-amd64.iso -hdb /home/atr/xfs/images/ubuntu-20.04-stosys-v5.12.qcow -net user,hostfwd=tcp::7777-:22,hostfwd=tcp::2222-:2000 -net nic
+
 WARNING: Image format was not specified for './gparted-live-1.3.1-1-amd64.iso' and probing guessed raw.
          Automatically detecting the format is dangerous for raw images, write operations on block 0 will be restricted.
          Specify the 'raw' format explicitly to remove the restrictions.
@@ -22,7 +23,7 @@ VNC server running on 127.0.0.1:5900
 
 ```
 
-start QEMU forwaridng (as shsown below and then resize the partition) 
+start QEMU forwarding (as shown below and then resize the partition) 
 
 ### GTK error 
 ```shell
