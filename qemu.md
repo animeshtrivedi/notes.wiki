@@ -6,8 +6,11 @@ qemu-img info <filename>
 ### Resize QCOW image 
 
 https://www.randomhacks.co.uk/how-to-resize-a-qcow2-harddrive-images/
+https://maunium.net/blog/resizing-qcow2-images/ 
 
 ```
+qemu-img resize image.qcow2 +SIZE
+
 wget https://gparted.org/download.php
 
 Then as an example boot: 
