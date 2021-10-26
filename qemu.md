@@ -73,6 +73,15 @@ https://github.com/qemu/qemu
 #### Compressing images 
 ```
 qemu-img convert -c -O qcow2 ubuntu-20.04-stosys-fresh-installed.qcow shrunk.qcow2
+qemu-img convert -c -O qcow2 -m 16 ubuntu-20.04-stosys-v5.12.qcow shrunk.qcow2
+atr@node3:/mnt/xfs/images$ ls -l 
+total 93491472
+-rw-rw-r-- 1 atr  atr         1043 Oct 24 10:57 atr-notes.txt
+-rw-rw-r-- 1 atr  atr      8388608 Oct 25 10:08 nvmessd.img
+-rw-r--r-- 1 atr  atr   5733810176 Oct 24 10:53 RO-ubuntu-20.04-stosys-fresh-installed.qcow
+-rw-r--r-- 1 atr  atr   6690701312 Oct 25 09:47 RO-ubuntu-20.04-stosys-v5.12-50G.qcow
+-rw-r--r-- 1 atr  atr   2737045504 Oct 26 16:36 shrunk.qcow2
+-rw-r--r-- 1 atr  atr   6694502400 Oct 26 16:24 ubuntu-20.04-stosys-v5.12.qcow
 ```
 https://wiki.liutyi.info/display/DEVOPS/compress+qcow2+images
 
