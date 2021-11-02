@@ -1857,3 +1857,66 @@ DEBUG_LEVEL=0 USE_RTTI=1 DESTDIR=/home/atr/local/ make -j 4 db_bench install
   * https://github.com/facebook/rocksdb/issues/4329
   * https://stackoverflow.com/questions/307352/g-undefined-reference-to-typeinfo
   * https://github.com/facebook/rocksdb/issues/4903
+
+## NVMe commands 
+
+#### How to list all namesapces on a controller 
+```shell
+atr@stosys-qemu-vm:~$ sudo nvme list-ns /dev/nvme1 -H 
+list-ns: unrecognized option '-H'
+Usage: nvme list-ns <device> [OPTIONS]
+
+For the specified controller handle, show the namespace list in the
+associated NVMe subsystem, optionally starting with a given nsid.
+
+Options:
+  [  --namespace-id=<NUM>, -n <NUM> ]   --- first nsid returned list should
+                                            start from
+  [  --csi=<NUM>, -y <NUM> ]            --- I/O command set identifier
+  [  --all, -a ]                        --- show all namespaces in the
+                                            subsystem, whether attached or
+                                            inactive
+atr@stosys-qemu-vm:~$ sudo nvme list-ns /dev/nvme1 -a
+[   0]:0x1
+atr@stosys-qemu-vm:~$ 
+``` 
+
+#### Does the device support NS management commands 
+```shell 
+atr@stosys-qemu-vm:~$ sudo nvme id-ctrl /dev/nvme1 -H | grep 'NS Management'
+  [3:3] : 0x1	NS Management and Attachment Supported
+atr@stosys-qemu-vm:~$ 
+```
+See figure 251 specification 1.4 field OACS. 
+
+#### Detach a namespace 
+
+```shell
+atr@stosys-qemu-vm:~$ sudo nvme detach-ns /dev/nvme1 -n 1 -c 0 
+NVMe status: INVALID_FIELD: A reserved coded value or an unsupported value in a defined field(0x4002)
+atr@stosys-qemu-vm:~$ 
+```
+Trying to detach a namespace (it says in the delete that you should detach it first) 
+
+#### Delete a namespace 
+
+```shell
+atr@stosys-qemu-vm:~$ sudo nvme delete-ns -h 
+Usage: nvme delete-ns <device> [OPTIONS]
+
+Delete the given namespace by sending a namespace management command to the
+provided device. All controllers should be detached from the namespace prior
+to namespace deletion. A namespace ID becomes inactive when that namespace
+is detached or, if the namespace is not already inactive, once deleted.
+
+Options:
+  [  --namespace-id=<NUM>, -n <NUM> ]   --- namespace to delete
+  [  --timeout=<NUM>, -t <NUM> ]        --- timeout value, in milliseconds
+atr@stosys-qemu-vm:~$ sudo nvme delete-ns /dev/nvme1 -n 1 
+NVMe status: INVALID_OPCODE: The associated command opcode field is not valid(0x4001)
+```
+
+https://www.ibm.com/docs/en/linux-on-systems?topic=drive-deleting-stray-nvme-namespaces-nvme
+
+#### Create a namespace 
+
