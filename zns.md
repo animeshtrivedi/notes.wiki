@@ -1892,6 +1892,10 @@ See figure 251 specification 1.4 field OACS.
 #### Detach a namespace 
 
 ```shell
+atr@node1:/home/atr/zns-fw$ sudo nvme id-ctrl /dev/nvme1 | grep cntlid 
+cntlid    : 0
+atr@node1:/home/atr/zns-fw$ 
+
 atr@stosys-qemu-vm:~$ sudo nvme detach-ns /dev/nvme1 -n 1 -c 0 
 NVMe status: INVALID_FIELD: A reserved coded value or an unsupported value in a defined field(0x4002)
 atr@stosys-qemu-vm:~$ 
