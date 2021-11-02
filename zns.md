@@ -1924,3 +1924,93 @@ https://www.ibm.com/docs/en/linux-on-systems?topic=drive-deleting-stray-nvme-nam
 
 #### Create a namespace 
 
+### Example run on node1 with firmware update and ns management 
+```shell
+atr@node1:/home/atr/zns-fw$ ll
+total 7120
+drwxrwxr-x 3 atr atr    4096 Nov  2 09:38 ./
+drwxr-xr-x 8 atr atr    4096 Nov  2 09:38 ../
+-rw-rw-r-- 1 atr atr 3645440 Oct 14 13:10 borabora_zns_GZ_R6Z10011.vpkg
+-rw-rw-r-- 1 atr atr 3619845 Oct 27 08:27 borabora_zns_GZ_R6Z10011.zip
+-rw-rw-r-- 1 atr atr     355 Apr  9  2021 create_zns.sh
+-rw-rw-r-- 1 atr atr     372 Oct 27 08:08 load_fw.sh
+drwxrwxr-x 2 atr atr    4096 Nov  2 09:38 Previous/
+-rw-rw-r-- 1 atr atr     491 Oct 27 08:27 readme.txt
+atr@node1:/home/atr/zns-fw$ cat readme.txt 
+Disclaimer: Firmware binary is shared under NDA and confidential.
+
+How to apply the firmware:
+
+1. Copy files to server
+2. Load firmware. All device namespaces will be deleted.
+   sudo ./load_fw.sh /dev/nvmeX borabora_zns_GZ_R6ZXXXXX.vpdk
+3. Cold reboot the system
+
+Note that if namespaces are deleted, the drive will not be visible by "nvme list" until it has namespaces recreated.
+
+To create a single large zoned namespace, the command ./create_zns.sh /dev/nvmeX may be used.
+
+atr@node1:/home/atr/zns-fw$ cat load_fw.sh 
+#!/bin/sh
+
+#nvme delete-ns $1 -n 0xffffffff
+#nvme format $1 -n 0xffffffff -l 2 -f
+
+sleep 1
+
+nvme fw-download $1 -f $2
+sleep 1
+nvme fw-activate $1 -s 1 -a 0
+sleep 1
+nvme fw-download $1 -f $2
+sleep 1
+nvme fw-activate $1 -s 2 -a 0
+sleep 1
+nvme fw-download $1 -f $2
+sleep 1
+nvme fw-activate $1 -s 3 -a 0
+sleep 1
+nvme fw-download $1 -f $2
+sleep 1
+nvme fw-activate $1 -s 4 -a 1
+atr@node1:/home/atr/zns-fw$ sudo nvme detach-ns /dev/nvme1
+nvme1    nvme1n1  nvme1n2  
+atr@node1:/home/atr/zns-fw$ sudo nvme detach-ns /dev/nvme1 -n 1 
+NVMe status: CONTROLLER_LIST_INVALID: The controller list provided is invalid(0x611c)
+atr@node1:/home/atr/zns-fw$ sudo nvme id-ctrl /dev/nvme1 | grep cntlid 
+cntlid    : 0
+atr@node1:/home/atr/zns-fw$ #sudo nvme detach-ns /dev/nvme1 -n 1 -c 0 C
+atr@node1:/home/atr/zns-fw$ sudo nvme list-ns /dev/nvme1 -a
+[   0]:0x1
+[   1]:0x2
+atr@node1:/home/atr/zns-fw$ sudo nvme detach-ns /dev/nvme1 -n 1 -c 0 
+detach-ns: Success, nsid:1
+atr@node1:/home/atr/zns-fw$ sudo nvme detach-ns /dev/nvme1 -n 2 -c 0 
+detach-ns: Success, nsid:2
+atr@node1:/home/atr/zns-fw$ chmod +x load_fw.sh 
+atr@node1:/home/atr/zns-fw$ sudo ./load_fw.sh /dev/nvme
+nvme0    nvme0n1  nvme1    
+atr@node1:/home/atr/zns-fw$ sudo ./load_fw.sh /dev/nvme^C
+atr@node1:/home/atr/zns-fw$ sudo nvme list-ns /dev/nvme1 -a
+[   0]:0x1
+[   1]:0x2
+atr@node1:/home/atr/zns-fw$ sudo nvme delete-ns /dev/nvme1 -n 1 
+delete-ns: Success, deleted nsid:1
+atr@node1:/home/atr/zns-fw$ sudo nvme delete-ns /dev/nvme1 -n 2 
+delete-ns: Success, deleted nsid:2
+atr@node1:/home/atr/zns-fw$ sudo nvme list-ns /dev/nvme1 -a
+atr@node1:/home/atr/zns-fw$ sudo ./load_fw.sh /dev/nvme
+nvme0    nvme0n1  nvme1    
+atr@node1:/home/atr/zns-fw$ sudo ./load_fw.sh /dev/nvme1 ./borabora_zns_GZ_R6Z10011.vpkg 
+Firmware download success
+NVMe status: FIRMWARE_SLOT: The firmware slot indicated is invalid or read only. This error is indicated if the firmware slot exceeds the number supported(0x6106)
+Firmware download success
+Success committing firmware action:0 slot:2
+Firmware download success
+Success committing firmware action:0 slot:3
+Firmware download success
+Success committing firmware action:1 slot:4
+atr@node1:/home/atr/zns-fw$ sudo sync 
+atr@node1:/home/atr/zns-fw$ sudo sync 
+atr@node1:/home/atr/zns-fw$ sudo reboot 
+``` 
