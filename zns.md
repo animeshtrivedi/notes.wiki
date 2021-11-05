@@ -2014,3 +2014,15 @@ atr@node1:/home/atr/zns-fw$ sudo sync
 atr@node1:/home/atr/zns-fw$ sudo sync 
 atr@node1:/home/atr/zns-fw$ sudo reboot 
 ``` 
+
+### Decoding NVMe errors with ioctl and libnvme 
+the v1.4 has section 4.6 as completion queue entry status. Then the section 4.6.1.2.1 has generic error codes in the figure 128. 
+
+Examples 
+```
+atr@stosys-qemu-vm:/home/atr/msc-stosys-framework$ sudo nvme write /dev/nvme0n1 -s 0 -c 0 -z 4096 -d ./4kb 
+NVMe status: ZONE_INVALID_WRITE: The write to zone was not at the write pointer offset(0x41bc)
+atr@stosys-qemu-vm:/home/atr/msc-stosys-framework$ 
+```
+Here 0x41 goes to 
+Then 0xBC goes to the ZNS 
