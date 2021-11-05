@@ -2024,5 +2024,8 @@ atr@stosys-qemu-vm:/home/atr/msc-stosys-framework$ sudo nvme write /dev/nvme0n1 
 NVMe status: ZONE_INVALID_WRITE: The write to zone was not at the write pointer offset(0x41bc)
 atr@stosys-qemu-vm:/home/atr/msc-stosys-framework$ 
 ```
-Here 0x41 goes to 
+
+Here 0x41 goes to command specific codes 
 Then 0xBC goes to the ZNS 
+
+The version 2.0 has these details in 3.3.3.2.1 
