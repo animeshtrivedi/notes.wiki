@@ -2029,3 +2029,62 @@ Here 0x41 goes to command specific codes
 Then 0xBC goes to the ZNS 
 
 The version 2.0 has these details in 3.3.3.2.1 
+
+### How to change the LBA format 
+```
+atr@node3:~$ sudo nvme format /dev/nvme1n2 -lbaf 0 
+You are about to format nvme1n2, namespace 0x2.
+Namespace nvme1n2 has parent controller(s):nvme1
+
+WARNING: Format may irrevocably delete this device's data.
+You have 10 seconds to press Ctrl-C to cancel this operation.
+
+Use the force [--force|-f] option to suppress this warning.
+Sending format operation ... 
+NVMe status: INVALID_FORMAT: The LBA Format specified is not supported. This may be due to various conditions(0x610a)
+atr@node3:~$ sudo nvme id-ctrl /dev/nvme1 |grep tnvmcap 
+tnvmcap   : 7924214661120
+atr@node3:~$ sudo nvme id-ctrl /dev/nvme1 |grep unvmcap 
+unvmcap   : 0
+atr@node3:~$ sudo nvme delete-ns /dev/nvme1 -n 1
+delete-ns: Success, deleted nsid:1
+atr@node3:~$ sudo nvme delete-ns /dev/nvme1 -n 2
+delete-ns: Success, deleted nsid:2
+atr@node3:~$ sudo nvme create-ns /dev/nvme1 -s 8388608 -c 8388608 -b 512 --csi=0
+create-ns: Success, created nsid:1
+atr@node3:~$ sudo nvme create-ns /dev/nvme1 -s 15468593152 -c 15468593152 -b 512 --csi=2
+create-ns: Success, created nsid:2
+atr@node3:~$ sudo nvme create-ns /dev/nvme1 -s 15468593152 -c 15468593152 -b 512 --csi=2^C
+atr@node3:~$ sudo nvme attach-ns /dev/nvme1 -n 1 -c 0
+attach-ns: Success, nsid:1
+atr@node3:~$ sudo nvme attach-ns /dev/nvme1 -n 2 -c 0
+attach-ns: Success, nsid:2
+atr@node3:~$ sudo ./nvme attach-ns /dev/nvme1 -n 1 -c 0^C
+atr@node3:~$ sudo nvme list 
+Node                  SN                   Model                                    Namespace Usage                      Format           FW Rev  
+--------------------- -------------------- ---------------------------------------- --------- -------------------------- ---------------- --------
+/dev/nvme0n1          PHM20341005S280AGN   INTEL SSDPE21D280GA                      1         280.07  GB / 280.07  GB    512   B +  0 B   E2010480
+/dev/nvme1n1          21123U900167         WZS4C8T4TDSP303                          1           0.00   B /   4.29  GB    512   B +  0 B   R6Z0701D
+/dev/nvme1n2          21123U900167         WZS4C8T4TDSP303                          2           0.00   B /   7.92  TB    512   B +  0 B   R6Z0701D
+atr@node3:~$ lsblk 
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT
+loop0         7:0    0  55.4M  1 loop /snap/core18/2128
+loop1         7:1    0  55.5M  1 loop /snap/core18/2246
+loop2         7:2    0  61.9M  1 loop /snap/core20/1169
+loop4         7:4    0  61.8M  1 loop /snap/core20/1081
+loop5         7:5    0  32.5M  1 loop /snap/snapd/13640
+loop6         7:6    0  67.2M  1 loop /snap/lxd/21835
+loop7         7:7    0  32.4M  1 loop /snap/snapd/13270
+loop8         7:8    0  67.2M  1 loop /snap/lxd/21803
+sda           8:0    0 447.1G  0 disk 
+├─sda1        8:1    0     1M  0 part 
+├─sda2        8:2    0    50G  0 part /boot
+├─sda3        8:3    0   200G  0 part /
+└─sda4        8:4    0 197.1G  0 part 
+nvme0n1     259:0    0 260.9G  0 disk 
+├─nvme0n1p1 259:3    0   150G  0 part /mnt/xfs
+└─nvme0n1p2 259:4    0 110.8G  0 part 
+nvme1n1     259:1    0     4G  0 disk 
+nvme1n2     259:2    0   7.2T  0 disk 
+atr@node3:~$ 
+```
