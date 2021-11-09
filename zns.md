@@ -619,7 +619,8 @@ What does `fio` supports, http://zonedstorage.io/benchmarking/fio/
   * libzbd : https://github.com/axboe/fio/blob/master/zbd.h 
 
 ####  preparing to install fio with zns support and libzbd 
-````shell
+
+```shell
 git clone git@github.com:westerndigitalcorporation/libzbc.git
 cd libzdb 
 atr@node1:/home/atr/src/storage/libzbc$ sh ./autogen.sh 
@@ -633,8 +634,8 @@ checking whether make sets $(MAKE)... yes
 checking whether make supports nested variables... yes
 checking whether make supports nested variables... (cached) yes
 ./configure: line 2920: AX_RPM_INIT: command not found
-./configure: line 2922: syntax error near unexpected token `no,'
-./configure: line 2922: `AX_CHECK_ENABLE_DEBUG(no, _DBG_)'
+./configure: line 2922: syntax error near unexpected token no,
+./configure: line 2922: AX_CHECK_ENABLE_DEBUG(no, _DBG_)
 atr@node1:/home/atr/src/storage/libzbc$ sudo apt install autoconf-archive
 Reading package lists... Done
 Building dependency tree       
@@ -742,6 +743,7 @@ make[2]: Nothing to be done for 'install-data-am'.
 make[2]: Leaving directory '/home/atr/src/storage/libzbc'
 make[1]: Leaving directory '/home/atr/src/storage/libzbc'
 atr@node1:/home/atr/src/storage/libzbc$ 
+
 ```
 
 Now setup the fio compilation ....
