@@ -618,6 +618,135 @@ What does `fio` supports, http://zonedstorage.io/benchmarking/fio/
   * libzbc : https://github.com/axboe/fio/blob/master/engines/libzbc.c 
   * libzbd : https://github.com/axboe/fio/blob/master/zbd.h 
 
+####  preparing to install fio with zns support and libzbd 
+````shell
+git clone git@github.com:westerndigitalcorporation/libzbc.git
+cd libzdb 
+atr@node1:/home/atr/src/storage/libzbc$ sh ./autogen.sh 
+
+atr@node1:/home/atr/src/storage/libzbc$ ./configure --prefix=/home/atr/local/
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make supports nested variables... (cached) yes
+./configure: line 2920: AX_RPM_INIT: command not found
+./configure: line 2922: syntax error near unexpected token `no,'
+./configure: line 2922: `AX_CHECK_ENABLE_DEBUG(no, _DBG_)'
+atr@node1:/home/atr/src/storage/libzbc$ sudo apt install autoconf-archive
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+The following NEW packages will be installed:
+  autoconf-archive
+0 upgraded, 1 newly installed, 0 to remove and 124 not upgraded.
+Need to get 665 kB of archives.
+After this operation, 5,894 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu focal/universe amd64 autoconf-archive all 20190106-2.1ubuntu1 [665 kB]
+Fetched 665 kB in 0s (9,783 kB/s)        
+Selecting previously unselected package autoconf-archive.
+(Reading database ... 221809 files and directories currently installed.)
+Preparing to unpack .../autoconf-archive_20190106-2.1ubuntu1_all.deb ...
+Unpacking autoconf-archive (20190106-2.1ubuntu1) ...
+Setting up autoconf-archive (20190106-2.1ubuntu1) ...
+Processing triggers for install-info (6.7.0.dfsg.2-5) ...
+atr@node1:/home/atr/src/storage/libzbc$ sh ./autogen.sh 
+atr@node1:/home/atr/src/storage/libzbc$ sh ./autogen.sh 
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, 'build-aux'.
+libtoolize: copying file 'build-aux/ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+libtoolize: copying file 'm4/libtool.m4'
+libtoolize: copying file 'm4/ltoptions.m4'
+libtoolize: copying file 'm4/ltsugar.m4'
+libtoolize: copying file 'm4/ltversion.m4'
+libtoolize: copying file 'm4/lt~obsolete.m4'
+configure.ac:33: installing 'build-aux/compile'
+configure.ac:25: installing 'build-aux/missing'
+lib/Makefile.am: installing 'build-aux/depcomp'
+atr@node1:/home/atr/src/storage/libzbc$ ./configure --prefix=/home/atr/local/
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make supports nested variables... (cached) yes
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+Not trying to build rpms for your system (use --enable-rpm-rules to override) 
+checking whether to enable debugging... no
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+
+atr@node1:/home/atr/src/storage/libzbc$ make install 
+----------------------------------------------------------------------
+Libraries have been installed in:
+   /home/atr/local/lib
+
+If you ever happen to want to link against installed libraries
+in a given directory, LIBDIR, you must either use libtool, and
+specify the full pathname of the library, or use the '-LLIBDIR'
+flag during linking and do at least one of the following:
+   - add LIBDIR to the 'LD_LIBRARY_PATH' environment variable
+     during execution
+   - add LIBDIR to the 'LD_RUN_PATH' environment variable
+     during linking
+   - use the '-Wl,-rpath -Wl,LIBDIR' linker flag
+   - have your system administrator add LIBDIR to '/etc/ld.so.conf'
+
+See any operating system documentation about shared libraries for
+more information, such as the ld(1) and ld.so(8) manual pages.
+----------------------------------------------------------------------
+ /usr/bin/mkdir -p '/home/atr/local/lib/pkgconfig'
+ /usr/bin/install -c -m 644 libzbc.pc '/home/atr/local/lib/pkgconfig'
+ /usr/bin/mkdir -p '/home/atr/local/include/libzbc'
+ /usr/bin/install -c -m 644 ../include/libzbc/zbc.h '/home/atr/local/include/libzbc'
+make[2]: Leaving directory '/home/atr/src/storage/libzbc/lib'
+make[1]: Leaving directory '/home/atr/src/storage/libzbc/lib'
+Making install in tools
+make[1]: Entering directory '/home/atr/src/storage/libzbc/tools'
+Making install in .
+make[2]: Entering directory '/home/atr/src/storage/libzbc/tools'
+make[3]: Entering directory '/home/atr/src/storage/libzbc/tools'
+ /usr/bin/mkdir -p '/home/atr/local/bin'
+  /bin/bash ../libtool   --mode=install /usr/bin/install -c zbc_info zbc_report_zones zbc_reset_zone zbc_open_zone zbc_close_zone zbc_finish_zone zbc_read_zone zbc_write_zone zbc_set_write_ptr zbc_set_zones gzbc gzviewer '/home/atr/local/bin'
+libtool: install: /usr/bin/install -c .libs/zbc_info /home/atr/local/bin/zbc_info
+libtool: install: /usr/bin/install -c .libs/zbc_report_zones /home/atr/local/bin/zbc_report_zones
+libtool: install: /usr/bin/install -c .libs/zbc_reset_zone /home/atr/local/bin/zbc_reset_zone
+libtool: install: /usr/bin/install -c .libs/zbc_open_zone /home/atr/local/bin/zbc_open_zone
+libtool: install: /usr/bin/install -c .libs/zbc_close_zone /home/atr/local/bin/zbc_close_zone
+libtool: install: /usr/bin/install -c .libs/zbc_finish_zone /home/atr/local/bin/zbc_finish_zone
+libtool: install: /usr/bin/install -c .libs/zbc_read_zone /home/atr/local/bin/zbc_read_zone
+libtool: install: /usr/bin/install -c .libs/zbc_write_zone /home/atr/local/bin/zbc_write_zone
+libtool: install: /usr/bin/install -c .libs/zbc_set_write_ptr /home/atr/local/bin/zbc_set_write_ptr
+libtool: install: /usr/bin/install -c .libs/zbc_set_zones /home/atr/local/bin/zbc_set_zones
+libtool: install: /usr/bin/install -c .libs/gzbc /home/atr/local/bin/gzbc
+libtool: install: /usr/bin/install -c .libs/gzviewer /home/atr/local/bin/gzviewer
+ /usr/bin/mkdir -p '/home/atr/local/share/man/man8'
+ /usr/bin/install -c -m 644 info/zbc_info.8 report_zones/zbc_report_zones.8 reset_zone/zbc_reset_zone.8 open_zone/zbc_open_zone.8 close_zone/zbc_close_zone.8 finish_zone/zbc_finish_zone.8 read_zone/zbc_read_zone.8 write_zone/zbc_write_zone.8 set_write_ptr/zbc_set_write_ptr.8 set_zones/zbc_set_zones.8 gui/gzbc.8 viewer/gzviewer.8 '/home/atr/local/share/man/man8'
+make[3]: Leaving directory '/home/atr/src/storage/libzbc/tools'
+make[2]: Leaving directory '/home/atr/src/storage/libzbc/tools'
+make[1]: Leaving directory '/home/atr/src/storage/libzbc/tools'
+make[1]: Entering directory '/home/atr/src/storage/libzbc'
+make[2]: Entering directory '/home/atr/src/storage/libzbc'
+make[2]: Nothing to be done for 'install-exec-am'.
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/home/atr/src/storage/libzbc'
+make[1]: Leaving directory '/home/atr/src/storage/libzbc'
+atr@node1:/home/atr/src/storage/libzbc$ 
+```
+
+Now setup the fio compilation ....
+
+
 ```shell
 atr@node3:/home/atr/src/storage/fio$ sudo ./fio --name=animesh --filename=/dev/nullb0 --direct=1 --zonemode=zbd --offset=$((512*1024*1024)) --size=4G --ioengine=io_uring --iodepth=8 --rw=write --bs=4K 
 animesh: (g=0): rw=write, bs=(R) 4096B-4096B, (W) 4096B-4096B, (T) 4096B-4096B, ioengine=io_uring, iodepth=8
