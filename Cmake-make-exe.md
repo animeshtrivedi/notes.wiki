@@ -1,3 +1,14 @@
+### How to give search path to configure 
+```
+CPPFLAGS=-I$HOME/local/include
+LDFLAGS=-L$HOME/local/lib
+then call 
+./configure 
+```
+useful in fio when building libzbc in a non-standard path. 
+https://stackoverflow.com/questions/7561509/how-to-add-include-and-lib-paths-to-configure-make-cycle
+
+
 ### compile and make executable but do not install them 
 https://stackoverflow.com/questions/13381742/cmake-exclude-executable-during-install
 
