@@ -2219,3 +2219,89 @@ nvme1n1     259:1    0     4G  0 disk
 nvme1n2     259:2    0   7.2T  0 disk 
 atr@node3:~$ 
 ```
+
+### F2FS mounting 
+The packaged `mkfs.f2fs` is old, so it needs to be updated. The changes were merged into https://www.mail-archive.com/linux-f2fs-devel@lists.sourceforge.net/msg17381.html and https://www.mail-archive.com/linux-f2fs-devel@lists.sourceforge.net/msg17379.html (last year, April 2020). 
+
+
+mkfs.f2fs utilitiies: https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git/about/
+
+```shell
+git clone git://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git
+cd f2fs-tools/
+./autogen.sh 
+./configure --prefix=/home/atr/local/
+make -j 
+```
+
+Then if the size is not enough
+```shell
+atr@node1:/home/atr/src/f2fs-tools$ sudo /home/atr/local/sbin/mkfs.f2fs -l atrf2fs -f -m -c /dev/nvme1n2 /dev/nvme1n1 # conventional and then the zone device 
+
+	F2FS-tools: mkfs.f2fs Ver: 1.14.0 (2021-09-28)
+
+Info: Disable heap-based policy
+Info: Debug level = 0
+Info: Label = atrf2fs
+Info: Trim is enabled
+Info: Host-managed zoned block device:
+      3688 zones, 0 randomly writeable zones
+      524288 blocks per zone
+Info: Segments per section = 1024
+Info: Sections per zone = 1
+Info: sector size = 512
+Info: total sectors = 15476981760 (7557120 MB)
+Info: zone aligned segment0 blkaddr: 524288
+	Error: Conventional device /dev/nvme1n1 is too small, (14336 MiB needed).
+	Error: Failed to prepare a super block!!!
+	Error: Could not format the device!!!
+```
+If block size mismatch 
+```shell
+atr@node1:/home/atr/src/f2fs-tools$ sudo /home/atr/local/sbin/mkfs.f2fs -l atrf2fs -f -m -c /dev/nvme1n2 /dev/nvme0n1 
+
+	F2FS-tools: mkfs.f2fs Ver: 1.14.0 (2021-09-28)
+
+Info: Disable heap-based policy
+Info: Debug level = 0
+Info: Label = atrf2fs
+Info: Trim is enabled
+	Error: Different sector sizes!!!
+```
+
+Then I reformatted ns to 512 bytes, now 
+```shell
+atr@node1:/home/atr/src/f2fs-tools$ sudo /home/atr/local/sbin/mkfs.f2fs -l atrf2fs -f -m -c /dev/nvme1n2 /dev/nvme0n1 
+
+	F2FS-tools: mkfs.f2fs Ver: 1.14.0 (2021-09-28)
+
+Info: Disable heap-based policy
+Info: Debug level = 0
+Info: Label = atrf2fs
+Info: Trim is enabled
+Info: Host-managed zoned block device:
+      3688 zones, 0 randomly writeable zones
+      524288 blocks per zone
+	/dev/nvme0n1 appears to contain an existing filesystem (ext4).
+Info: Segments per section = 1024
+Info: Sections per zone = 1
+Info: sector size = 512
+Info: total sectors = 16015595440 (7820114 MB)
+Info: zone aligned segment0 blkaddr: 742134
+Info: format version with
+  "Linux version 5.12.0+ (atr@node3) (gcc (Ubuntu 9.3.0-17ubuntu1~20.04) 9.3.0, GNU ld (GNU Binutils for Ubuntu) 2.34) #6 SMP Tue Apr 27 14:01:35 UTC 2021"
+Info: [/dev/nvme0n1] Discarding device
+Info: This device doesn't support BLKSECDISCARD
+Info: Discarded 267090 MB
+Info: [/dev/nvme1n2] Discarding device
+Info: Discarded 7553024 MB
+Info: Overprovision ratio = 2.290%
+Info: Overprovision segments = 184707 (GC reserved = 97624)
+Info: format successful
+```
+
+Then mount 
+
+```shell
+atr@node1:/home/atr/src/f2fs-tools$ sudo mount -t f2fs /dev/nvme0n1 /home/atr/mnt-f2fs/
+```
