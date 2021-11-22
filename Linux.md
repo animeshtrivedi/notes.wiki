@@ -142,6 +142,14 @@ sudo iostat -d 1 /dev/nullb0
 ``` 
 https://www.cyberciti.biz/faq/openssh-linux-unix-osx-kill-hung-ssh-session/
 
+### deb file query 
+
+````
+user@host:~$ dpkg-query -S /bin/bash 
+bash: /bin/bash
+```
+https://superuser.com/questions/179353/how-do-i-find-out-which-package-owns-a-file
+
 #### Compiling kernel on ubuntu from scratch 
 https://wiki.ubuntu.com/KernelTeam/GitKernelBuild
 ```bash
@@ -150,10 +158,21 @@ make menuconfig
 make -j $(getconf _NPROCESSORS_ONLN) deb-pkg LOCALVERSION=-custom
 sudo dpkg -i linux-image-2.6.24-rc5-custom_2.6.24-rc5-custom-10.00.Custom_i386.deb
 sudo dpkg -i linux-headers-2.6.24-rc5-custom_2.6.24-rc5-custom-10.00.Custom_i386.deb
+sudo dpkg -i linux-libc-dev_5.12.0+-6_amd64.deb
+
 sudo update-grub2 
 sudo sync 
 sudo reboot
 ```
+
+the libc development files are owned by the libc packages 
+```
+atr@node3:/usr/include/linux$ dpkg-query -S blkzoned.h 
+linux-headers-5.4.0-90: /usr/src/linux-headers-5.4.0-90/include/uapi/linux/blkzoned.h
+linux-libc-dev:amd64: /usr/include/linux/blkzoned.h
+linux-headers-5.12.0+: /usr/src/linux-headers-5.12.0+/include/uapi/linux/blkzoned.h
+```
+
 #### Deb management 
 ```bash 
 dpkg -l | grep urserver 
