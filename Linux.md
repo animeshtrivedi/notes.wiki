@@ -144,7 +144,7 @@ https://www.cyberciti.biz/faq/openssh-linux-unix-osx-kill-hung-ssh-session/
 
 ### deb file query 
 
-````
+```
 user@host:~$ dpkg-query -S /bin/bash 
 bash: /bin/bash
 ```
