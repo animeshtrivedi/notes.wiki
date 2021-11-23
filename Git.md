@@ -34,6 +34,12 @@ git log --tags --simplify-by-decoration --pretty="format:%ci %d"
 ```
 https://stackoverflow.com/questions/13208734/get-the-time-and-date-of-git-tags/13208830
 
+### Adding a new remote 
+```shell
+git remote add my_awesome_new_remote_repo git@git
+```
+
+
 ### Links 
 https://www.alexkras.com/getting-started-with-git/
 
