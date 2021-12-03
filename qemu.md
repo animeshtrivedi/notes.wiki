@@ -1,3 +1,20 @@
+### NVMe PCI passthrough 
+
+```bash
+atr@node3$ ls -l /sys/block/nvme1n1/device/device
+lrwxrwxrwx 1 root root 0 May 25 14:19 /sys/block/nvme1n1/device/device -> ../../../0000:00:05.0
+root@node3# echo "0000:00:05.0" > /sys/bus/pci/drivers/nvme/unbind
+root@node3# modprobe vfio-pci
+root@node3# lspci -n -s 0000:00:05.0
+b0:00.0 0108: 8086:2700
+# attach to vfio driver
+root@node3# echo 8086 2700  > /sys/bus/pci/drivers/vfio-pci/new_id
+# build a local QEMU setup ( i compile and run a 6.0 version locally)
+$ sudo qemu-system-x86_64 -name qemuzns -m 64G --enable-kvm -cpu host -smp 8 \
+	-hda /home/atr/xfs/images/ubuntu-20.04-zns.qcow \
+	-net user,hostfwd=tcp::7777-:22,hostfwd=tcp::2222-:2000 -net nic \
+        -device vfio-pci,host=0000:00:05.0   (use the pci address)
+```
 ### get qcow image details 
 ```shell
 qemu-img info <filename>
