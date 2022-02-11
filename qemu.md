@@ -1,3 +1,13 @@
+### Compiling on a fresh machine 
+
+```shell 
+# kernel essentials, 
+sudo apt-get install git build-essential kernel-package fakeroot libncurses5-dev libssl-dev ccache bison flex libelf-dev dwarves
+# while compiling qemu 
+sudo apt install ninja-build libglib2.0-dev libaio-dev meson libpixman-1-dev 
+```
+  * ERROR: glib-2.48 gthread-2.0 is required to compile QEMU #40 https://github.com/Xilinx/qemu/issues/40 
+  * https://wiki.ubuntu.com/KernelTeam/GitKernelBuild 
 ### NVMe PCI passthrough 
 
 ```bash
