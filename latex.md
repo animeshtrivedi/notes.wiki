@@ -1,3 +1,8 @@
+### Upgrading texlive on ubuntu 
+
+https://fahim-sikder.github.io/post/installing-texlive-latest-ubuntu/
+New ACM packages needs newer tex builds 
+
 ### Hyperlink boxes 
 https://tex.stackexchange.com/questions/823/remove-ugly-borders-around-clickable-cross-references-and-hyperlinks
 
