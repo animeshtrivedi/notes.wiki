@@ -1,7 +1,50 @@
 ### Upgrading texlive on ubuntu 
 
 https://fahim-sikder.github.io/post/installing-texlive-latest-ubuntu/
+
 New ACM packages needs newer tex builds 
+
+```shell
+Time used for installing the packages: 27:29
+running mktexlsr /usr/local/texlive/2021/texmf-dist ...
+mktexlsr: Updating /usr/local/texlive/2021/texmf-dist/ls-R... 
+mktexlsr: Done.
+writing fmtutil.cnf to /usr/local/texlive/2021/texmf-dist/web2c/fmtutil.cnf
+writing updmap.cfg to /usr/local/texlive/2021/texmf-dist/web2c/updmap.cfg
+writing language.dat to /usr/local/texlive/2021/texmf-var/tex/generic/config/language.dat
+writing language.def to /usr/local/texlive/2021/texmf-var/tex/generic/config/language.def
+writing language.dat.lua to /usr/local/texlive/2021/texmf-var/tex/generic/config/language.dat.lua
+running mktexlsr /usr/local/texlive/2021/texmf-var /usr/local/texlive/2021/texmf-config /usr/local/texlive/2021/texmf-dist ...
+mktexlsr: Updating /usr/local/texlive/2021/texmf-config/ls-R... 
+mktexlsr: Updating /usr/local/texlive/2021/texmf-dist/ls-R... 
+mktexlsr: Updating /usr/local/texlive/2021/texmf-var/ls-R... 
+mktexlsr: Done.
+running updmap-sys --nohash ...done
+re-running mktexlsr /usr/local/texlive/2021/texmf-var /usr/local/texlive/2021/texmf-config ...
+mktexlsr: Updating /usr/local/texlive/2021/texmf-config/ls-R... 
+mktexlsr: Updating /usr/local/texlive/2021/texmf-var/ls-R... 
+mktexlsr: Done.
+setting up ConTeXt cache: running mtxrun --generate ...done
+pre-generating all format files, be patient...
+running fmtutil-sys --no-error-if-no-engine=luajithbtex,luajittex,mfluajit --no-strict --all ...done
+running package-specific postactions
+finished with package-specific postactions
+
+
+Welcome to TeX Live!
+
+
+See /usr/local/texlive/2021/index.html for links to documentation.
+The TeX Live web site (https://tug.org/texlive/) contains any updates and corrections. TeX Live is a joint project of the TeX user groups around the world; please consider supporting it by joining the group best for you. The list of groups is available on the web at https://tug.org/usergroups.html.
+
+
+Add /usr/local/texlive/2021/texmf-dist/doc/man to MANPATH.
+Add /usr/local/texlive/2021/texmf-dist/doc/info to INFOPATH.
+Most importantly, add /usr/local/texlive/2021/bin/x86_64-linux
+to your PATH for current and future sessions.
+Logfile: /usr/local/texlive/2021/install-tl.log
+atr@atr-xps-13:~/src/install-tl-20220216$ 
+```
 
 ### Hyperlink boxes 
 https://tex.stackexchange.com/questions/823/remove-ugly-borders-around-clickable-cross-references-and-hyperlinks
