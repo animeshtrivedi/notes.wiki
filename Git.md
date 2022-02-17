@@ -43,6 +43,14 @@ git remote add my_awesome_new_remote_repo git@git
 ### Links 
 https://www.alexkras.com/getting-started-with-git/
 
+### Git abort local conflict 
+
+```shell
+git merge --abort
+```
+https://stackoverflow.com/questions/5741407/how-to-undo-a-git-merge-with-conflicts
+
+
 ### Local remote branch commits with different names 
 ```
 git push upstream local-name:remote-name
