@@ -1,3 +1,23 @@
+#### Convert SVGs to PDF in a batch with file looping 
+```bash 
+$ sudo apt-get install librsvg2-bin
+$ rsvg-convert -f pdf -o t.pdf t.svg
+```
+
+in a loop 
+```bash 
+for f in *; do rsvg-convert -f pdf -o ${f%%.*}.pdf ${f%%.*}.svg; done
+```
+
+https://superuser.com/questions/381125/how-do-i-convert-an-svg-to-a-pdf-on-linux
+
+#### bash file looping without extension 
+
+```bash 
+for f in *; do echo ${f%%.*}; done
+```
+https://stackoverflow.com/questions/7119223/file-name-without-extension-in-bash-for-loop
+
 #### Convert PNGs printscreens to a PDF 
 ```bash
 convert *.png file.pdf 
