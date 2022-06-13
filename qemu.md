@@ -8,6 +8,13 @@ sudo apt install ninja-build libglib2.0-dev libaio-dev meson libpixman-1-dev
 ```
   * ERROR: glib-2.48 gthread-2.0 is required to compile QEMU #40 https://github.com/Xilinx/qemu/issues/40 
   * https://wiki.ubuntu.com/KernelTeam/GitKernelBuild 
+
+### Virtio block device 
+
+```
+-drive file=/dev/sdX#,cache=none,if=virtio - Set a virtual VirtIO-BLK hard drive and use the specified partition for it.
+```
+
 ### NVMe PCI passthrough 
 
 ```bash
