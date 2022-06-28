@@ -1,3 +1,6 @@
+### `pkg-config` 
+[What is the proper way to use `pkg-config` from `cmake`?](https://stackoverflow.com/questions/29191855/what-is-the-proper-way-to-use-pkg-config-from-cmake)
+
 ### How to give search path to configure 
 ```
 CPPFLAGS=-I$HOME/local/include
