@@ -3,7 +3,7 @@
 
 [[qemu]] 
 
-[[Cmake-make-exe]]
+[[Cmake-make-exe-gnutools]]
 
 [[Conference]]
 
