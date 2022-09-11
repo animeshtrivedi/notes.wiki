@@ -1,4 +1,6 @@
 ## Welcome to the atr notes wiki!
+https://github.com/animeshtrivedi/storage-systems-wiki-reading-list
+ 
 [[papers]] 
 
 [[qemu]] 
