@@ -40,6 +40,12 @@ git remote add my_awesome_new_remote_repo git@git
 ```
 
 
+
+### merging branches with fast forward 
+
+https://stackoverflow.com/questions/9512549/how-to-fast-forward-a-branch-to-head
+
+
 ### Links 
 https://www.alexkras.com/getting-started-with-git/
 
