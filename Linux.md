@@ -217,6 +217,17 @@ Permission key errors https://askubuntu.com/questions/1329538/compiling-the-kern
 ```
 WORKED! 
 
+#### Compilation error with vmlinux-gdb.py
+
+```bash
+dpkg-source: error: cannot represent change to vmlinux-gdb.py:
+dpkg-source: error:   new version is symlink to /home/fab-user/Documents/Source/linux/scripts/gdb/vmlinux-gdb.py
+dpkg-source: error:   old version is nonexistent
+````
+just delete the vmlinux-gdb.py sym link file. 
+https://stackoverflow.com/questions/56149191/linux-latest-stable-compilation-cannot-represent-change-to-vmlinux-gdb-py
+
+
 #### Debugging network traffic 
 ```
 netstat -pan | grep "10.149.0"
