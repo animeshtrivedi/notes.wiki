@@ -209,8 +209,12 @@ EOF
 
 sudo openssl req -new -nodes -utf8 -sha512 -days 36500 -batch -x509 -config x509.genkey -outform DER -out signing_key.x509 -keyout signing_key.pem
 ```
-  * scripts/config --disable SYSTEM_TRUSTED_KEYS , https://askubuntu.com/questions/1329538/compiling-the-kernel-5-11-11
-
+##### Oct 7th 2022 
+Permission key errors https://askubuntu.com/questions/1329538/compiling-the-kernel-5-11-11
+```
+  $ scripts/config --disable SYSTEM_TRUSTED_KEYS
+  $ scripts/config --disable SYSTEM_REVOCATION_KEYS
+```
 WORKED! 
 
 #### Debugging network traffic 
