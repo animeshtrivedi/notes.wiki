@@ -1,3 +1,7 @@
+## Upgrading Ubuntu distribution 
+https://linuxiac.com/how-to-upgrade-ubuntu-server-to-22-04-from-20-04/
+
+
 #### change DNS with netplan 
 https://www.ricmedia.com/set-custom-dns-servers-on-ubuntu-18-or-20/
 
