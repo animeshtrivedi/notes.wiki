@@ -32,6 +32,17 @@ export INFOPATH=/usr/local/texlive/2021/texmf-dist/doc/info${INFOPATH:+:${INFOPA
 export MANPATH=/usr/local/texlive/2021/texmf-dist/doc/man${MANPATH:+:${MANPATH}}
 ```
 
+Done, but now tell Ubuntu that we have installed 
+```bash
+sudo apt install equivs --no-install-recommends freeglut3
+wget -O debian-equivs-2021-ex.txt https://www.tug.org/texlive/files/debian-equivs-2021-ex.txt
+
+#We are using the debian-equivs-2021-ex.txt file to build a .deb file to install the necessary packages.
+equivs-build debian-equivs-2021-ex.txt
+sudo dpkg -i texlive-local_2021.99999999-1_all.deb
+sudo apt install -f
+```
+
 New ACM packages needs newer tex builds 
 
 ```shell
