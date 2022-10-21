@@ -2,6 +2,36 @@
 
 https://fahim-sikder.github.io/post/installing-texlive-latest-ubuntu/
 
+Remove the old ones: 
+```bash
+sudo apt-get purge texlive*
+sudo rm -rf /usr/local/texlive/*
+rm -rf ~/.texlive*
+sudo rm -rf /usr/local/share/texmf
+sudo rm -rf /var/lib/texmf
+sudo rm -rf /etc/texmf
+sudo apt-get remove tex-common --purge
+rm -rf ~/.texlive
+```
+
+Prep and download 
+```bash
+sudo apt install wget perl-tk
+wget http://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz
+cd install-tl-****
+sudo ./install.pl
+```
+
+After this: 
+```bash
+sudo vim ~/.bashrc
+
+#add following
+export PATH=/usr/local/texlive/2021/bin/x86_64-linux${PATH:+:${PATH}}
+export INFOPATH=/usr/local/texlive/2021/texmf-dist/doc/info${INFOPATH:+:${INFOPATH}}
+export MANPATH=/usr/local/texlive/2021/texmf-dist/doc/man${MANPATH:+:${MANPATH}}
+```
+
 New ACM packages needs newer tex builds 
 
 ```shell
