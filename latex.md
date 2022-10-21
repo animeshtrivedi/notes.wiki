@@ -1,3 +1,12 @@
+### Latex to docx 
+https://waterprogramming.wordpress.com/2018/08/26/converting-latex-to-ms-word-docx-almost-perfectly/
+```bash
+sudo apt-get install pandoc pandoc-citeproc. 
+
+#To run Pandoc on a Latex document:
+pandoc -s main.tex --bibliography=main.bib -o main.docx.
+```
+
 ### Upgrading texlive on ubuntu 
 
 https://fahim-sikder.github.io/post/installing-texlive-latest-ubuntu/
