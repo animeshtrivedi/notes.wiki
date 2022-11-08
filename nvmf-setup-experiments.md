@@ -110,7 +110,9 @@ sudo nvme connect -t tcp -n nvme-test-target -a 192.168.0.16 -s 4420 --hostnqn=n
 sudo nvme list
 sudo nvme disconnect /dev/nvme0n1 -n nvme-test-target
 ```
-See the file https://github.com/animeshtrivedi/utilities/tree/master/qemu/ files for these scripts. 
+See the file https://github.com/animeshtrivedi/utilities/tree/master/qemu/ files for these scripts.
+
+NVMe-InfiniBand setup: https://www.linuxjournal.com/content/data-flash-part-ii-using-nvme-drives-and-creating-nvme-over-fabrics-network  
 
 Unresolved issue on 5.19 kernel with initiator: 
 ```
@@ -125,9 +127,14 @@ Nov  8 13:19:27 node6 kernel: [2757932.518615] nvme nvme6: Invalid MNAN value 10
 ```
 
 ### Filebench issues 
+  * `could not obtain a file.` https://github.com/filebench/filebench/issues/127
+  * All ops: https://github.com/filebench/filebench/wiki/Workload-model-language
+  * Workload personalities: https://github.com/filebench/filebench/wiki/Predefined-personalities 
+  * Workload examples codes: https://github.com/filebench/filebench/tree/master/workloads 
+  * Large files and shared memory issue: https://stackoverflow.com/questions/22688406/filebench-error-out-of-shared-memory-when-i-try-to-set-nfiles-a-very-big-numbe and https://github.com/filebench/filebench/issues/90 
+  * I am not completely sure of dirwidth issue: https://github.com/filebench/filebench/issues/98
 
 I could not run filebench reliably, so I wrote a small program for myself to understand. 
-
   * fsync man page, https://man7.org/linux/man-pages/man2/fsync.2.html
 
 
