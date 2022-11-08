@@ -71,6 +71,11 @@ NIC=ens6
 sudo ip addr add 190.160.10.8/24 dev $NIC
 sudo ip link set $NIC up
 ```
+Alternate way, https://bytefreaks.net/gnulinux/how-to-set-a-static-ip-address-from-the-command-line-in-gnulinux-using-ifconfig-and-route  
+```
+sudo ifconfig eth0 192.168.1.2 netmask 255.255.255.0;
+sudo route add default gw 192.168.1.1 eth0;
+```
 
 I have not looked into the netplan: https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-10-cosmic-cuttlefish-linux 
 
@@ -112,7 +117,7 @@ sudo nvme disconnect /dev/nvme0n1 -n nvme-test-target
 ```
 See the file https://github.com/animeshtrivedi/utilities/tree/master/qemu/ files for these scripts.
 
-NVMe-InfiniBand setup: https://www.linuxjournal.com/content/data-flash-part-ii-using-nvme-drives-and-creating-nvme-over-fabrics-network  
+NVMe-InfiniBand setup: https://www.linuxjournal.com/content/data-flash-part-ii-using-nvme-drives-and-creating-nvme-over-fabrics-network  and TCP: https://www.linuxjournal.com/content/data-flash-part-iii-nvme-over-fabrics-using-tcp (another TCP example: https://blogs.oracle.com/linux/post/nvme-over-tcp) 
 
 Unresolved issue on 5.19 kernel with initiator: 
 ```
@@ -127,6 +132,36 @@ Nov  8 13:19:27 node6 kernel: [2757932.518615] nvme nvme6: Invalid MNAN value 10
 ```
 
 ### Filebench issues 
+
+Filebench quick reading: https://www.usenix.org/system/files/login/articles/login_spring16_02_tarasov.pdf
+
+Compiling filebench: 
+```
+gcc: error: proto3-lexer.c: No such file or directory
+gcc: fatal error: no input files
+
+#Then 
+sudo apt install bison    
+sudo apt install flex
+
+# reconfigure project
+autoreconf -i
+./configure
+make
+```
+
+Filebench issue
+```
+11.060: Unexpected Process termination Code 3, Errno 0 around line 10
+12.060: Run took 1 seconds...
+12.060: NO VALID RESULTS! Filebench run terminated prematurely around line 10
+```
+Then disable randomized address space, https://github.com/filebench/filebench/issues/112
+```
+root# echo 0 > /proc/sys/kernel/randomize_va_space
+```
+
+
   * `could not obtain a file.` https://github.com/filebench/filebench/issues/127
   * All ops: https://github.com/filebench/filebench/wiki/Workload-model-language
   * Workload personalities: https://github.com/filebench/filebench/wiki/Predefined-personalities 
@@ -138,3 +173,5 @@ I could not run filebench reliably, so I wrote a small program for myself to und
   * fsync man page, https://man7.org/linux/man-pages/man2/fsync.2.html
 
 
+#### Misc 
+  * Linux net namespace, https://linuxhint.com/use-linux-network-namespace/ 
