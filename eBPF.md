@@ -62,6 +62,48 @@ Now I want to filter on the process name, use the builtin `comm` name:
 ```
 bpftrace -e 'kprobe:vfs_read /comm == "my_name"/ { printf("%s small read: %d byte buffer\n", comm, arg2); }'
 ```
+#### With tracepoints how to reference arguments 
+
+Use `args->` construct. 
+
+```
+root@node1:/home/atr# bpftrace -lv tracepoint:syscalls:sys_enter_openat
+tracepoint:syscalls:sys_enter_openat
+    int __syscall_nr;
+    int dfd;
+    const char * filename;
+    int flags;
+    umode_t mode;
+root@node1:/home/atr# 
+bpftrace -e 'tracepoint:syscalls:sys_enter_openat { printf("%s %s\n", comm, str(args->filename)); }'
+Attaching 1 probe...
+snmpd /proc/diskstats
+snmpd /proc/stat
+snmpd /proc/vmstat
+```
+
+#### Navigating structs as arguments 
+Include the header file 
+
+```
+# cat path.bt
+#include <linux/path.h>
+#include <linux/dcache.h>
+
+kprobe:vfs_open
+{
+	printf("open path: %s\n", str(((struct path *)arg0)->dentry->d_name.name));
+}
+
+# bpftrace path.bt
+Attaching 1 probe...
+open path: dev
+open path: if_inet6
+open path: retrans_time_ms
+[...]
+
+```
+
 
 #### Links 
   * Kprobe kernel documentation: https://www.kernel.org/doc/Documentation/kprobes.txt
