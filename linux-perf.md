@@ -19,6 +19,7 @@ See:   https://github.com/iovisor/bcc/issues/2872
 
 ## Perf resources 
   * For the currently running kernel code, build `perf` from ./tools/perf/ and then make 
+  * [not tested] compiling from ubuntu sources: https://gist.github.com/joaomlneto/46f82b1f0ed5b4b0a6d0b3ec2ff4d0a5  
 
 ## Setup 
 Link the source code to `/usr/src/linux`, also it takes the vmlinux file there. 
