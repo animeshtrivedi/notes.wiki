@@ -22,6 +22,8 @@ See:   https://github.com/iovisor/bcc/issues/2872
   * https://www.brendangregg.com/perf.html
   * For the currently running kernel code, build `perf` from ./tools/perf/ and then make 
   * [not tested] compiling from ubuntu sources: https://gist.github.com/joaomlneto/46f82b1f0ed5b4b0a6d0b3ec2ff4d0a5  
+  * http://www.linux-kongress.org/2010/slides/lk2010-perf-acme.pdf
+  * understanding perf output: https://stackoverflow.com/questions/27742462/understanding-linux-perf-report-output 
 
 Further setup when symbols are not found: https://stackoverflow.com/questions/10933408/how-can-i-get-perf-to-find-symbols-in-my-program
 ```
