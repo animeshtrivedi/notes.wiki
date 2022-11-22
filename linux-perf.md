@@ -1,5 +1,7 @@
 Notes taken on 5.12 kernel 
-
+## Unresolved 
+  * full path expansion of the kernel symbols. It use to be there, now it just shows the binary file location. Not the source file location where the symbol comes from. Somehow I remember -P use to do that. 
+  
 ## Perf resources 
   * For the currently running kernel code, build `perf` from ./tools/perf/ and then make 
 
