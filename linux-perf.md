@@ -23,6 +23,12 @@ See:   https://github.com/iovisor/bcc/issues/2872
   * For the currently running kernel code, build `perf` from ./tools/perf/ and then make 
   * [not tested] compiling from ubuntu sources: https://gist.github.com/joaomlneto/46f82b1f0ed5b4b0a6d0b3ec2ff4d0a5  
 
+Further setup when symbols are not found: https://stackoverflow.com/questions/10933408/how-can-i-get-perf-to-find-symbols-in-my-program
+```
+1. compile the code with -g 
+2. record -g dwarf -F 97 /path/to/my/program
+3. echo 0 > /proc/sys/kernel/kptr_restrict
+```
 ## Setup 
 Link the source code to `/usr/src/linux`, also it takes the vmlinux file there. 
 
