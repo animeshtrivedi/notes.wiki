@@ -1,7 +1,22 @@
 Notes taken on 5.12 kernel 
 ## Unresolved 
   * full path expansion of the kernel symbols. It use to be there, now it just shows the binary file location. Not the source file location where the symbol comes from. Somehow I remember -P use to do that. 
-  
+
+```
+atr@node1:/home/atr/4tb/file-io$ sudo perf kallsyms -v pick_next_entity  
+/proc/{kallsyms,modules} inconsistency while looking for "[bpf]" module!
+/proc/{kallsyms,modules} inconsistency while looking for "[bpf]" module!
+/proc/{kallsyms,modules} inconsistency while looking for "[bpf]" module!
+/proc/{kallsyms,modules} inconsistency while looking for "[bpf]" module!
+/proc/{kallsyms,modules} inconsistency while looking for "[bpf]" module!
+/proc/{kallsyms,modules} inconsistency while looking for "[bpf]" module!
+/proc/{kallsyms,modules} inconsistency while looking for "[bpf]" module!
+/proc/{kallsyms,modules} inconsistency while looking for "[bpf]" module!
+pick_next_entity: [kernel] [kernel.kallsyms] 0xffffffffbd0e0fb0-0xffffffffbd0e1100 (0xffffffffbd0e0fb0-0xffffffffbd0e1100)
+atr@node1:/home/atr/4tb/file-io$ 
+```
+See:   https://github.com/iovisor/bcc/issues/2872 
+
 ## Perf resources 
   * For the currently running kernel code, build `perf` from ./tools/perf/ and then make 
 
