@@ -19,6 +19,7 @@ See:   https://github.com/iovisor/bcc/issues/2872
 
 ## Perf resources
   * https://perf.wiki.kernel.org/index.php/Main_Page  
+  * https://www.brendangregg.com/perf.html
   * For the currently running kernel code, build `perf` from ./tools/perf/ and then make 
   * [not tested] compiling from ubuntu sources: https://gist.github.com/joaomlneto/46f82b1f0ed5b4b0a6d0b3ec2ff4d0a5  
 
