@@ -2,6 +2,7 @@
 
   * https://www.brendangregg.com/ebpf.html
   * Perf with eBPF, https://www.brendangregg.com/perf.html#eBPF 
+  * BCC events reference guide: https://github.com/iovisor/bcc/blob/master/docs/reference_guide.md 
 
 Some issues 
   * It seems like when `perf` is compiled from source it does not include eBPF tracepoint events.![https://www.brendangregg.com/eBPF/linux_ebpf_support.png](https://www.brendangregg.com/eBPF/linux_ebpf_support.png) 
