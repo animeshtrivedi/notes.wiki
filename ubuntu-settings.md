@@ -4,6 +4,17 @@ On a fresh system
 sudo apt-get install git build-essential  fakeroot libncurses5-dev libssl-dev ccache bison flex libelf-dev dwarves ifstat autoconf gcc g++ clang sysstat net-tools vim-gtk3 exuberant-ctags gdb cmake htop 
 ```
 
+website hosting: 
+```
+sudo apt-get install ruby-bundler python3 jekyll ruby-dev 
+bundle config set --local path 'vendor/bundle'
+bundle install 
+bundle add webrick
+./atr-server.sh 
+```
+https://github.com/jekyll/jekyll/issues/9110
+
+
 ## Aug 24th 2021 
 * Remove nemo desktop (apt remove nemo) and then install again. 
 * install sudo apt-get install compizconfig-settings-manager (for increasing the number of workspaces) 
