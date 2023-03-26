@@ -1,3 +1,9 @@
+## March 26th 2023 
+On a fresh system 
+```
+sudo apt-get install git build-essential  fakeroot libncurses5-dev libssl-dev ccache bison flex libelf-dev dwarves ifstat autoconf gcc g++ clang sysstat net-tools vim-gtk3 exuberant-ctags gdb cmake htop 
+```
+
 ## Aug 24th 2021 
 * Remove nemo desktop (apt remove nemo) and then install again. 
 * install sudo apt-get install compizconfig-settings-manager (for increasing the number of workspaces) 
