@@ -1,3 +1,16 @@
+## Error on key signing 
+```
+sign_and_send_pubkey: signing failed for RSA "/home/atr/.ssh/id_rsa" from agent: agent refused operation
+```
+
+most likely loose permission issue. 
+
+```
+chmod 600 ~/.ssh/*
+```
+
+https://stackoverflow.com/questions/44250002/how-to-solve-sign-and-send-pubkey-signing-failed-agent-refused-operation
+
 # Setting up submodules 
 
 ```shell 
