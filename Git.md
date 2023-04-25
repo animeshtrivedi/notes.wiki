@@ -2,11 +2,6 @@
 IMPORTANT; make a copy of the git repo code 
 
 ```
-atr@atrnuc:~/vu/github/animeshtrivedi/papers/ufs/micro23 (another copy)$ git flog 
-git: 'flog' is not a git command. See 'git --help'.
-
-The most similar command is
-	reflog
 atr@atrnuc:~/vu/github/animeshtrivedi/papers/xxx (another copy)$ git reflog 
 6189770 (HEAD -> master) HEAD@{0}: reset: moving to HEAD@{4}
 6189770 (HEAD -> master) HEAD@{1}: reset: moving to ORIG_HEAD
