@@ -1,3 +1,20 @@
+## April 25th 2023 
+
+Eclipse setting 
+
+If pdflatex escape is not found, then probably old texclipse version. Delete the old one 
+
+https://stackoverflow.com/questions/892203/how-do-i-delete-an-eclipse-perspective-for-a-plugin-i-uninstalled
+(by going to update and there there is a button that says "whats installed") 
+
+Install texclipse form the Marketplace plugin (2+ version number) -- that one has the properties to put --shell-escape 
+
+https://www.davidpace.de/category/latex/texlipse/
+
+Open Preferences -> Texlipse -> Builder Settings, select the PdfLatex program and click Edit. The following dialog appears, in which you can add the -shell-escape option to the command line:
+
+
+
 ## March 26th 2023 
 On a fresh system 
 ```
