@@ -35,7 +35,7 @@ Or undo this operation with:
 Turn off this advice by setting config variable advice.detachedHead to false
 
 HEAD is now at 6189770 adding opening 3 paragraphs for introduction
-atr@atrnuc:~/vu/github/animeshtrivedi/papers/ufs/micro23 (another copy)$ ls ./sections/
+atr@atrnuc:~/vu/github/animeshtrivedi/papers/xxx (another copy)$ ls ./sections/
 00-abstract.tex  10-introduction2.tex  10-introduction.tex  20-background.tex  30-design.tex  40-implementation.tex  50-evaluation.tex  60-discussion.tex  80-relatedwork.tex  90-conclusion.tex  consistency.tex
 ```
 Life saver on getting the files which were deleted due to the git command activity 
