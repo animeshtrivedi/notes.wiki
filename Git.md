@@ -1,3 +1,48 @@
+### Recovering major f'ups 
+IMPORTANT; make a copy of the git repo code 
+
+```
+atr@atrnuc:~/vu/github/animeshtrivedi/papers/ufs/micro23 (another copy)$ git flog 
+git: 'flog' is not a git command. See 'git --help'.
+
+The most similar command is
+	reflog
+atr@atrnuc:~/vu/github/animeshtrivedi/papers/xxx (another copy)$ git reflog 
+6189770 (HEAD -> master) HEAD@{0}: reset: moving to HEAD@{4}
+6189770 (HEAD -> master) HEAD@{1}: reset: moving to ORIG_HEAD
+0bb137d (origin/master, origin/HEAD) HEAD@{2}: pull origin master --rebase (finish): returning to refs/heads/master
+0bb137d (origin/master, origin/HEAD) HEAD@{3}: pull origin master --rebase (pick): adding opening 3 paragraphs for introduction
+d50767d HEAD@{4}: pull origin master --rebase (start): checkout d50767df79a500f4b8701c0215965db870962a5a
+6189770 (HEAD -> master) HEAD@{5}: commit: adding opening 3 paragraphs for introduction
+d6e2c15 HEAD@{6}: commit (amend): Merge branch 'master' of repo_name 
+d50767d HEAD@{7}: clone: from repo_name.git
+atr@atrnuc:~/vu/github/animeshtrivedi/papers/xxx (another copy)$ git checkout HEAD@{5}
+Note: switching to 'HEAD@{5}'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 6189770 adding opening 3 paragraphs for introduction
+atr@atrnuc:~/vu/github/animeshtrivedi/papers/ufs/micro23 (another copy)$ ls ./sections/
+00-abstract.tex  10-introduction2.tex  10-introduction.tex  20-background.tex  30-design.tex  40-implementation.tex  50-evaluation.tex  60-discussion.tex  80-relatedwork.tex  90-conclusion.tex  consistency.tex
+```
+Life saver on getting the files which were deleted due to the git command activity 
+
+  * https://stackoverflow.com/questions/134882/undoing-a-git-rebase
+  * https://stackoverflow.com/questions/26247614/files-deleted-after-rebase-with-git-how-to-recover
+
 ## Error on key signing 
 ```
 sign_and_send_pubkey: signing failed for RSA "/home/atr/.ssh/id_rsa" from agent: agent refused operation
