@@ -1,3 +1,18 @@
+### Example: Table 
+```
+\begin{table*}[h!]
+\centering
+\begin{tabular}{ c | p{0.2\linewidth} | p{0.2\linewidth} | p{0.2\linewidth} | p{0.1\linewidth}}
+ \toprule
+ a & 2 & 3 & 4 & 5 \\ 
+  \midrule  
+ \bottomrule 
+\end{tabular}
+\caption{Table to test captions and labels.}
+\label{table:1}
+\end{table*}
+```
+
 ### Latex to docx 
 https://waterprogramming.wordpress.com/2018/08/26/converting-latex-to-ms-word-docx-almost-perfectly/
 ```bash
