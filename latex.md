@@ -1,3 +1,12 @@
+### Example: custom enumeration 
+
+```
+\begin{enumerate}[label={\textbf{(Q\arabic*)}}] 
+  \item 
+\end{enumerate}
+
+```
+
 ### Example: Table 
 ```
 \begin{table*}[h!]
