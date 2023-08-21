@@ -1,3 +1,6 @@
+### QoS/scheduling/RMs 
+  * https://www.usenix.org/conference/osdi20/presentation/qiu
+
 ### FPGA 
   * https://github.com/lastweek/fpga_readings/blob/master/papers.md
   * 
