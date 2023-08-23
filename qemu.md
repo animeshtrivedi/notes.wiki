@@ -1,3 +1,16 @@
+#### Stosys compilation and a remote node2 machine 
+
+1. start the VM on node2
+
+2. Setup the tunnel 
+```
+ssh -L 127.0.0.1:6666:node2:7777 node2
+```
+
+3. Do login for now without password, we can set it up to copy id 
+```
+ssh  -o PubkeyAuthentication=no -o PreferredAuthentications=password user@localhost -p 6666 -v
+```
 ### Compiling on a fresh machine 
 
 ```shell 
