@@ -3,6 +3,8 @@ CXL setup
 
 On ubuntu 22
 
+https://stackoverflow.com/questions/75641274/network-backend-user-is-not-compiled-into-this-binary
+
 ```
 git clone or wget 
 ../configure --target-list=x86_64-softmmu --enable-kvm --enable-linux-aio --enable-trace-backends=log --disable-werror --disable-gtk  --prefix=/home/atr/local/ --enable-slirp
