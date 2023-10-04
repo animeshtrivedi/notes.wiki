@@ -1,4 +1,4 @@
-#### compiling QEMU Oct 2023 
+## compiling QEMU Oct 2023 
 CXL setup 
 
 On ubuntu 22
@@ -45,7 +45,7 @@ ninja -C build install
 ```
 
 
-#### Stosys compilation and a remote node2 machine 
+## Stosys compilation and a remote node2 machine 
 
 1. start the VM on node2
 
