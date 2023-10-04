@@ -1,3 +1,50 @@
+#### compiling QEMU Oct 2023 
+CXL setup 
+
+On ubuntu 22
+
+```
+git clone or wget 
+../configure --target-list=x86_64-softmmu --enable-kvm --enable-linux-aio --enable-trace-backends=log --disable-werror --disable-gtk  --prefix=/home/atr/local/ --enable-slirp
+```
+need to explicitly enable slirp (that is removed in version 7) 
+
+Then you run into the compilation issue like this https://gitlab.com/qemu-project/qemu/-/issues/1853: 
+
+```
+54 | return ioctl(uffd_dev, USERFAULTFD_IOC_NEW, flags);
+   |                        ^~~~~~~~~~~~~~~~~~~ | USERFAULTFD_H
+../util/userfaultfd.c:54:32: note: each undeclared identifier is reported only once for each function it appears in
+```
+
+Solution: this `meson.build` file fix (in the top level directory), 
+
+```diff
+diff --git a/meson.build b/meson.build
+index 925a7a15f05..bc6c4cc39eb 100644
+--- a/meson.build
++++ b/meson.build
+@@ -499,8 +499,8 @@ if 'objc' in all_languages
+   add_project_arguments(objc.get_supported_arguments(warn_flags), native: false, language: 'objc')
+ endif
+ if targetos == 'linux'
+-  add_project_arguments('-isystem', meson.current_source_dir() / 'linux-headers',
+-                        '-isystem', 'linux-headers',
++  add_project_arguments('-isystem' + meson.current_source_dir() / 'linux-headers',
++                        '-isystem' + 'linux-headers',
+                         language: all_languages)
+ endif
+```
+
+
+Install libslirp 4.7 by hand
+```
+git clone https://gitlab.freedesktop.org/slirp/libslirp/-/tree/v4.7.0?ref_type=tags
+meson build
+ninja -C build install
+```
+
+
 #### Stosys compilation and a remote node2 machine 
 
 1. start the VM on node2
