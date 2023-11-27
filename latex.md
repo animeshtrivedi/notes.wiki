@@ -1,3 +1,17 @@
+### Fake figure 
+```
+
+\begin{figure}[t!]
+\centering
+%\begin{minipage}{0.85\textwidth}
+  \centering
+  \includegraphics[width=.9\linewidth]{example-image-a}  
+  \captionof{figure}{Caption.}
+  \label{fig:caption}  
+%\end{minipage}
+\end{figure}
+```
+
 ### Example: custom enumeration 
 
 ```
