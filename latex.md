@@ -1,3 +1,12 @@
+### SVG to PDF 
+
+```
+$ sudo apt-get install librsvg2-bin
+$ rsvg-convert -f pdf -o t.pdf t.svg
+```
+https://superuser.com/questions/381125/how-do-i-convert-an-svg-to-a-pdf-on-linux
+
+
 ### Fake figure 
 ```
 
