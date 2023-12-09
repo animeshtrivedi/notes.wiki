@@ -12,9 +12,13 @@
 \end{figure}
 ```
 
-### Example: custom enumeration 
+### Example: custom enumeration and numbers 
 
 ```
+\begin{enumerate}[label={\textbf{(A\arabic*)}},leftmargin=15pt,itemindent=1em]%,nolistsep]
+  \setcounter{enumi}{3}  
+\end{enumerate}
+
 \begin{enumerate}[label={\textbf{(Q\arabic*)}}] 
   \item 
 \end{enumerate}
