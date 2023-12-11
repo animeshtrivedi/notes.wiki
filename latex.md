@@ -1,3 +1,17 @@
+### Font 
+```
+\tiny
+\scriptsize
+\footnotesize
+\small
+\normalsize
+\large
+\Large
+\LARGE
+\huge
+\Huge
+```
+
 ### SVG to PDF 
 
 ```
