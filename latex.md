@@ -1,3 +1,15 @@
+### Background highlight without spacing 
+https://www.latex4technics.com/?note=2mwg
+
+```
+\usepackage{xcolor}
+
+\newcommand{\reducedstrut}{\vrule width 0pt height .9\ht\strutbox depth .9\dp\strutbox\relax}
+%\newcommand{\hlx}[1]{#1}
+%\newcommand{\hlx}[1]{\fboxsep{0pt}\colorbox{lime}{#1}}
+\newcommand{\hlx}[1]{{\begingroup\fboxsep=0pt\colorbox{lime}{\reducedstrut #1}\endgroup}}
+```
+
 ### Font 
 ```
 \tiny
