@@ -1,3 +1,53 @@
+### How to make double line to \cline 
+
+```
+\begin{table}[t!]
+    \small
+    \centering
+    \caption{
+        \kyber{} configuration impact on read P99 latency in milliseconds and W tokens (presented in ``()'') of an L-app running with an interfering T-4KiB-app~(random write). The highlighted entries are discussed in ~\autoref{sec:kyberparamtokenlatency}.
+    }
+    \label{table:lt-mix-2-core-lat-p99}
+    \begin{tabular}{cr||r|r|r|r|r}
+    %\hline
+    \multicolumn{7}{c}{\textbf{W lat}} \\    
+    \cline{2-7}        
+    \multirow{7}{*}{\rotatebox{90}{\textbf{R lat}}} & & 0\,s & 100\,$\mu$s & 10\,ms & 20\,ms & 100\,ms \\    
+    \cline{2-7}
+    \noalign{\vskip\doublerulesep
+         \vskip-\arrayrulewidth} \cline{2-7}
+        &0\,s        & \hlxG{2.8 (128)} & 2.7 (119) & 1.4 (10) &  \hlx{1.4 (1)}    &  \hlx{1.6 (1)}   \\ 
+        &50\,$\mu$s  & \hlxG{2.8 (128)} & 2.7 (119) &  1.5 (17) &  \hlx{1.7 (1)}    &  \hlx{1.6 (1)}   \\ 
+        &100\,$\mu$s & \hlxG{2.8 (128)} & 2.8 (116) &  1.7 (39) &  \hlx{1.6 (1)}    &  \hlx{1.5 (1)}   \\ 
+        &500\,$\mu$s & \hlxG{2.8 (128)} & 2.7 (118) &  1.9 (50) &  \hlx{1.5 (1)}    &  \hlx{1.5 (1)}   \\ 
+        &10\,ms      & \hlxG{2.8 (128)} & \hlxG{2.8 (128)} & \hlxG{2.8 (128)} & \hlxG{2.8 (128)} & \hlxG{2.8 (128)} \\ 
+        &100\,ms     & \hlxG{2.8 (128)} & \hlxG{2.8 (128)} & \hlxG{2.8 (128)} & \hlxG{2.8 (128)} & \hlxG{2.8 (128)} \\
+    \cline{2-7}
+    \end{tabular}
+\end{table}
+```
+
+Otherwise 
+```
+\documentclass{article}
+\usepackage{hhline}
+\begin{document}
+
+\begin{tabular}{|c|c|c|}
+\hline 
+1 & 2 & 3 \\ \hhline{|=|=|=|}
+4 & 5 & 6 \\ \hline
+7 & 8 & 9 \\ \hline
+\end{tabular}
+
+\end{document}
+```
+https://tex.stackexchange.com/questions/130818/how-to-draw-a-double-hline-in-a-table-without-interrupting-vertical-lines
+
+https://latex-tutorial.com/tables-in-latex/
+
+Colors in Latex: https://www.overleaf.com/learn/latex/Using_colors_in_LaTeX 
+
 ### Background highlight without spacing 
 https://www.latex4technics.com/?note=2mwg
 
