@@ -4,10 +4,8 @@
 \begin{table}[t!]
     \small
     \centering
-    \caption{
-        \kyber{} configuration impact on read P99 latency in milliseconds and W tokens (presented in ``()'') of an L-app running with an interfering T-4KiB-app~(random write). The highlighted entries are discussed in ~\autoref{sec:kyberparamtokenlatency}.
-    }
-    \label{table:lt-mix-2-core-lat-p99}
+    \caption{xxx}
+    \label{table:label}
     \begin{tabular}{cr||r|r|r|r|r}
     %\hline
     \multicolumn{7}{c}{\textbf{W lat}} \\    
