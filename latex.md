@@ -1,4 +1,46 @@
-### Setting up ORCID 
+### When git pull goes wrong 
+
+```
+atr@atr-xps-13:~/vu/github/animeshtrivedi/papers/2024-paper-zns-tools-CHEOPS$ git commit -am "formatting issues, annon fixed" 
+[main 101eb77] formatting issues, annon fixed
+ 4 files changed, 729 insertions(+), 200 deletions(-)
+ create mode 100644 2024-cheops-CR.tex
+ rewrite ccsxml.tex (100%)
+ rewrite main.tex (71%)
+ rewrite sections/0-abstract.tex (99%)
+atr@atr-xps-13:~/vu/github/animeshtrivedi/papers/2024-paper-zns-tools-CHEOPS$ git push origin main 
+To github.com:Krien/2024-paper-zns-tools-CHEOPS.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'git@github.com:Krien/2024-paper-zns-tools-CHEOPS.git'
+hint: Updates were rejected because the remote contains work that you do
+hint: not have locally. This is usually caused by another repository pushing
+hint: to the same ref. You may want to first integrate the remote changes
+hint: (e.g., 'git pull ...') before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+atr@atr-xps-13:~/vu/github/animeshtrivedi/papers/2024-paper-zns-tools-CHEOPS$ git pull origin main 
+remote: Enumerating objects: 24, done.
+remote: Counting objects: 100% (24/24), done.
+remote: Compressing objects: 100% (10/10), done.
+remote: Total 17 (delta 10), reused 14 (delta 7), pack-reused 0
+Unpacking objects: 100% (17/17), 622.03 KiB | 1.50 MiB/s, done.
+From github.com:Krien/2024-paper-zns-tools-CHEOPS
+ * branch            main       -> FETCH_HEAD
+   6c33bff..0d38e5f  main       -> origin/main
+Auto-merging sections/0-abstract.tex
+CONFLICT (content): Merge conflict in sections/0-abstract.tex
+Auto-merging main.tex
+CONFLICT (content): Merge conflict in main.tex
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+Just abort the local merge. 
+```
+git merge --abort
+```
+https://stackoverflow.com/questions/1223354/undo-git-pull-how-to-bring-repos-to-old-state
+
+
+### Setting up ORCID IEEE (does not work with ACM) 
 ```
 \documentclass{IEEEtran}
 \usepackage{scalerel}
