@@ -1,3 +1,20 @@
+## March 30th 2024
+iphone mounting to Ubuntu mount: 
+
+```
+  * Open the iDevices Documents folder in Nautilus.
+  * Press CTRL+L to get the real address which will look like afc://YOURSERIAL:3/
+  * Remove trailing colon and number and press ENTER (i.e. it should just read afc://YOURSERIAL)
+```
+https://askubuntu.com/questions/928750/how-do-i-access-ios-camera-pictures-on-ubuntu
+
+
+Then viewing heic image format: 
+```
+sudo apt-get install heif-gdk-pixbuf heif-thumbnailer 
+```
+https://askubuntu.com/questions/958355/any-app-on-ubuntu-to-open-and-or-convert-heif-pictures-heic-high-efficiency-i
+
 ## April 25th 2023 
 
 Eclipse setting 
