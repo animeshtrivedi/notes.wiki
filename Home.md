@@ -67,6 +67,8 @@ https://github.com/animeshtrivedi/storage-systems-wiki-reading-list
 
 [[ubuntu-settings]]
 
+[[F40-settings]]
+
 [[eBPF]]
 
 [[cnf-dnf]]
