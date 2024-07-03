@@ -4,14 +4,12 @@
 
 <img src="https://github.com/animeshtrivedi/notes/assets/1864899/0a2477b9-f5a7-4f77-a697-e090d861c16d" alt="drawing" width="400"/>
 
-![image](https://github.com/animeshtrivedi/notes/assets/1864899/0a2477b9-f5a7-4f77-a697-e090d861c16d)
-
 ### Change the focus when a new application is launched 
 install `dconf-editor` tool and edit the following property: "org/gnome/desktop/wm/preferences/focus-new-windows" 
 
 https://superuser.com/questions/468440/open-application-in-background-without-losing-current-window-focus-fedora-17
 
-![image](https://github.com/animeshtrivedi/notes/assets/1864899/b68bb1c4-7725-4764-9c4b-c4166e897be1)
+<img src="https://github.com/animeshtrivedi/notes/assets/1864899/b68bb1c4-7725-4764-9c4b-c4166e897be1" alt="drawing" width="400"/>
 
 ### Expand the genome terminal path name 
 
