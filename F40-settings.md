@@ -13,13 +13,43 @@ https://superuser.com/questions/468440/open-application-in-background-without-lo
 
 ### Expand the genome terminal path name 
 
-https://www.cyberciti.biz/tips/howto-linux-unix-bash-shell-setup-prompt.html
+You need to set PS paths, which are not set by default in Fedora (very short .bashrc script). 
 
+  1. Copied the Ubuntu default .bashrc script in the home, https://gist.github.com/marioBonales/1637696 
+  2. Changed the color profile to the following, Back-on-Light-Yellow with Tango scheme 
+![image](https://github.com/animeshtrivedi/notes/assets/1864899/2ec2ab24-b537-4529-87bb-62f465aa834d)
+
+Default .bashrc 
+```
+atr:~$ echo $PS0
+\e]133;C\e\\\r
+atr:~$ echo $PS1
+\u:\W\$
+atr:~$ echo $PS2
+>
+atr:~$ echo $PS3
+
+atr:~$ 
+```
+
+Ubuntu, 
+```
+atr@cordova:~$ echo $PS0
+
+atr@cordova:~$ echo $PS1
+\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\u@\h:\w\$
+atr@cordova:~$ echo $PS2
+>
+atr@cordova:~$ echo $PS3
+
+atr@cordova:~$ echo $PS4
++
+```
 ### Default applications 
 They are in settings -> Applications --> Default application 
 
 ### Compiling displaylink drivers 
-These instructions work 
+These instructions work
 
 https://github.com/displaylink-rpm/displaylink-rpm
 
