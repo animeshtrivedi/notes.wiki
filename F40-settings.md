@@ -1,3 +1,36 @@
+### Fedora package management 
+https://docs.fedoraproject.org/en-US/quick-docs/dnf/
+
+```
+# dnf search packagename
+# dnf install packagename
+# dnf remove packagename
+```
+  * autoremove - removes packages installed as dependencies that are no longer required by currently installed programs.
+  * check-update - checks for updates, but does not download or install the packages.
+  * downgrade - reverts to the previous version of a package.
+  * info - provides basic information about the package including name, version, release, and description.
+  * reinstall - reinstalls the currently installed package.
+  * upgrade - checks the repositories for newer packages and updates them.
+  * exclude - exclude a package from the transaction.
+
+Complete command reference: https://dnf.readthedocs.io/en/latest/command_ref.html 
+
+### Prevent application grouping with the same applications 
+https://superuser.com/questions/394376/how-to-prevent-gnome-shells-alttab-from-grouping-windows-from-similar-apps
+
+  * Open dconf-editor
+  * Go to org/gnome/desktop/wm/keybindings
+  * Move the value '<Alt>Tab' from switch-applications to switch-windows
+  * Optionally move '<Shift><Alt>Tab' from switch-applications-backward to switch-windows-backward
+  * If you want switch-windows to work across desktops, not just in the current desktop, you can also uncheck org/gnome/shell/window-switcher/current-workspace-only (Courtesy of @CharlBotha)
+  * Close dconf-editor
+  * If using X11, press <Alt>F2, then type r to restart Gnome.
+
+The last step does not always appear to be necessary, but it should not hurt (especially since it does not close any of your running applications). It will not work, and is not necessary for Wayland.
+
+
+
 ### Enabling terminal as an app for shortcut, ctrl + shift + e 
 
 "gnome-terminal" is the name of the application to put. 
