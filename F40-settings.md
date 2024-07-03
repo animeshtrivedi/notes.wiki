@@ -2,7 +2,7 @@
 
 "gnome-terminal" is the name of the application to put. 
 
-<img src="https://github.com/animeshtrivedi/notes/assets/1864899/0a2477b9-f5a7-4f77-a697-e090d861c16d" alt="drawing" width="200"/>
+<img src="https://github.com/animeshtrivedi/notes/assets/1864899/0a2477b9-f5a7-4f77-a697-e090d861c16d" alt="drawing" width="400"/>
 
 ![image](https://github.com/animeshtrivedi/notes/assets/1864899/0a2477b9-f5a7-4f77-a697-e090d861c16d)
 
