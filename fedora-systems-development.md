@@ -62,6 +62,14 @@ export LIBRARY_PATH=/home/atr/local/lib/:/home/atr/local/usr/local/lib/:/home/at
 export CPATH=:/home/atr/local/include/:/home/atr/local/usr/local/include/:
 export PKG_CONFIG_PATH=/home/atr/local/usr/local/lib/pkgconfig/:/home/atr/local/lib/pkgconfig:/home/atr/local/lib64/pkgconfig/:$PKG_CONFIG_PATH
 ```
+
+with that, to compile and setup `nvme-cli` package: 
+```
+meson setup --wrap-mode nofallback --prefix=/home/atr/local/ .build
+meson compile -C .build
+meson install -C .build
+```
+
 ## Running RocksDB 
 
  
