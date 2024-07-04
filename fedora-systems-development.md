@@ -31,7 +31,8 @@ $ make -j
 ```
 made the images, so far ok, when starting qemu then we get: 
 ```
-qemu-system-x86_64: -net user,hostfwd=tcp::7777-:22: network backend 'user' is not compiled into this binary
+qemu-system-x86_64: -net user,hostfwd=tcp::7777-:22: \ 
+network backend 'user' is not compiled into this binary
 ```
 You need to enable `--enable-slirp`, https://stackoverflow.com/questions/75641274/network-backend-user-is-not-compiled-into-this-binary and install libslirp-devel. 
 
