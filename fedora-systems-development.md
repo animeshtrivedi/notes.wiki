@@ -1,4 +1,4 @@
-### Kernel compilation 
+## Kernel/QEMU compilation 
 
 https://wiki.ubuntu.com/Kernel/BuildYourOwnKernel
 
@@ -17,7 +17,7 @@ sudo dnf install kernel-cross-headers kernel-headers
 Further utilities: 
 ```
 sudo dnf install cmake autoconf g++ gcc make python3-ninja.noarch libaio-devel \
-libslirp-devel pixman-devel numactl 
+libslirp-devel pixman-devel numactl libtool autoconf 
 ```
 
 building QEMU: 
@@ -36,5 +36,32 @@ network backend 'user' is not compiled into this binary
 ```
 You need to enable `--enable-slirp`, https://stackoverflow.com/questions/75641274/network-backend-user-is-not-compiled-into-this-binary and install libslirp-devel. 
 
+After this the QEMU setup works out of the box. No issues there. 
+
+## nvme tool chain setup 
+meson building tool: https://mesonbuild.com/Commands.html
+
+```
+meson setup --prefix=/home/atr/local/ .build
+```
+
+### Where is linker searching 
+```
+ld -lzlib --verbose
+```
+for others, meson and cmake, if you dont want to modify the make file, then put the path in the $LIBRARY_PATH 
+
+Furthermore, fedroa have lib64 variant in the path, so the new bashrc looks like: 
+```
+export TERM=xterm-color
+export GO_HOME=/home/atr/src/go/
+export JAVA_HOME=/home/atr/sw/jdk1.8.0_221/
+export PATH=$GO_HOME/bin:$JAVA_HOME/bin/:/home/atr/local/bin/:$PATH
+export LD_LIBRARY_PATH=/home/atr/local/lib/:/home/atr/local/usr/local/lib/:/home/atr/local/lib64/:$LD_LIBRARY_PATH
+export LIBRARY_PATH=/home/atr/local/lib/:/home/atr/local/usr/local/lib/:/home/atr/local/lib64/:$LD_LIBRARY_PATH
+export CPATH=:/home/atr/local/include/:/home/atr/local/usr/local/include/:
+export PKG_CONFIG_PATH=/home/atr/local/usr/local/lib/pkgconfig/:/home/atr/local/lib/pkgconfig:/home/atr/local/lib64/pkgconfig/:$PKG_CONFIG_PATH
+```
+## Running RocksDB 
 
  
