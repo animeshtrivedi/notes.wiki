@@ -48,7 +48,7 @@ https://superuser.com/questions/468440/open-application-in-background-without-lo
 
 You need to set PS paths, which are not set by default in Fedora (very short .bashrc script). 
 
-  1. Copied the Ubuntu default .bashrc script in the home, https://gist.github.com/marioBonales/1637696 
+  1. Copied the Ubuntu default .bashrc script in the home, https://gist.github.com/marioBonales/1637696 (update: the NUC bashrc : https://gist.github.com/animeshtrivedi/34959ec6ba9f60be79eb1d9b2168774d) 
   2. Changed the color profile to the following, Back-on-Light-Yellow with Tango scheme 
 ![image](https://github.com/animeshtrivedi/notes/assets/1864899/2ec2ab24-b537-4529-87bb-62f465aa834d)
 
