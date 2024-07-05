@@ -4,12 +4,12 @@ https://wiki.ubuntu.com/Kernel/BuildYourOwnKernel
 
 ```
 sudo apt install libncurses-dev gawk flex bison openssl libssl-dev dkms libelf-dev libudev-dev \
-libpci-dev libiberty-dev autoconf llvm htop sysstat net-tools 
+libpci-dev libiberty-dev autoconf llvm htop sysstat net-tools autoconf automake 
 ```
 command on fedora looks like: 
 ```
 sudo dnf install ncurses-devel gawk flex bison openssl-devel openssl dkms libgudev-devel \
-libpciaccess-devel binutils-devel autoconf llvm elfutils-libelf
+libpciaccess-devel binutils-devel autoconf llvm elfutils-libelf autoconf automake 
 
 sudo dnf install kernel-cross-headers kernel-headers
 
@@ -17,7 +17,7 @@ sudo dnf install kernel-cross-headers kernel-headers
 Further utilities: 
 ```
 sudo dnf install cmake autoconf g++ gcc make python3-ninja.noarch libaio-devel \
-libslirp-devel pixman-devel numactl libtool autoconf 
+libslirp-devel pixman-devel numactl libtool autoconf automake 
 ```
 
 building QEMU: 
