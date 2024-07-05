@@ -94,7 +94,34 @@ meson setup --wrap-mode nofallback --prefix=/home/atr/local/ .build
 meson compile -C .build
 meson install -C .build
 ```
+## Compiling kernel 
+https://fedoraproject.org/wiki/Building_a_custom_kernel
 
+So the current issue is that deb-pkg compilation does not work on Fedora 
+```
+atr@cordova:~/src/linux$ make -j $(getconf _NPROCESSORS_ONLN) deb-pkg LOCALVERSION=-atr-2024-07-05 
+  UPD     include/config/kernel.release
+  GEN     debian
+  UPD     .tmp_HEAD
+  ARCHIVE linux.tar.gz
+Using default distribution of 'unstable' in the changelog
+Install lsb-release or set $KDEB_CHANGELOG_DIST explicitly
+dpkg-buildpackage --build=source,binary --no-pre-clean --unsigned-changes --unsigned-source --compression=gzip -R'make -f debian/rules' -j1 -a$(cat debian/arch)
+dpkg-buildpackage: info: source package linux-upstream
+dpkg-buildpackage: info: source version 6.10.0-rc6-1
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by atr <atr@cordova.zurich.ibm.com>
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type x86_64-redhat-linux, try setting a correct CC environment variable
+dpkg-buildpackage: info: host architecture amd64
+ dpkg-source --compression=gzip --before-build .
+dpkg-source: info: using options from linux/debian/source/local-options: --diff-ignore --extend-diff-ignore=.*
+dpkg-checkbuilddeps: error: Unmet build dependencies: debhelper-compat (= 12) bc bison cpio flex kmod libelf-dev:native libssl-dev:native rsync
+dpkg-buildpackage: warning: build dependencies/conflicts unsatisfied; aborting
+dpkg-buildpackage: warning: (Use -d flag to override.)
+make[2]: *** [scripts/Makefile.package:121: deb-pkg] Error 3
+make[1]: *** [/home/atr/src/linux/Makefile:1555: deb-pkg] Error 2
+make: *** [Makefile:240: __sub-make] Error 2
+```
 ## Running RocksDB 
 
  
