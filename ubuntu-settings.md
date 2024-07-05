@@ -1,3 +1,24 @@
+## July 5th 2024 
+
+Updating the default editor, and then sudo no password access 
+
+```
+sudo update-alternatives --config editor 
+sudo visudo
+```
+add then specific account 
+```
+YOUR_USERNAME_HERE ALL=(ALL) NOPASSWD: ALL
+```
+all sudo group users 
+```
+%sudo   ALL=(ALL:ALL) NOPASSWD: ALL
+```
+specific command 
+```
+john    ALL=(ALL) NOPASSWD: qemu-system-x86_64
+```
+
 ## March 30th 2024
 iphone mounting to Ubuntu mount: 
 
