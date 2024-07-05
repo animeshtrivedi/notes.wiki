@@ -196,6 +196,30 @@ Reading package lists... Done
 <works from here>
 ```
 
+Logs for fedora system 
+```
+Using default distribution of 'unstable' in the changelog
+Install lsb-release or set $KDEB_CHANGELOG_DIST explicitly
+make[2]: dpkg-parsechangelog: No such file or directory
+/bin/sh: line 1: dpkg-parsechangelog: command not found
+make[2]: dpkg-parsechangelog: No such file or directory
+/bin/sh: line 1: dpkg-parsechangelog: command not found
+dpkg-buildpackage --build=source,binary --no-pre-clean --unsigned-changes --unsigned-source --compression=gzip -R'make -f debian/rules' -j1 -a$(cat debian/arch)
+/bin/sh: line 1: dpkg-buildpackage: command not found
+make[2]: *** [scripts/Makefile.package:121: deb-pkg] Error 127
+make[1]: *** [/home/atr/src/linux/Makefile:1555: deb-pkg] Error 2
+make: *** [Makefile:240: __sub-make] Error 2
+
+
+<install dpkg-devel package - twice, it did not get the commands >
+
+Also for parsing install autopoint: gettext-devel 
+https://stackoverflow.com/questions/72555674/failed-to-run-autopoint-no-such-file-or-directory
+
+sudo dnf install debhelper strace debconf dpkg-devel 
+
+```
+
 ### Git key mismatch 
 https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-denied-publickey
 Public and private keys both need read-only access, plus add them in the config file as `~/.ssh/config`
