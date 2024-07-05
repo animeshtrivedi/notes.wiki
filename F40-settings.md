@@ -104,3 +104,13 @@ with plotting tools
 ```
 sudo dnf install texlive-scheme-full gnuplot python3-matplotlib
 ```
+
+### Gnome shell preserve working directory 
+https://www.reddit.com/r/linuxquestions/comments/112vyqh/gnometerminal_open_new_tab_in_current_directory/
+
+```
+# add this as the last line in the bashrc file 
+source /etc/profile.d/vte.sh
+```
+Also make sure under preference working directory is preserved: 
+![image](https://github.com/animeshtrivedi/notes/assets/1864899/5d672437-ff7d-4914-8c11-d6aeca3b94df)
