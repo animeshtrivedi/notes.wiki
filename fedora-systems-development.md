@@ -45,13 +45,38 @@ meson building tool: https://mesonbuild.com/Commands.html
 meson setup --prefix=/home/atr/local/ .build
 ```
 
+Linking to a non-standard path issue 
+```
+atr@cordova:~/src/nvme-cli$ meson setup --debug  .build
+The Meson build system
+Version: 1.4.1
+Source dir: /home/atr/src/nvme-cli
+Build dir: /home/atr/src/nvme-cli/.build
+Build type: native build
+Project name: nvme-cli
+Project version: 2.9.1
+C compiler for the host machine: cc (gcc 14.1.1 "cc (GCC) 14.1.1 20240701 (Red Hat 14.1.1-7)")
+C linker for the host machine: cc ld.bfd 2.41-37
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Found pkg-config: YES (/usr/bin/pkg-config) 2.1.1
+Found CMake: /usr/bin/cmake (3.28.2)
+Run-time dependency libnvme found: NO (tried pkgconfig and cmake)
+Not looking for a fallback subproject for the dependency libnvme because:
+Use of fallback dependencies is disabled.
+
+meson.build:51:14: ERROR: Dependency 'libnvme' is required but not found.
+
+A full log can be found at /home/atr/src/nvme-cli/.build/meson-logs/meson-log.txt
+```
+
 ### Where is linker searching 
 ```
 ld -lzlib --verbose
 ```
 for others, meson and cmake, if you dont want to modify the make file, then put the path in the $LIBRARY_PATH 
 
-Furthermore, fedroa have lib64 variant in the path, so the new bashrc looks like: 
+Furthermore, Fedora have `lib64` variant in the library path, so the new bashrc looks like: 
 ```
 export TERM=xterm-color
 export GO_HOME=/home/atr/src/go/
