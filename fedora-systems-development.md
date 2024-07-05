@@ -144,7 +144,59 @@ Diff output format options
 Reason being that the build process is new now: https://www.spinics.net/lists/kernel/msg4780486.html
 https://askubuntu.com/questions/1465295/kernel-6-3-custom-compile-error
  
+With a clean kernel git checkout on ubuntu, it works with the right package installed: 
+```
+atr@u24clean:~/src/linux$ make -j $(getconf _NPROCESSORS_ONLN) deb-pkg LOCALVERSION=-atr-2024-07-05
+  UPD     include/config/kernel.release
+  GEN     debian
+  UPD     .tmp_HEAD
+  ARCHIVE linux.tar.gz
+dpkg-buildpackage --build=source,binary --no-pre-clean --unsigned-changes --unsigned-source --compression=gzip -R'make -f debian/rules' -j1 -a$(cat debian/arch)
+dpkg-buildpackage: info: source package linux-upstream
+dpkg-buildpackage: info: source version 6.10.0-rc6-1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by atr <atr@u24clean>
+dpkg-buildpackage: info: host architecture amd64
+ dpkg-source --compression=gzip --before-build .
+dpkg-source: info: using options from linux/debian/source/local-options: --diff-ignore --extend-diff-ignore=.*
+dpkg-checkbuilddeps: error: Unmet build dependencies: debhelper-compat (= 12)
+dpkg-buildpackage: warning: build dependencies/conflicts unsatisfied; aborting
+dpkg-buildpackage: warning: (Use -d flag to override.)
+make[2]: *** [scripts/Makefile.package:121: deb-pkg] Error 3
+make[1]: *** [/home/atr/src/linux/Makefile:1555: deb-pkg] Error 2
+make: *** [Makefile:240: __sub-make] Error 2
+atr@u24clean:~/src/linux$ apt show debhelper
+Package: debhelper
+Version: 13.14.1ubuntu5
+Priority: optional
+Section: devel
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debhelper Maintainers <debhelper@packages.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 1,441 kB
+Provides: debhelper-compat (= 9), debhelper-compat (= 10), debhelper-compat (= 11), debhelper-compat (= 12), debhelper-compat (= 13), dh-sequence-dwz, dh-sequence-elf-tools, dh-sequence-installinitramfs, dh-sequence-installsysusers, dh-sequence-movetousr, dh-sequence-single-binary, dh-sequence-systemd
+Depends: autotools-dev, dh-autoreconf (>= 17~), dh-strip-nondeterminism (>= 0.028~), dpkg (>= 1.18.0~), dpkg-dev (>= 1.18.2~), debugedit, dwz (>= 0.12.20190711), file (>= 3.23), libdebhelper-perl (= 13.14.1ubuntu5), libdpkg-perl (>= 1.17.14), man-db, po-debconf, awk, perl:any
+Suggests: dh-make
+Breaks: cmake (<< 3.9~), dh-debputy (<< 0.1.18~), meson (<< 0.40.0~)
+Download-Size: 869 kB
+APT-Sources: http://ch.archive.ubuntu.com/ubuntu noble/main amd64 Packages
+Description: helper programs for debian/rules
+ A collection of programs that can be used in a debian/rules file to
+ automate common tasks related to building Debian packages. Programs
+ are included to install various files into your package, compress
+ files, fix file permissions, integrate your package with the Debian
+ menu system, debconf, doc-base, etc. Most Debian packages use debhelper
+ as part of their build process.
 
+atr@u24clean:~/src/linux$ sudo apt-get install debhelper
+Reading package lists... Done
+...
+
+<works from here>
+```
+
+### Git key mismatch 
 https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-denied-publickey
 Public and private keys both need read-only access, plus add them in the config file as `~/.ssh/config`
 
