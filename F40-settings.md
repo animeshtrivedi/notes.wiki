@@ -97,3 +97,10 @@ https://github.com/displaylink-rpm/displaylink-rpm
   * reset terminal 
   * workspace shift 
   * move windows between workspaces  
+
+### Install full texlive 
+with plotting tools 
+
+```
+sudo dnf install texlive-scheme-full gnuplot python3-matplotlib
+```
