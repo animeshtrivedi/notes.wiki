@@ -122,6 +122,37 @@ make[2]: *** [scripts/Makefile.package:121: deb-pkg] Error 3
 make[1]: *** [/home/atr/src/linux/Makefile:1555: deb-pkg] Error 2
 make: *** [Makefile:240: __sub-make] Error 2
 ```
+
+## Testing kernel development on Ubuntu24 system 
+
+Broken with: 
+```
+atr@u24clean:~/src/linux-6.10-rc6$ make -j $(getconf _NPROCESSORS_ONLN) deb-pkg LOCALVERSION=-atr-2024-07-05
+  UPD     include/config/kernel.release
+  GEN     debian
+error: creating source package requires git repository
+make[2]: *** [scripts/Makefile.package:17: check-git] Error 1
+make[2]: *** Waiting for unfinished jobs....
+warning: Not a git repository. Use --no-index to compare two paths outside a working tree
+usage: git diff --no-index [<options>] <path> <path>
+
+Diff output format options
+    -p, --patch           generate patch
+<...>
+```
+
+Reason being that the build process is new now: https://www.spinics.net/lists/kernel/msg4780486.html
+https://askubuntu.com/questions/1465295/kernel-6-3-custom-compile-error
+ 
+
+https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-denied-publickey
+Public and private keys both need read-only access, plus add them in the config file as `~/.ssh/config`
+
+```
+Host github.com 
+ IdentityFile ~/.ssh/github_rsa
+```
+
 ## Running RocksDB 
 
  
