@@ -1,3 +1,46 @@
+## Setting up a clean ubuntu server quickly 
+
+Download https://ubuntu.com/download/server
+
+Create a base image (change the number and size): 
+```
+qemu-img create -f qcow2 ubuntu-2004.qcow2 50G
+```
+
+start installation with userlevel networking : 
+```
+qemu-system-x86_64 \
+-hda ubuntu-2004.qcow2 \
+--enable-kvm -m 4G -smp 2 \
+-boot d -cdrom ubuntu-20.04-live-server-amd64.iso \
+-net user,hostfwd=tcp::7777-:22 -net nic -cpu host
+```
+
+For installation, you have to use the graphics VNC setup. 
+
+Start the new VM machine: 
+```
+qemu-system-x86_64 \
+-name qemuzns -m 4G --enable-kvm -cpu host -smp 4 \
+-hda ubuntu-2004.qcow2 \
+-net user,hostfwd=tcp::7777-:22 -net nic 
+```
+
+on the host machine after installation: 
+```
+ssh -X user@localhost -p 7777
+```
+
+For authentication issues: 
+```
+$ ssh -X user@localhost -p 7777
+Received disconnect from 127.0.0.1 port 7777:2: Too many authentication failures
+Disconnected from 127.0.0.1 port 7777
+$ ssh -X user@localhost -o PubkeyAuthentication=no -o PreferredAuthentications=password -p 7777
+```
+
+To select a particular ssh key, use `-i key` flag 
+
 ## compiling QEMU Oct 2023 
 CXL setup 
 
