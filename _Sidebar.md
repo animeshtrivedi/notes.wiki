@@ -1,5 +1,7 @@
 [wiki-home-page](https://github.com/animeshtrivedi/notes/wiki)
 ***
+[Fedora-40](https://github.com/animeshtrivedi/notes/wiki/F40-settings)
+
 [Spark-SQL](https://github.com/animeshtrivedi/notes/wiki/Spark-SQL)
 
 [Hadoop](https://github.com/animeshtrivedi/notes/wiki/Hadoop)
