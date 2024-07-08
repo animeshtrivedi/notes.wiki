@@ -1,8 +1,8 @@
-## Fedora development notes
+# Fedora development notes
 
 [[fedora-systems-development]]
 
-### Fedora package management 
+# Fedora package management 
 https://docs.fedoraproject.org/en-US/quick-docs/dnf/
 
 ```
@@ -20,7 +20,13 @@ https://docs.fedoraproject.org/en-US/quick-docs/dnf/
 
 Complete command reference: https://dnf.readthedocs.io/en/latest/command_ref.html 
 
-### Prevent application grouping with the same applications 
+  * which package provides a particular command: `dnf provides command`
+  * what particular binaries does a package provides: `dnf repoquery -l libgnome|grep bin/` (reference: https://discussion.fedoraproject.org/t/dnf-command-to-show-what-cli-binaries-tools-a-package-provides/76774) 
+  * How many packages are installed : `sudo dnf list` (good read: https://www.networkworld.com/article/970056/looking-into-installed-packages-on-fedora.html) 
+
+# UI editing with fedora and keyboard shortcuts setup 
+
+## Prevent application grouping with the same applications 
 https://superuser.com/questions/394376/how-to-prevent-gnome-shells-alttab-from-grouping-windows-from-similar-apps
 
   * Open dconf-editor
