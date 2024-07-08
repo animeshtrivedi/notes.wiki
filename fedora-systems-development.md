@@ -1,4 +1,4 @@
-## Kernel/QEMU compilation 
+## Kernel/QEMU compilation on Fedroa 
 
 https://wiki.ubuntu.com/Kernel/BuildYourOwnKernel
 
