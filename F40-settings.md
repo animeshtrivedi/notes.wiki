@@ -108,7 +108,7 @@ They are in settings -> Applications --> Default application
 
 ### Updating the default editor in Fedora 40 
 The usual `sudo update-alternatives --config editor` did not work as it showed no output. 
-With that (1. install a new default editor package, and then remove nano). With that now `sudo visudo` has the vim as the default editor. I also have $EDITOR set in the .bashrc file. 
+With that (1. install a new default editor package, and then remove nano). With that now `sudo visudo` has the vim as the default editor. I also have $EDITOR set in the .bashrc file. [source](https://www.reddit.com/r/Fedora/comments/13cyne3/i_cant_figure_out_how_to_switch_default_editors/)
  
 ```
 atr@cordova:~$ sudo dnf install vim-default-editor --allowerasing
