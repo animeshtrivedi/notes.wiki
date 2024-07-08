@@ -88,8 +88,79 @@ atr@cordova:~$ echo $PS3
 atr@cordova:~$ echo $PS4
 +
 ```
-### Default applications 
+### Default applications in GUI 
 They are in settings -> Applications --> Default application 
+
+### Updating the default editor in Fedora 40 
+The usual `sudo update-alternatives --config editor` did not work as it showed no output. 
+With that (1. install a new default editor package, and then remove nano). With that now `sudo visudo` has the vim as the default editor. I also have $EDITOR set in the .bashrc file. 
+ 
+```
+atr@cordova:~$ sudo dnf install vim-default-editor --allowerasing
+Last metadata expiration check: 0:05:29 ago on Mon 08 Jul 2024 09:08:26 AM CEST.
+Dependencies resolved.
+========================================================================================================================
+ Package                            Architecture          Version                         Repository               Size
+========================================================================================================================
+Installing:
+ vim-default-editor                 noarch                2:9.1.452-1.fc40                updates                  15 k
+Removing dependent packages:
+ nano-default-editor                noarch                7.2-7.fc40                      @updates                514  
+
+Transaction Summary
+========================================================================================================================
+Install  1 Package
+Remove   1 Package
+
+Total download size: 15 k
+Is this ok [y/N]: y
+Downloading Packages:
+vim-default-editor-9.1.452-1.fc40.noarch.rpm                                            402 kB/s |  15 kB     00:00    
+------------------------------------------------------------------------------------------------------------------------
+Total                                                                                    21 kB/s |  15 kB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                                                                1/1 
+  Installing       : vim-default-editor-2:9.1.452-1.fc40.noarch                                                     1/2 
+  Erasing          : nano-default-editor-7.2-7.fc40.noarch                                                          2/2 
+
+Installed:
+  vim-default-editor-2:9.1.452-1.fc40.noarch                                                                            
+Removed:
+  nano-default-editor-7.2-7.fc40.noarch                                                                                 
+
+Complete!
+atr@cordova:~$ sudo dnf remove nano 
+Dependencies resolved.
+==============================================================================================================================================================================================================================================================================================================================
+ Package                                                                   Architecture                                                                Version                                                                            Repository                                                                     Size
+==============================================================================================================================================================================================================================================================================================================================
+Removing:
+ nano                                                                      x86_64                                                                      7.2-7.fc40                                                                         @updates                                                                      2.9 M
+
+Transaction Summary
+==============================================================================================================================================================================================================================================================================================================================
+Remove  1 Package
+
+Freed space: 2.9 M
+Is this ok [y/N]: y
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                                                                                                                                                                                                                                                                      1/1 
+  Erasing          : nano-7.2-7.fc40.x86_64                                                                                                                                                                                                                                                                               1/1 
+  Running scriptlet: nano-7.2-7.fc40.x86_64                                                                                                                                                                                                                                                                               1/1 
+
+Removed:
+  nano-7.2-7.fc40.x86_64                                                                                                                                                                                                                                                                                                      
+
+Complete!
+```
 
 ### Compiling displaylink drivers 
 These instructions work
