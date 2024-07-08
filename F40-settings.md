@@ -88,6 +88,21 @@ atr@cordova:~$ echo $PS3
 atr@cordova:~$ echo $PS4
 +
 ```
+### Giving user sudo/sudo management 
+In fedora this is the `wheel` group that has the sudo powers (in Ubuntu it is called sudo group) : https://docs.fedoraproject.org/en-US/quick-docs/adding_user_to_sudoers_file/
+
+```
+$ sudo usermod -aG wheel username
+$ sudo visudo
+...
+%wheel ALL=(ALL) ALL
+...
+```
+Update for no password (there is already a separate line to comment/uncomment this option in the sudo user file): 
+```
+%wheel ALL=(ALL) NOPASSWD: ALL
+```
+
 ### Default applications in GUI 
 They are in settings -> Applications --> Default application 
 
