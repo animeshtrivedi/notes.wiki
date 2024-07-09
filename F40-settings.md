@@ -2,6 +2,11 @@
 
 [[fedora-systems-development]]
 
+## Visual studio, new folder in a new window 
+https://stackoverflow.com/questions/4079278/view-more-than-one-project-solution-in-visual-studio
+
+![image](https://github.com/animeshtrivedi/notes/assets/1864899/ce880387-0321-479e-8ec1-3d8d88bb7727)
+
 ## ssh no password and only the ssh key
 https://askubuntu.com/questions/346857/how-do-i-force-ssh-to-only-allow-users-with-a-key-to-log-in
 
