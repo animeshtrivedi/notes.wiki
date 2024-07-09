@@ -1,6 +1,7 @@
 ## RocksDB set up 
 
 ```
+$ sudo dnf install gflags-devel
 $ git checkout v6.3.1 
 $ PREFIX=/home/atr/local make -j4 static_lib db_bench install 
 ```
