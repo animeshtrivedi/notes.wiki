@@ -101,7 +101,7 @@ meson compile -C .build
 meson install -C .build
 ```
 ## Compiling kernel 
-https://fedoraproject.org/wiki/Building_a_custom_kernel
+Building a custom kernel on Fedroa, https://fedoraproject.org/wiki/Building_a_custom_kernel
 
 So the current issue is that deb-pkg compilation does not work on Fedora 
 ```
