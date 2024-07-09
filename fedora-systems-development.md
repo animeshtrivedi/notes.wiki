@@ -219,12 +219,80 @@ make: *** [Makefile:240: __sub-make] Error 2
 
 <install dpkg-devel package - twice, it did not get the commands >
 
-Also for parsing install autopoint: gettext-devel 
-https://stackoverflow.com/questions/72555674/failed-to-run-autopoint-no-such-file-or-directory
+Also for parsing install autopoint: [gettext-devel](https://stackoverflow.com/questions/72555674/failed-to-run-autopoint-no-such-file-or-directory) 
 
 sudo dnf install debhelper strace debconf dpkg-devel 
 
 ```
+How to debug the make file: `how to debug the make: `make -j $(getconf _NPROCESSORS_ONLN) deb-pkg LOCALVERSION=-atr-2024-07-05 -d` 
+
+all new packages: `sudo dnf install debhelper strace debconf dpkg-devel bison-devel kernel-headers-`uname -r`.x86_64 dh-make cdbs`
+
+Even after installing all these packages, there is the issue such as : 
+```
+dpkg-buildpackage: info: host architecture amd64
+ dpkg-source --before-build .
+dpkg-checkbuilddeps: error: Unmet build dependencies: debhelper-compat (= 12) bc bison cpio flex kmod libelf-dev:native libssl-dev:native rsync
+dpkg-buildpackage: warning: build dependencies/conflicts unsatisfied; aborting
+dpkg-buildpackage: warning: (Use -d flag to override.)
+make[2]: *** [scripts/Makefile.package:121: bindeb-pkg] Error 3
+make[1]: *** [/home/atr/src/linux/Makefile:1555: bindeb-pkg] Error 2
+make: *** [Makefile:240: __sub-make] Error 2
+```
+
+So I modified the make script to disable warnings (`-d`), and then start building: 
+```
+atr@cordova:~/src/linux$ git diff 
+diff --git a/scripts/Makefile.package b/scripts/Makefile.package
+index 38653f3e8108..8a9b5e3448b2 100644
+--- a/scripts/Makefile.package
++++ b/scripts/Makefile.package
+@@ -118,7 +118,7 @@ bindeb-pkg: private build-type := binary
+ deb-pkg srcdeb-pkg: debian-orig
+ bindeb-pkg: debian
+ deb-pkg srcdeb-pkg bindeb-pkg:
+-       +$(strip dpkg-buildpackage \
++       +$(strip dpkg-buildpackage -d \
+        --build=$(build-type) --no-pre-clean --unsigned-changes \
+        $(if $(findstring source, $(build-type)), \
+                --unsigned-source --compression=$(KDEB_SOURCE_COMPRESS)) \
+atr@cordova:~/src/linux$ 
+```
+
+
+After fixing this: 
+```
+  CALL    scripts/checksyscalls.sh
+  DESCEND objtool
+  INSTALL libsubcmd_headers
+  DESCEND bpf/resolve_btfids
+  INSTALL libsubcmd_headers
+  UPD     init/utsversion-tmp.h
+  CC      init/version.o
+  AR      init/built-in.a
+  CHK     kernel/kheaders_data.tar.xz
+  AR      built-in.a
+  AR      vmlinux.a
+  LD      vmlinux.o
+vmlinux.o: warning: objtool: .export_symbol+0x34678: data relocation to !ENDBR: stpcpy+0x0
+  OBJCOPY modules.builtin.modinfo
+  GEN     modules.builtin
+  MODPOST Module.symvers
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+BTF: .tmp_vmlinux.btf: pahole (pahole) is not available
+Failed to generate BTF for vmlinux
+Try to disable CONFIG_DEBUG_INFO_BTF
+make[5]: *** [scripts/Makefile.vmlinux:37: vmlinux] Error 1
+make[4]: *** [Makefile:1160: vmlinux] Error 2
+make[3]: *** [debian/rules:74: build-arch] Error 2
+dpkg-buildpackage: error: make -f debian/rules binary subprocess returned exit status 2
+make[2]: *** [scripts/Makefile.package:121: deb-pkg] Error 2
+make[1]: *** [/home/atr/src/linux/Makefile:1541: deb-pkg] Error 2
+make: *** [Makefile:240: __sub-make] Error 2
+```
+Solution is to install: `sudo dnf install dwarves` (source: https://stackoverflow.com/questions/61657707/btf-tmp-vmlinux-btf-pahole-pahole-is-not-available) 
+
 
 ### Git key mismatch 
 https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-denied-publickey
