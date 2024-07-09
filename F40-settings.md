@@ -2,7 +2,19 @@
 
 [[fedora-systems-development]]
 
-# Fedora package management 
+## ssh no password and only the ssh key
+https://askubuntu.com/questions/346857/how-do-i-force-ssh-to-only-allow-users-with-a-key-to-log-in
+
+```
+# vim /etc/ssh/sshd_config
+
+# To disable tunneled clear text passwords, change to no here!
+PasswordAuthentication no
+PubkeyAuthentication yes
+
+```
+
+## Fedora package management 
 https://docs.fedoraproject.org/en-US/quick-docs/dnf/
 
 ```
