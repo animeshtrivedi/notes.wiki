@@ -87,6 +87,4 @@ https://github.com/animeshtrivedi/storage-systems-wiki-reading-list
 
 [[iouring]] 
 
-[[python-fio-workflow]]
-
 [[Python3]] 
