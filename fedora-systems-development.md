@@ -1,3 +1,11 @@
+## RocksDB set up 
+
+```
+$ git checkout v6.3.1 
+$ PREFIX=/home/atr/local make -j4 static_lib db_bench install 
+```
+This builds the static library and installs the binary in the `local/`. OK, so far so good. 
+
 ## Extract src package from RPMs 
 ```
 $ rpm2cpio ../hoge.src.rpm | cpio -i
@@ -5,7 +13,6 @@ $ rpm2cpio ../hoge.src.rpm | cpio -i
 
 ## How to use kdump to debug kernel crashes (Fedora) 
   * https://fedoraproject.org/wiki/How_to_use_kdump_to_debug_kernel_crashes 
-
 
 ## Kernel/QEMU compilation on Fedroa 
 
