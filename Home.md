@@ -87,4 +87,4 @@ https://github.com/animeshtrivedi/storage-systems-wiki-reading-list
 
 [[iouring]] 
 
-[[Python3]] 
+[[python3]] 
