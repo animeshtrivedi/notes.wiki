@@ -7,9 +7,7 @@ $ rpm2cpio ../hoge.src.rpm | cpio -i
   * https://fedoraproject.org/wiki/How_to_use_kdump_to_debug_kernel_crashes 
 
 
-
 ## Kernel/QEMU compilation on Fedroa 
-
 
 https://wiki.ubuntu.com/Kernel/BuildYourOwnKernel
 
@@ -152,9 +150,8 @@ Diff output format options
 <...>
 ```
 
-Reason being that the build process is new now: https://www.spinics.net/lists/kernel/msg4780486.html
-https://askubuntu.com/questions/1465295/kernel-6-3-custom-compile-error
- 
+Reason being that the build process is new now ("[Kernel 6.3 custom compile error](https://askubuntu.com/questions/1465295/kernel-6-3-custom-compile-error)") : https://www.spinics.net/lists/kernel/msg4780486.html 
+
 With a clean kernel git checkout on ubuntu, it works with the right package installed: 
 ```
 atr@u24clean:~/src/linux$ make -j $(getconf _NPROCESSORS_ONLN) deb-pkg LOCALVERSION=-atr-2024-07-05
@@ -320,7 +317,4 @@ Public and private keys both need read-only access, plus add them in the config 
 Host github.com 
  IdentityFile ~/.ssh/github_rsa
 ```
-
-## Running RocksDB 
-
  
