@@ -1,4 +1,10 @@
+## Extract src package from RPMs 
+```
+$ rpm2cpio ../hoge.src.rpm | cpio -i
+```
+
 ## Kernel/QEMU compilation on Fedroa 
+
 
 https://wiki.ubuntu.com/Kernel/BuildYourOwnKernel
 
