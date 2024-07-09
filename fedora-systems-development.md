@@ -293,6 +293,19 @@ make: *** [Makefile:240: __sub-make] Error 2
 ```
 Solution is to install: `sudo dnf install dwarves` (source: https://stackoverflow.com/questions/61657707/btf-tmp-vmlinux-btf-pahole-pahole-is-not-available) 
 
+**Success** then the final complication works. 
+```
+-rw-r--r--. 1 atr atr 8.9M Jul  9 11:46 linux-headers-6.9.0-atr-2024-07-05_6.9.0-13_amd64.deb
+-rw-r--r--. 1 atr atr  97M Jul  9 11:48 linux-image-6.9.0-atr-2024-07-05_6.9.0-13_amd64.deb
+-rw-r--r--. 1 atr atr 994M Jul  9 11:58 linux-image-6.9.0-atr-2024-07-05-dbg_6.9.0-13_amd64.deb
+-rw-r--r--. 1 atr atr 1.3M Jul  9 11:46 linux-libc-dev_6.9.0-13_amd64.deb
+-rw-r--r--. 1 atr atr 2.3K Jul  9 11:58 linux-upstream_6.9.0-13_amd64.buildinfo
+-rw-r--r--. 1 atr atr 3.3K Jul  9 11:58 linux-upstream_6.9.0-13_amd64.changes
+-rw-r--r--. 1 atr atr  69K Jul  9 10:53 linux-upstream_6.9.0-13.debian.tar.gz
+-rw-r--r--. 1 atr atr 1.3K Jul  9 10:53 linux-upstream_6.9.0-13.dsc
+-rw-r--r--. 2 atr atr 227M Jul  5 15:52 linux-upstream_6.9.0.orig.tar.gz
+```
+Installing these files inside the VM works and it boots. 
 
 ### Git key mismatch 
 https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-denied-publickey
