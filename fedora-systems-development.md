@@ -3,6 +3,11 @@
 $ rpm2cpio ../hoge.src.rpm | cpio -i
 ```
 
+## How to use kdump to debug kernel crashes (Fedora) 
+  * https://fedoraproject.org/wiki/How_to_use_kdump_to_debug_kernel_crashes 
+
+
+
 ## Kernel/QEMU compilation on Fedroa 
 
 
