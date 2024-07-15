@@ -2,6 +2,31 @@
 
 [[fedora-systems-development]]
 
+## Checking error messages 
+```
+journalctl -b -p 3
+```
+common options [https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs](https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs): 
+```
+-b show from the current boot 
+--since today
+-u UID 
+_PID=8088
+-p level
+```
+levels are: 
+```
+0: emerg
+1: alert
+2: crit
+3: err
+4: warning
+5: notice
+6: info
+7: debug
+```
+
+
 ## WebEx not working 
 Install with the dnf package and then missing libraries 
 
