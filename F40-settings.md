@@ -26,6 +26,7 @@ https://docs.fedoraproject.org/en-US/quick-docs/dnf/
 # dnf search packagename
 # dnf install packagename
 # dnf remove packagename
+# dnf localinstall ./packagename.rpm 
 ```
   * autoremove - removes packages installed as dependencies that are no longer required by currently installed programs.
   * check-update - checks for updates, but does not download or install the packages.
