@@ -2,6 +2,20 @@
 
 [[fedora-systems-development]]
 
+## WebEx not working 
+Install with the dnf package and then missing libraries 
+
+```
+sudo dnf install webex 
+sudo dnf install xcb-util-wm libxcrypt-compat sqlite-devel 
+```
+
+For further setup, delete content here: 
+```
+$HOME/.local/share/Webex
+$HOME/.local/share/WebexLauncher
+```
+
 ## Visual studio, new folder in a new window 
 https://stackoverflow.com/questions/4079278/view-more-than-one-project-solution-in-visual-studio
 
