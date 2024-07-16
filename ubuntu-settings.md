@@ -1,9 +1,7 @@
-## July 5th 2024 
-
-Updating the default editor, and then sudo no password access 
-
-Compiler: what is the feature name? 
+## July 16th 2024 
+Compiler: what is the feature name? https://askubuntu.com/questions/1513160/how-to-install-gcc-14-on-ubuntu-22-04-and-24-04 
 ```
+sudo apt-get install gcc-14 g++-14 
 sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 14
 sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 14
 atr@u24clean:~/src/nvmevirt$ sudo update-alternatives --config g++
@@ -17,6 +15,8 @@ There is 1 choice for the alternative g++ (providing /usr/bin/g++).
 Press <enter> to keep the current choice[*], or type selection number: 
 ```
 
+## July 5th 2024 
+Updating the default editor, and then sudo no password access 
 ```
 sudo update-alternatives --config editor 
 sudo visudo
