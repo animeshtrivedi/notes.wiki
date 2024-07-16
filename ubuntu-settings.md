@@ -2,6 +2,21 @@
 
 Updating the default editor, and then sudo no password access 
 
+Compiler: what is the feature name? 
+```
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 14
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 14
+atr@u24clean:~/src/nvmevirt$ sudo update-alternatives --config g++
+There is 1 choice for the alternative g++ (providing /usr/bin/g++).
+
+  Selection    Path             Priority   Status
+------------------------------------------------------------
+* 0            /usr/bin/g++-14   14        auto mode
+  1            /usr/bin/g++-14   14        manual mode
+
+Press <enter> to keep the current choice[*], or type selection number: 
+```
+
 ```
 sudo update-alternatives --config editor 
 sudo visudo
