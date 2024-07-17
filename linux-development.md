@@ -35,9 +35,19 @@ drwxr-xr-x  2 root root 4.0K Jul 16 11:51 202407161151/
 atr@u24clean:~$ 
 ```
 
-How to use the `crash` utility 
+How to use the `crash` utility and other tabs 
   * old tutorial: https://www.dedoimedo.com/computers/crash-analyze.html 
   * kdump: https://www.kernel.org/doc/Documentation/kdump/kdump.txt 
   * Nick's page: https://github.com/nicktehrany/notes/wiki/Kernel-Hacking 
   * https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/kernel_administration_guide/kernel_crash_dump_guide#sect-crash-running-the-utility
   * Setup kdump on Ubuntu 22.04 (Excellent, July 2023): https://hackmd.io/@0xff07/S1ASmzgun 
+  * A CRASH COURSE ON DEBUGGING KERNEL CRASHES USING THE CRASH UTILITY https://walac.github.io/kernel-crashes/ 
+  * https://walac.github.io/kernel-tracing/ 
+  * Debugging the Linux kernel using the GDB, https://wiki.st.com/stm32mpu/wiki/Debugging_the_Linux_kernel_using_the_GDB 
+  * https://github.com/crash-utility/crash/issues/47 
+  * `crash> mod -s ioctal_drv ./ioctal-drv.ko` https://stackoverflow.com/questions/32069887/not-able-to-load-my-module-symbols-in-crash-utility 
+
+Command with what I am trying to locate out-of-tree build of a kernel module 
+```
+sudo crash --src /usr/src/linux-6.9.0-atr-2024-07-05/ --src /home/atr/src/nvmevirt/ /lib/debug/boot/vmlinux-6.9.0-atr-2024-07-05 /var/crash/202407161151/dump.202407161151 
+```
