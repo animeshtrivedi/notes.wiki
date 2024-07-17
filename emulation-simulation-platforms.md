@@ -1,6 +1,9 @@
 # Experiments with NVMeVirt 
 
-Compiles, but needs gcc/g++-14, see https://github.com/animeshtrivedi/notes/wiki/ubuntu-settings#july-16th-2024 
+Compiles, but needs gcc/g++-14, see https://github.com/animeshtrivedi/notes/wiki/ubuntu-settings#july-16th-2024 otherwise you will get 
+```
+gcc: error: unrecognized command-line option ‘-fmin-function-alignment=16’; did you mean ‘-flimit-function-alignment’?
+```
 
 https://github.com/animeshtrivedi/nvmevirt
 
@@ -46,3 +49,5 @@ parm:           io_unit_shift:Size of each I/O unit (2^) (uint)
 parm:           cpus:CPU list for process, completion(int.) threads, Seperated by Comma(,) (charp)
 parm:           debug:uint
 ```
+
+So there is some issue with not using the reserved CPU (iso list) then the systems crashes.
