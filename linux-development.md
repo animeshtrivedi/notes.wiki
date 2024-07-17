@@ -9,4 +9,35 @@ journalctl -e -f
 # select a priority-level between 0/"emerg" and 7/"debug"
 journalctl -p ###  
 ```
-## 
+## Setup Ubuntu kernel crash dump utility 
+Follow the installation setup https://ubuntu.com/server/docs/kernel-crash-dump 
+
+post installation configuration command options: 
+```
+sudo dpkg-reconfigure kdump-tools 
+sudo dpkg-reconfigure kdump-tools
+# check status 
+kdump-config show (or status) 
+```
+
+Where is the dump file after a crash: Once completed, the system will reboot to its normal operational mode. You will then find the kernel crash dump file, and related subdirectories, in the `/var/crash` directory by running, e.g. `ls /var/crash`, which produces the following:
+
+```
+atr@u24clean:~$ ll /var/crash/
+total 48K
+drwxrwxrwt  4 root root 4.0K Jul 16 11:51 ./
+drwxr-xr-x 13 root root 4.0K Jul  4 10:51 ../
+drwxr-xr-x  2 root root 4.0K Jul 16 11:41 202407161141/
+drwxr-xr-x  2 root root 4.0K Jul 16 11:51 202407161151/
+-rw-r--r--  1 root root    0 Jul 16 11:51 kdump_lock
+-rw-r--r--  1 root root  283 Jul 17 13:44 kexec_cmd
+-rw-r--r--  1 root root  25K Jul 16 11:41 linux-image-6.9.0-atr-2024-07-05-202407161141.crash
+atr@u24clean:~$ 
+```
+
+How to use the `crash` utility 
+  * old tutorial: https://www.dedoimedo.com/computers/crash-analyze.html 
+  * kdump: https://www.kernel.org/doc/Documentation/kdump/kdump.txt 
+  * Nick's page: https://github.com/nicktehrany/notes/wiki/Kernel-Hacking 
+  * https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/kernel_administration_guide/kernel_crash_dump_guide#sect-crash-running-the-utility
+  * Setup kdump on Ubuntu 22.04 (Excellent, July 2023): https://hackmd.io/@0xff07/S1ASmzgun 
