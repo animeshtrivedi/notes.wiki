@@ -1,3 +1,12 @@
+#### preserving sudo environment 
+```
+sudo -E env "PATH=$PATH" <command> [arguments]
+sudo env "PATH=$PATH" <command> [arguments]
+```
+  * https://stackoverflow.com/questions/12996397/command-not-found-when-using-sudo
+  * https://unix.stackexchange.com/questions/83191/how-to-make-sudo-preserve-path
+
+
 #### Convert SVGs to PDF in a batch with file looping 
 ```bash 
 $ sudo apt-get install librsvg2-bin
