@@ -1,16 +1,7 @@
-## Check `journalctl` logs 
-```
-# will list boots 
-journalctl --list-boots 
-# will show the last point of the logs 
-journalctl -e 
-# follow the log at the bottom  
-journalctl -e -f
-# select a priority-level between 0/"emerg" and 7/"debug"
-journalctl -p ###  
-```
 ## Setup Ubuntu kernel crash dump utility 
+
 Follow the installation setup https://ubuntu.com/server/docs/kernel-crash-dump 
+Man page: https://man7.org/linux/man-pages/man8/crash.8.html
 
 post installation configuration command options: 
 ```
@@ -45,9 +36,46 @@ How to use the `crash` utility and other tabs
   * https://walac.github.io/kernel-tracing/ 
   * Debugging the Linux kernel using the GDB, https://wiki.st.com/stm32mpu/wiki/Debugging_the_Linux_kernel_using_the_GDB 
   * https://github.com/crash-utility/crash/issues/47 
-  * `crash> mod -s ioctal_drv ./ioctal-drv.ko` https://stackoverflow.com/questions/32069887/not-able-to-load-my-module-symbols-in-crash-utility 
+  * `crash> mod -s nvmev /home/atr/src/nvmevirt/nvmev.ko` https://stackoverflow.com/questions/32069887/not-able-to-load-my-module-symbols-in-crash-utility 
 
 Command with what I am trying to locate out-of-tree build of a kernel module 
 ```
 sudo crash --src /usr/src/linux-6.9.0-atr-2024-07-05/ --src /home/atr/src/nvmevirt/ /lib/debug/boot/vmlinux-6.9.0-atr-2024-07-05 /var/crash/202407161151/dump.202407161151 
+```
+So this one finds the kernel symbols, but out of tree build sources. 
+
+#### July 18th, 2024 
+If I pass an invalid path name then crash complains that the path is invalid, hence at least it is registering it: 
+```
+crash: invalid --src argument: /home/atr/src/nvmevirtxxx/
+```
+reading the man page, crash can be extended with extension modules: https://crash-utility.github.io/extensions.html (`-x dir`) 
+
+ok, passing `--mod /home/atr/src/nvmevirt/ --mod /lib/modules/`uname -r`/` still does not help,l so for now we need to do manually. 
+
+```
+crash> mod -s nvmev /home/atr/src/nvmevirt/nvmev.ko 
+     MODULE       NAME                              TEXT_BASE         SIZE  OBJECT FILE
+ffffffffc0c2e600  nvmev                          ffffffffc0c90000    90112  /home/atr/src/nvmevirt/nvmev.ko 
+crash> mod -S 
+     MODULE       NAME                              TEXT_BASE         SIZE  OBJECT FILE
+ffffffffc05cfec0  floppy                         ffffffffc05bc000   159744  /lib/modules/6.9.0-atr-2024-07-05/kernel/drivers/block/floppy.ko 
+[...] 
+05/kernel/drivers/platform/x86/intel/pmc/intel_pmc_core.ko 
+ffffffffc0c2e600  nvmev                          ffffffffc0c90000    90112  /home/atr/src/nvmevirt/nvmev.ko 
+ffffffffc0c9b1c0  intel_uncore_frequency_common  ffffffffc0c99000    16384  /lib/modules/6.9.0-atr-2024-07-05/kernel/drivers/platform/x86/intel/uncore-frequency/intel-uncore-frequency-common.ko 
+crash> 
+```
+Still the problem is how to attach it to a source code? 
+
+## Check `journalctl` logs 
+```
+# will list boots 
+journalctl --list-boots 
+# will show the last point of the logs 
+journalctl -e 
+# follow the log at the bottom  
+journalctl -e -f
+# select a priority-level between 0/"emerg" and 7/"debug"
+journalctl -p ###  
 ```
