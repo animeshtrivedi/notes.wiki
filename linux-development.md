@@ -1,7 +1,210 @@
+## Bookmarks
+  * Kernel Concurrency References, https://hackmd.io/@0xff07/linux-concurrency/%2F%400xff07%2FSk-G0xhY6 
+  * Crash white paper: https://crash-utility.github.io/crash_whitepaper.html  
+  * 
+
+## Debugging common crash commands/tricks 
+Crash commands are documented here: https://crash-utility.github.io/help_pages/mod.html (or `crash> help mod`)
+
+There are some options on changing the dump format, see `Makedumpfile` options: `vim /etc/default/kdump-tools` https://hackmd.io/@0xff07/S1ASmzgun#Optional-Set-dump-file-format-in-etc 
+
+memory size: `etc/default/grub.d/kdump-tools.cfg` or directly in the grub file, and then do `update-grub2`.
+
+Ok, the key problem is what is causing the kernel crashing with the nvmev kernel module: 
+
+(inconclusive) 
+
+Step-1 : Can we find the precise step where the fault is happening? 
+```
+crash> bt
+PID: 1164     TASK: ffffa01f82b02f40  CPU: 2    COMMAND: "insmod"
+ #0 [ffffbe4e40e7f6f0] machine_kexec at ffffffff9d095df0
+ #1 [ffffbe4e40e7f748] __crash_kexec at ffffffff9d2335df
+ #2 [ffffbe4e40e7f808] crash_kexec at ffffffff9d233b84
+ #3 [ffffbe4e40e7f810] oops_end at ffffffff9d043d44
+ #4 [ffffbe4e40e7f830] page_fault_oops.cold at ffffffff9e0d1913
+ #5 [ffffbe4e40e7f8b8] exc_page_fault at ffffffff9e18d20e
+ #6 [ffffbe4e40e7f8e0] asm_exc_page_fault at ffffffff9e2012a6
+    [exception RIP: NVMEV_PCI_INIT+346]
+    RIP: ffffffffc0c913fa  RSP: ffffbe4e40e7f990  RFLAGS: 00010282
+    RAX: 0000000000000000  RBX: ffffa01f84064000  RCX: 00000000ffffffff
+    RDX: ffffffffc0c2d880  RSI: ffffffffc0c2d8c0  RDI: 0000000000000010
+    RBP: 0000000000032040   R8: 0000000000000000   R9: ffffbe4e40e7f8e8
+    R10: ffffffff9eaffe10  R11: 0000000000000000  R12: ffffffffffffffff
+    R13: ffffa01f84064000  R14: ffffa01f90ae5740  R15: ffffa01f85e621c0
+    ORIG_RAX: ffffffffffffffff  CS: 0010  SS: 0018
+ #7 [ffffbe4e40e7f9c0] init_module at ffffffffc0c97310 [nvmev]
+ #8 [ffffbe4e40e7f9f0] do_one_initcall at ffffffff9d002a88
+ #9 [ffffbe4e40e7fa60] do_init_module at ffffffff9d1fb7a0
+#10 [ffffbe4e40e7fa80] init_module_from_file at ffffffff9d1fe626
+#11 [ffffbe4e40e7fb30] idempotent_init_module at ffffffff9d1fe791
+#12 [ffffbe4e40e7fbb8] __x64_sys_finit_module at ffffffff9d1fea1e
+#13 [ffffbe4e40e7fbe8] do_syscall_64 at ffffffff9e1864b2
+#14 [ffffbe4e40e7ff50] entry_SYSCALL_64_after_hwframe at ffffffff9e20012f
+    RIP: 00007f987af2725d  RSP: 00007ffda87abb18  RFLAGS: 00000246
+    RAX: ffffffffffffffda  RBX: 0000561c82191760  RCX: 00007f987af2725d
+    RDX: 0000000000000000  RSI: 0000561c821912a0  RDI: 0000000000000003
+    RBP: 00007ffda87abbd0   R8: 0000000000000040   R9: 0000000000000000
+    R10: 00007f987b003b20  R11: 0000000000000246  R12: 0000561c821912a0
+    R13: 0000000000000000  R14: 0000561c82191730  R15: 0000561c821912a0
+    ORIG_RAX: 0000000000000139  CS: 0033  SS: 002b
+crash> 
+```
+
+With this bt, we get the RIP at `ffffffffc0c913fa`, so if we look it up: 
+```
+crash> sym ffffffffc0c913fa
+ffffffffc0c913fa (T) NVMEV_PCI_INIT+346 [nvmev] /usr/src/linux-headers-6.9.0-atr-2024-07-05/./include/linux/topology.h: 96
+crash> 
+``` 
+
+Step-2, how did we get to this offending instruction? `-r` is for 
+```
+-r  (reverse) displays all instructions from the start of the 
+routine up to and including the designated address.
+```
+so with that we get: 
+
+```
+crash> dis -lr NVMEV_PCI_INIT+346
+/home/atr/src/nvmevirt/pci.c: 616
+0xffffffffc0c912a0 <NVMEV_PCI_INIT>:    nopw   (%rax)
+0xffffffffc0c912a4 <NVMEV_PCI_INIT+4>:  nopl   0x0(%rax,%rax,1)
+/home/atr/src/nvmevirt/pci.c: 617
+0xffffffffc0c912a9 <NVMEV_PCI_INIT+9>:  movabs $0x10000201100c51,%rsi
+/home/atr/src/nvmevirt/pci.c: 616
+0xffffffffc0c912b3 <NVMEV_PCI_INIT+19>: push   %r15
+/home/atr/src/nvmevirt/pci.c: 484
+0xffffffffc0c912b5 <NVMEV_PCI_INIT+21>: movabs $0xffeffffd00000000,%rdx
+/home/atr/src/nvmevirt/pci.c: 616
+0xffffffffc0c912bf <NVMEV_PCI_INIT+31>: push   %r14
+0xffffffffc0c912c1 <NVMEV_PCI_INIT+33>: push   %r13
+0xffffffffc0c912c3 <NVMEV_PCI_INIT+35>: push   %r12
+0xffffffffc0c912c5 <NVMEV_PCI_INIT+37>: push   %rbp
+/usr/src/linux-headers-6.9.0-atr-2024-07-05/./include/linux/topology.h: 96
+0xffffffffc0c912c6 <NVMEV_PCI_INIT+38>: mov    $0x32040,%rbp
+/home/atr/src/nvmevirt/pci.c: 616
+0xffffffffc0c912cd <NVMEV_PCI_INIT+45>: push   %rbx
+/home/atr/src/nvmevirt/pci.c: 617
+0xffffffffc0c912ce <NVMEV_PCI_INIT+46>: mov    0x10(%rdi),%rax
+/home/atr/src/nvmevirt/pci.c: 616
+0xffffffffc0c912d2 <NVMEV_PCI_INIT+50>: mov    %rdi,%rbx
+/home/atr/src/nvmevirt/pci.c: 617
+0xffffffffc0c912d5 <NVMEV_PCI_INIT+53>: mov    0x40(%rdi),%rcx
+/home/atr/src/nvmevirt/pci.c: 493
+0xffffffffc0c912d9 <NVMEV_PCI_INIT+57>: and    (%rax),%rdx
+0xffffffffc0c912dc <NVMEV_PCI_INIT+60>: movb   $0x0,0xe(%rax)
+/home/atr/src/nvmevirt/pci.c: 499
+0xffffffffc0c912e0 <NVMEV_PCI_INIT+64>: or     %rsi,%rdx
+/home/atr/src/nvmevirt/pci.c: 501
+0xffffffffc0c912e3 <NVMEV_PCI_INIT+67>: mov    0x10(%rax),%esi
+/home/atr/src/nvmevirt/pci.c: 495
+0xffffffffc0c912e6 <NVMEV_PCI_INIT+70>: movl   $0x1080201,0x8(%rax)
+/home/atr/src/nvmevirt/pci.c: 502
+0xffffffffc0c912ed <NVMEV_PCI_INIT+77>: mov    %rdx,(%rax)
+/home/atr/src/nvmevirt/pci.c: 501
+0xffffffffc0c912f0 <NVMEV_PCI_INIT+80>: mov    %rcx,%rdx
+/home/atr/src/nvmevirt/pci.c: 504
+0xffffffffc0c912f3 <NVMEV_PCI_INIT+83>: shr    $0x20,%rcx
+/home/atr/src/nvmevirt/pci.c: 501
+0xffffffffc0c912f7 <NVMEV_PCI_INIT+87>: shr    $0xe,%rdx
+0xffffffffc0c912fb <NVMEV_PCI_INIT+91>: and    $0x3ff9,%esi
+/home/atr/src/nvmevirt/pci.c: 504
+0xffffffffc0c91301 <NVMEV_PCI_INIT+97>: mov    %ecx,0x14(%rax)
+/home/atr/src/nvmevirt/pci.c: 529
+0xffffffffc0c91304 <NVMEV_PCI_INIT+100>:        movabs $0x2000807f6011,%rcx
+/home/atr/src/nvmevirt/pci.c: 501
+0xffffffffc0c9130e <NVMEV_PCI_INIT+110>:        shl    $0xe,%edx
+/home/atr/src/nvmevirt/pci.c: 507
+0xffffffffc0c91311 <NVMEV_PCI_INIT+113>:        movq   $0x370d0c51,0x2c(%rax)
+/home/atr/src/nvmevirt/pci.c: 501
+0xffffffffc0c91319 <NVMEV_PCI_INIT+121>:        or     $0x4,%edx
+/home/atr/src/nvmevirt/pci.c: 511
+0xffffffffc0c9131c <NVMEV_PCI_INIT+124>:        movb   $0x40,0x34(%rax)
+/home/atr/src/nvmevirt/pci.c: 501
+0xffffffffc0c91320 <NVMEV_PCI_INIT+128>:        or     %esi,%edx
+0xffffffffc0c91322 <NVMEV_PCI_INIT+130>:        mov    %edx,0x10(%rax)
+/home/atr/src/nvmevirt/pci.c: 514
+0xffffffffc0c91325 <NVMEV_PCI_INIT+133>:        mov    $0xf,%edx
+0xffffffffc0c9132a <NVMEV_PCI_INIT+138>:        mov    %dx,0x3c(%rax)
+/home/atr/src/nvmevirt/pci.c: 618
+0xffffffffc0c9132e <NVMEV_PCI_INIT+142>:        mov    0x18(%rdi),%rdx
+/home/atr/src/nvmevirt/pci.c: 524
+0xffffffffc0c91332 <NVMEV_PCI_INIT+146>:        mov    (%rdx),%eax
+0xffffffffc0c91334 <NVMEV_PCI_INIT+148>:        and    $0xfff80000,%eax
+0xffffffffc0c91339 <NVMEV_PCI_INIT+153>:        or     $0x35001,%eax
+0xffffffffc0c9133e <NVMEV_PCI_INIT+158>:        mov    %eax,(%rdx)
+0xffffffffc0c91340 <NVMEV_PCI_INIT+160>:        movzbl 0x4(%rdx),%eax
+0xffffffffc0c91344 <NVMEV_PCI_INIT+164>:        and    $0xfffffff4,%eax
+0xffffffffc0c91347 <NVMEV_PCI_INIT+167>:        or     $0x8,%eax
+0xffffffffc0c9134a <NVMEV_PCI_INIT+170>:        mov    %al,0x4(%rdx)
+/home/atr/src/nvmevirt/pci.c: 619
+0xffffffffc0c9134d <NVMEV_PCI_INIT+173>:        mov    0x20(%rdi),%rdx
+/home/atr/src/nvmevirt/pci.c: 539
+0xffffffffc0c91351 <NVMEV_PCI_INIT+177>:        mov    (%rdx),%rax
+0xffffffffc0c91354 <NVMEV_PCI_INIT+180>:        and    $0x78000000,%eax
+0xffffffffc0c91359 <NVMEV_PCI_INIT+185>:        or     %rcx,%rax
+/home/atr/src/nvmevirt/pci.c: 544
+0xffffffffc0c9135c <NVMEV_PCI_INIT+188>:        movabs $0x100085a100020010,%rcx
+/home/atr/src/nvmevirt/pci.c: 529
+0xffffffffc0c91366 <NVMEV_PCI_INIT+198>:        mov    %rax,(%rdx)
+/home/atr/src/nvmevirt/pci.c: 544
+0xffffffffc0c91369 <NVMEV_PCI_INIT+201>:        movabs $0xe0037000c1000000,%rax
+/home/atr/src/nvmevirt/pci.c: 539
+0xffffffffc0c91373 <NVMEV_PCI_INIT+211>:        movl   $0x8000,0x8(%rdx)
+/home/atr/src/nvmevirt/pci.c: 620
+0xffffffffc0c9137a <NVMEV_PCI_INIT+218>:        mov    0x28(%rdi),%rdx
+/home/atr/src/nvmevirt/pci.c: 559
+0xffffffffc0c9137e <NVMEV_PCI_INIT+222>:        and    (%rdx),%rax
+0xffffffffc0c91381 <NVMEV_PCI_INIT+225>:        or     %rcx,%rax
+0xffffffffc0c91384 <NVMEV_PCI_INIT+228>:        mov    %rax,(%rdx)
+/home/atr/src/nvmevirt/pci.c: 621
+0xffffffffc0c91387 <NVMEV_PCI_INIT+231>:        mov    0x30(%rdi),%rax
+/home/atr/src/nvmevirt/pci.c: 570
+0xffffffffc0c9138b <NVMEV_PCI_INIT+235>:        movl   $0x15010001,(%rax)
+/home/atr/src/nvmevirt/pci.c: 575
+0xffffffffc0c91391 <NVMEV_PCI_INIT+241>:        movl   $0x18010002,0x50(%rax)
+/home/atr/src/nvmevirt/pci.c: 580
+0xffffffffc0c91398 <NVMEV_PCI_INIT+248>:        movl   $0x19010004,0x80(%rax)
+/home/atr/src/nvmevirt/pci.c: 585
+0xffffffffc0c913a2 <NVMEV_PCI_INIT+258>:        movl   $0x2701000e,0x90(%rax)
+/home/atr/src/nvmevirt/pci.c: 590
+0xffffffffc0c913ac <NVMEV_PCI_INIT+268>:        movl   $0x2a010003,0x170(%rax)
+/home/atr/src/nvmevirt/pci.c: 595
+0xffffffffc0c913b6 <NVMEV_PCI_INIT+278>:        movl   $0x10019,0x1a0(%rax)
+/home/atr/src/nvmevirt/pci.c: 626
+0xffffffffc0c913c0 <NVMEV_PCI_INIT+288>:        mov    -0x628bf(%rip),%rax        # 0xffffffffc0c2eb08 <nvmev_vdev>
+0xffffffffc0c913c7 <NVMEV_PCI_INIT+295>:        movb   $0x0,0x130(%rdi)
+/usr/src/linux-headers-6.9.0-atr-2024-07-05/./include/linux/topology.h: 96
+0xffffffffc0c913ce <NVMEV_PCI_INIT+302>:        movslq 0x60(%rax),%r12
+0xffffffffc0c913d2 <NVMEV_PCI_INIT+306>:        cmp    $0x2000,%r12
+0xffffffffc0c913d9 <NVMEV_PCI_INIT+313>:        jae    0xffffffffc0c91672 <NVMEV_PCI_INIT+978>
+0xffffffffc0c913df <NVMEV_PCI_INIT+319>:        mov    -0x613c72e0(,%r12,8),%rax
+/home/atr/src/nvmevirt/pci.c: 395
+0xffffffffc0c913e7 <NVMEV_PCI_INIT+327>:        mov    $0xffffffffc0c2d880,%rdx
+0xffffffffc0c913ee <NVMEV_PCI_INIT+334>:        mov    $0x10,%edi
+0xffffffffc0c913f3 <NVMEV_PCI_INIT+339>:        mov    $0xffffffffc0c2d8c0,%rsi
+/usr/src/linux-headers-6.9.0-atr-2024-07-05/./include/linux/topology.h: 96
+0xffffffffc0c913fa <NVMEV_PCI_INIT+346>:        mov    (%rax,%rbp,1),%eax
+crash> 
+```
+
+not entirely clean, why `topology.h: 96` is offending. The crash utility shows the key reason being: 
+```
+PANIC: "Oops: 0000 [#1] PREEMPT SMP NOPTI" (check log for details)
+```
+
+Step-3: I am trying to print local variables values but does not work, so leaving it for now. [issue](https://github.com/animeshtrivedi/notes/issues/1)
+
+
+
+
 ## Setup Ubuntu kernel crash dump utility 
 
-Follow the installation setup https://ubuntu.com/server/docs/kernel-crash-dump 
-Man page: https://man7.org/linux/man-pages/man8/crash.8.html
+  * Follow the installation setup https://ubuntu.com/server/docs/kernel-crash-dump 
+  * Man page: https://man7.org/linux/man-pages/man8/crash.8.html
+  * Github: https://github.com/crash-utility/ and https://github.com/crash-utility/crash 
+  
 
 post installation configuration command options: 
 ```
