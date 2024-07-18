@@ -194,10 +194,53 @@ not entirely clean, why `topology.h: 96` is offending. The crash utility shows t
 PANIC: "Oops: 0000 [#1] PREEMPT SMP NOPTI" (check log for details)
 ```
 
-Step-3: I am trying to print local variables values but does not work, so leaving it for now. [issue](https://github.com/animeshtrivedi/notes/issues/1)
+Step-3: I am trying to print local variables values but does not work, so leaving it for now. [issue-1](https://github.com/animeshtrivedi/notes/issues/1)
 
+ok, here are some more examples, and modes of navigating the address: `gdb list FUNC+OFF` (shows directly the faulting location). It is challenging with the function inlining.
+ 
+```
+crash> gdb list *NVMEV_PCI_INIT+346
+0xffffffffc0c913fa is in NVMEV_PCI_INIT (./include/linux/topology.h:96).
+91      #endif
+92      
+93      #ifndef cpu_to_node
+94      static inline int cpu_to_node(int cpu)
+95      {
+96              return per_cpu(numa_node, cpu);
+97      }
+98      #endif
+99      
+100     #ifndef set_numa_node
+crash> 
+```
 
+`help bt` has lots of help 
+```
+# Display the stack trace of the active task(s) when the kernel panicked:
+crash> bt -a
 
+# Display the stack trace of the active task(s) when the kernel panicked,
+  and filter out the stack of the idle tasks:
+crash> bt -a -n idle
+
+# Display the stack trace of the active task on CPU 0 and 1:
+crash> bt -c 0,1
+
+# Display the stack traces of task f2814000 and PID 1592:
+crash> bt f2814000 1592
+
+# Dump the text symbols found in the current context's stack:
+crash> bt -t
+
+# Search the current stack for possible exception frames:
+crash> bt -e
+
+#crash using using -f, -F, and -FF
+crash> bt -f | -F | -FF 
+
+# Check the kernel stack of all tasks for evidence of a stack overflow:
+crash> bt -v
+```
 
 ## Setup Ubuntu kernel crash dump utility 
 
