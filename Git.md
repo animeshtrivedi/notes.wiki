@@ -50,6 +50,12 @@ chmod 600 ~/.ssh/*
 ```
 
 https://stackoverflow.com/questions/44250002/how-to-solve-sign-and-send-pubkey-signing-failed-agent-refused-operation
+# git config for different keys for hosts 
+```
+atr@u24clean:~$ cat ~/.ssh/config 
+Host github.com 
+    IdentityFile ~/.ssh/github-key 
+```
 
 # Setting up submodules 
 
