@@ -242,6 +242,27 @@ crash> bt -f | -F | -FF
 crash> bt -v
 ```
 
+See the `dmesg` log for this crash, that also contain useful details: 
+```
+crash> log 
+[...]
+[   20.989762] NVMeVirt: FTL physical space: 4293918720, logical space: 4013008149 (physical/logical * 100 = 107)
+[   20.989763] NVMeVirt: ns 0/1: size 3827 MiB
+[   20.989764] ------------[ cut here ]------------
+[   20.989767] UBSAN: array-index-out-of-bounds in ./include/linux/topology.h:96:9
+[   20.989782] index -1 is out of range for type 'long unsigned int [8192]'
+[   20.989790] CPU: 2 PID: 1164 Comm: insmod Kdump: loaded Tainted: G           OE      6.9.0-atr-2024-07-05 #13
+[   20.989794] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.16.3-0-ga6ed6b701f0a-prebuilt.qemu.org 04/01/2014
+[   20.989795] Call Trace:
+[   20.989800]  <TASK>
+[   20.989801]  dump_stack_lvl+0x5d/0x80
+[   20.989819]  ubsan_epilogue+0x5/0x30
+[   20.989832]  __ubsan_handle_out_of_bounds.cold+0x46/0x4b
+[   20.989834]  NVMEV_PCI_INIT+0x3e1/0x3f0 [nvmev]
+[   20.989842]  NVMeV_init+0x4c0/0x547 [nvmev]
+[   20.989846]  ? __pfx_NVMeV_init+0x10/0x10 [nvmev]
+[...]
+```
 ## Setup Ubuntu kernel crash dump utility 
 
   * Follow the installation setup https://ubuntu.com/server/docs/kernel-crash-dump 
