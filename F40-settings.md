@@ -30,9 +30,10 @@ levels are:
 dnf -y install gnome-extensions-app
 ```
 then (call `extensions` in super search, or just from the shell `gnome-extensions-app`) 
-![image](https://github.com/user-attachments/assets/77d3a79d-cf4b-40fa-abac-803ada3a519f)
 
-***What a waste of an effort in the morning***! :( 
+<img align=left src="https://github.com/user-attachments/assets/77d3a79d-cf4b-40fa-abac-803ada3a519f" alt="drawing" width="400"/>
+
+What a waste of an effort in the morning! :( 
 
 ## WebEx not working 
 Install with the dnf package and then missing libraries 
