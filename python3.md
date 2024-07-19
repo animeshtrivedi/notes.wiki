@@ -1,4 +1,48 @@
-## New topic ... 
+## July 19th 
+
+Following the instructions from https://github.com/stonet-research/icpe24_io_scheduler_study_artifact/blob/main/fig-1-samsung-baseline/qd_iops_vary_bs.py then ran into the issues externally managed issue [error: externally-managed-environment](https://stackoverflow.com/questions/75602063/pip-install-r-requirements-txt-is-failing-this-environment-is-externally-mana)
+
+```
+error: externally-managed-environment
+
+× This environment is externally managed
+╰─> To install Python packages system-wide, try apt install
+python3-xyz, where xyz is the package you are trying to
+install.
+
+If you wish to install a non-Debian-packaged Python package,
+create a virtual environment using python3 -m venv path/to/venv.
+Then use path/to/venv/bin/python and path/to/venv/bin/pip. Make
+sure you have python3-full installed.
+
+If you wish to install a non-Debian packaged Python application,
+it may be easiest to use pipx install xyz, which will manage a
+virtual environment for you. Make sure you have pipx installed.
+
+See /usr/share/doc/python3.11/README.venv for more information.
+
+note: If you believe this is a mistake, please contact your 
+Python installation or OS distribution provider. You can override 
+this, at the risk of breaking your Python installation or OS, 
+by passing --break-system-packages.
+hint: See PEP 668 for the detailed specification.
+```
+
+Solution is to setup the [venv](https://docs.python.org/3/library/venv.html) and use that. Sequence of commands: 
+```
+
+```
+sudo access issue https://discuss.python.org/t/using-sudo-inside-venv/29148/2 (take the full path) 
+
+```
+(.venv) $ which python3 
+/home/atr/src/.venv/bin/python3
+(.venv) $ sudo which python3 
+/usr/bin/python3
+(.venv) $ sudo .venv/bin/python3 \
+test.py -r --fio ~/src/fio/fio \
+--dev /dev/nvme0n1
+```
 
 ## python-fio workflow 
 
