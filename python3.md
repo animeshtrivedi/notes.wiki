@@ -39,9 +39,7 @@ sudo access issue https://discuss.python.org/t/using-sudo-inside-venv/29148/2 (t
 /home/atr/src/.venv/bin/python3
 (.venv) $ sudo which python3 
 /usr/bin/python3
-(.venv) $ sudo .venv/bin/python3 \
-test.py -r --fio ~/src/fio/fio \
---dev /dev/nvme0n1
+(.venv) $ sudo .venv/bin/python3 test.py -r --fio ~/src/fio/fio --dev /dev/nvme0n1
 ```
 
 ## python-fio workflow 
