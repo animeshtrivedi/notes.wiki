@@ -1,6 +1,6 @@
 ## Compilation and setup 
-  * git: 
-  * kernel documentation: 
+  * git: https://github.com/ublk-org/ublksrv 
+  * kernel documentation: https://docs.kernel.org/block/ublk.html 
 
 ```
 $ git clone https://github.com/ming1/ubdsrv.git
