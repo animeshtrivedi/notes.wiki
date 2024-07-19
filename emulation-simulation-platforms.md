@@ -1,6 +1,7 @@
 # Experiments with NVMeVirt 
 
-Compiles, but needs gcc/g++-14, see https://github.com/animeshtrivedi/notes/wiki/ubuntu-settings#july-16th-2024 otherwise you will get 
+## Setup 
+Compiles, but needs gcc/g++-14, see [here](https://github.com/animeshtrivedi/notes/wiki/ubuntu-settings#july-16th-2024) otherwise you will get 
 ```
 gcc: error: unrecognized command-line option ‘-fmin-function-alignment=16’; did you mean ‘-flimit-function-alignment’?
 ```
@@ -29,6 +30,7 @@ warning: the compiler differs from the one used to build the kernel
   BTF [M] /home/atr/src/nvmevirt/nvmev.ko
 Skipping BTF generation for /home/atr/src/nvmevirt/nvmev.ko due to unavailability of vmlinux
 make: Leaving directory '/usr/src/linux-headers-6.9.0-atr-2024-07-05'
+
 atr@u24clean:~/src/nvmevirt$ modinfo ./nvmev.ko 
 filename:       /home/atr/src/nvmevirt/./nvmev.ko
 license:        GPL v2
@@ -50,4 +52,9 @@ parm:           cpus:CPU list for process, completion(int.) threads, Seperated b
 parm:           debug:uint
 ```
 
-So there is some issue with not using the reserved CPU (iso list) then the systems crashes.
+So there is some issue with not using the reserved CPU (iso list) then the systems crashes. [CPU isolation](https://docs.kernel.org/admin-guide/kernel-parameters.html#cpu-lists)
+```
+        isolcpus=       [KNL,SMP,ISOL] Isolate a given set of CPUs from disturbance.
+                        [Deprecated - use cpusets instead]
+                        Format: [flag-list,]<cpu-list>
+```
