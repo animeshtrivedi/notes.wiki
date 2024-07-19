@@ -75,3 +75,5 @@ dev id 0: nr_hw_queues 1 queue_depth 128 block size 512 dev_capacity 7837906
 atr@u24clean:~/src/ublksrv$ echo $?
 0
 ```
+
+`ublk` is not installed in the `local/bin` hence I put the build in the `$PATH`. 
