@@ -1,2 +1,15 @@
-### Linux io_uring notes 
+# Linux io_uring notes 
+
+## Installing `liburing` from source 
+
+```
+git@github.com:axboe/liburing.git
+cd liburing 
+./configure --prefix=/home/atr/local/
+make -j 
+make install 
+```
+The [.bashrc file contains](https://gist.github.com/animeshtrivedi/34959ec6ba9f60be79eb1d9b2168774d) the pkg_path configurations for others to pick up automatically.  
+
+## Misc 
 * networking https://github.com/axboe/liburing/wiki/io_uring-and-networking-in-2023 
