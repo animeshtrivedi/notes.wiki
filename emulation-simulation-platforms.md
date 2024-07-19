@@ -169,6 +169,59 @@ When the VM is booted with both nvme and zns devices, the nvmecirt core freezes 
 
 ```
 
+A successful effort looks like this : 
+```
+[   28.776068] nvmev: loading out-of-tree module taints kernel.
+[   28.776078] nvmev: module verification failed: signature and/or required key missing - tainting kernel
+[   28.777639] NVMeVirt: Version 1.10 for >> Samsung 970 Pro SSD <<
+[   28.777644] NVMeVirt: Storage: 0x100100000-0x200000000 (4095 MiB)
+[   28.780246] NVMeVirt: Total Capacity(GiB,MiB)=1,1024 chs=2 luns=4 lines=8192 blk-size(MiB,KiB)=0,32 line-size(MiB,KiB)=0,128
+[   28.783536] NVMeVirt: [chmodel_init] bandwidth 800 max_credits 26 tx_time 152
+[   28.786760] NVMeVirt: [chmodel_init] bandwidth 800 max_credits 26 tx_time 152
+[   28.786772] NVMeVirt: [chmodel_init] bandwidth 3360 max_credits 110 tx_time 36
+[   28.787234] NVMeVirt: pqueue: Copyright (c) 2014, Volkan Yazıcı <volkan.yazici@gmail.com>. All rights reserved.
+[   28.787265] NVMeVirt: Init FTL instance with 2 channels (262144 pages)
+[   28.790257] NVMeVirt: [chmodel_init] bandwidth 800 max_credits 26 tx_time 152
+[   28.793636] NVMeVirt: [chmodel_init] bandwidth 800 max_credits 26 tx_time 152
+[   28.793657] NVMeVirt: [chmodel_init] bandwidth 3360 max_credits 110 tx_time 36
+[   28.794146] NVMeVirt: Init FTL instance with 2 channels (262144 pages)
+[   28.797063] NVMeVirt: [chmodel_init] bandwidth 800 max_credits 26 tx_time 152
+[   28.799994] NVMeVirt: [chmodel_init] bandwidth 800 max_credits 26 tx_time 152
+[   28.800004] NVMeVirt: [chmodel_init] bandwidth 3360 max_credits 110 tx_time 36
+[   28.800511] NVMeVirt: Init FTL instance with 2 channels (262144 pages)
+[   28.803819] NVMeVirt: [chmodel_init] bandwidth 800 max_credits 26 tx_time 152
+[   28.806848] NVMeVirt: [chmodel_init] bandwidth 800 max_credits 26 tx_time 152
+[   28.806859] NVMeVirt: [chmodel_init] bandwidth 3360 max_credits 110 tx_time 36
+[   28.807345] NVMeVirt: Init FTL instance with 2 channels (262144 pages)
+[   28.807349] NVMeVirt: FTL physical space: 4293918720, logical space: 4013008149 (physical/logical * 100 = 107)
+[   28.807350] NVMeVirt: ns 0/1: size 3827 MiB
+[   28.807382] PCI host bridge to bus 0001:10
+[   28.807384] pci_bus 0001:10: root bus resource [io  0x0000-0xffff]
+[   28.807386] pci_bus 0001:10: root bus resource [mem 0x00000000-0x7fffffffff]
+[   28.807387] pci_bus 0001:10: root bus resource [bus 00-ff]
+[   28.807392] pci 0001:10:00.0: [0c51:0110] type 00 class 0x010802 PCIe Endpoint
+[   28.807394] pci 0001:10:00.0: BAR 0 [mem 0x100000000-0x100003fff 64bit]
+[   28.807396] pci 0001:10:00.0: enabling Extended Tags
+[   28.807666] NVMeVirt: Virtual PCI bus created (node 0)
+[   28.807970] NVMeVirt: nvmev_io_worker_0 started on cpu 7 (node 0)
+[   28.808016] NVMeVirt: nvmev_dispatcher started on cpu 6 (node 0)
+[   28.808113] nvme nvme1: pci function 0001:10:00.0
+[   28.811903] nvme nvme1: 8/0/0 default/read/poll queues
+[   28.814648] NVMeVirt: Virtual NVMe device created
+atr@u24clean:~$ 
+```
+Specifically (success): 
+```
+[   28.807970] NVMeVirt: nvmev_io_worker_0 started on cpu 7 (node 0)
+[   28.808016] NVMeVirt: nvmev_dispatcher started on cpu 6 (node 0)
+```
+vs (fail)
+```
+[   69.638578] [   T1225] NVMeVirt: nvmev_io_worker_0 started on cpu 0 (node 0)
+[   69.638595] [   T1226] NVMeVirt: nvmev_dispatcher started on cpu 6 (node -98693133)
+```
+
+
 ## Setup 
 Compiles, but needs gcc/g++-14, see [here](https://github.com/animeshtrivedi/notes/wiki/ubuntu-settings#july-16th-2024) otherwise you will get 
 ```
