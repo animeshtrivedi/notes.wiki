@@ -1,3 +1,8 @@
+#### Mount a remote machine's fs 
+```
+sshfs atr@localhost:/home/atr/ ./vm-qemu7777/ -p 7777
+```
+
 #### preserving sudo environment 
 ```
 sudo -E env "PATH=$PATH" <command> [arguments]
