@@ -1,7 +1,14 @@
 # Experiments with NVMeVirt 
-  * side note [[ublk]] 
+side note [[ublk]] 
 
-## July 19th 2024 
+## Notes on the internal code architecture 
+
+## Performance configuration parameters 
+
+## Debugging the crash behavior 
+Summary: There are two cases when it creates a kernel panic 
+  1. When there are multiple NVMe devices already present like 1x NVMe and 1x ZNS 
+  2. When kernel module is not loaded with the isolated CPU list param properly (no setting it up) 
 
 When the VM is booted with both nvme and zns devices, the nvmecirt core freezes and crashes, following dump (to be debugged later), dumpid `202407191341`
 ```
