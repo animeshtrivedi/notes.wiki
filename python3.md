@@ -1,3 +1,8 @@
+#### Python string formatting 
+  * https://realpython.com/python-f-strings/
+  * https://realpython.com/python-print/ 
+  * https://docs.python.org/3/tutorial/introduction.html 
+
 ## July 19th 
 
 Following the instructions from https://github.com/stonet-research/icpe24_io_scheduler_study_artifact/blob/main/fig-1-samsung-baseline/qd_iops_vary_bs.py then ran into the issues externally managed issue [error: externally-managed-environment](https://stackoverflow.com/questions/75602063/pip-install-r-requirements-txt-is-failing-this-environment-is-externally-mana)
