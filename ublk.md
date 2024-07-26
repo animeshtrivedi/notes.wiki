@@ -51,7 +51,7 @@ Then liburing was missing, that I installed too see [here](https://github.com/an
 ### After a successful compilation 
 source: https://dev.to/amarjargal/testing-ublk-on-ubuntu-2204-9pe
 
-The kernel compiled must support it, luckily what I compiled it supported it: 
+The kernel compiled must support it, luckily what I compiled it supported it:
 ![image](https://github.com/user-attachments/assets/9b2e2d16-6a0c-4bef-a238-66957bb601b9)
 
 Neat track to disable the security key signing (I have not tested it yet): 
