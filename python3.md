@@ -33,6 +33,27 @@ ssh -X
 ```
 Then it should work out. 
 
+There seems to be further issues in the parsing script with like: 
+```
+Exception in Tkinter callback
+Traceback (most recent call last):
+  File "/home/atr/src/python-fio-automation/.venv/lib/python3.12/site-packages/matplotlib/texmanager.py", line 250, in _run_checked_subprocess
+    report = subprocess.check_output(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'latex'
+```
+I am going to ignore debugging this as the target in the VM is PDF output type. But seems like I need to install the latex distribution which is not needed, [here](https://stackoverflow.com/questions/49224164/matplotlib-error-errno-2-no-such-file-or-directory-latex-latex/55137294#55137294)
+
 
 #### How to generate timestamps 
 https://strftime.org/
