@@ -1,4 +1,7 @@
 ## Frequency used fio configurations and setups 
+Fio output explained: https://tobert.github.io/post/2014-04-17-fio-output-explained.html
+
+
 ## formatting related settings worth noticing 
 ```
 --output=filename
