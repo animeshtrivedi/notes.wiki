@@ -29,6 +29,7 @@ Install the following packages:
 sudo apt get install tcl-dev tk-dev  python3-tk PyQt6
 ```
 ```
+# login with X forwarding 
 ssh -X 
 ```
 Then it should work out. 
