@@ -1,3 +1,15 @@
+#### How to generate timestamps 
+https://strftime.org/
+```
+>>> from datetime import datetime
+>>> datetime.today().strftime('%Y-%m-%d')
+'2021-01-26'
+
+>>> datetime.today().strftime('%Y-%m-%d %H:%M:%S')
+'2021-01-26 16:50:03'
+
+```
+
 #### Python string formatting 
   * https://realpython.com/python-f-strings/
   * https://realpython.com/python-print/ 
