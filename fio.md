@@ -1,6 +1,50 @@
 ## Frequency used fio configurations and setups 
-
-### Measuring latency 
+## formatting related settings worth noticing 
 ```
+--output=filename
+```
+Write output to file filename.
 
 ```
+--output-format=format
+```
+Set the reporting format to normal, terse, json, or json+. Multiple formats can be selected, separated by a comma. terse is a CSV based format. json+ is like json, except it adds a full dump of the latency buckets.
+
+```
+--bandwidth-log
+```
+Generate aggregate bandwidth logs.
+
+
+## Measuring latency 
+
+
+
+## Concepts 
+### How are jobs, processes and threads are connected 
+```
+--max-jobs=nr
+```
+Set the maximum number of threads/processes to support to nr. 
+NOTE: On Linux, it may be necessary to increase the shared-memory limit (`/proc/sys/kernel/shmmax`) if fio runs into errors while creating jobs.
+```
+--numjobs=int
+```
+Create the specified number of clones of this job. Each clone of job is spawned as an independent ***thread or process***. May be used to setup a larger number of threads/processes doing the same thing. Each thread is reported separately; to see statistics for all clones as a whole, use [group_reporting](https://fio.readthedocs.io/en/latest/fio_doc.html#cmdoption-arg-group_reporting) in conjunction with [new_group](https://fio.readthedocs.io/en/latest/fio_doc.html#cmdoption-arg-new_group). See [--max-jobs](https://fio.readthedocs.io/en/latest/fio_doc.html#cmdoption-max-jobs). Default: 1.
+
+
+```
+--runtime=time
+```
+Limit runtime. The test will run until it completes the configured I/O workload or until it has run for this specified amount of time, whichever occurs first. It can be quite hard to determine for how long a specified job will run, so this parameter is handy to cap the total runtime to a given time. When the unit is omitted, the value is interpreted in seconds.
+
+```
+--time_based
+```
+If set, fio will run for the duration of the [runtime](https://fio.readthedocs.io/en/latest/fio_doc.html#cmdoption-arg-runtime) specified even if the file(s) are completely read or written. It will simply loop over the same workload as many times as the [runtime](https://fio.readthedocs.io/en/latest/fio_doc.html#cmdoption-arg-runtime) allows.
+
+```
+ramp_time=time
+```
+If set, fio will run the specified workload for this amount of time before logging any performance numbers. Useful for letting performance settle before logging results, thus minimizing the runtime required for stable results. Note that the ramp_time is considered lead in time for a job, thus it will increase the total runtime if a special timeout or [runtime](https://fio.readthedocs.io/en/latest/fio_doc.html#cmdoption-arg-runtime) is specified. When the unit is omitted, the value is given in seconds.
+
