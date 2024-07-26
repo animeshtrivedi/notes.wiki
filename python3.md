@@ -1,3 +1,39 @@
+#### matplotlib 
+
+You will get this error when running this basic code example: https://matplotlib.org/stable/tutorials/pyplot.html#introduction-to-pyplot 
+```
+(.venv) atr@u24clean:~/src/python-fio-automation$ python3
+Python 3.12.3 (main, Apr 10 2024, 05:33:47) [GCC 13.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import matplotlib.pyplot as plt
+>>> plt.plot([1, 2, 3, 4])
+[<matplotlib.lines.Line2D object at 0x7f8fcd70f740>]
+>>> plt.ylabel('some numbers')
+Text(0, 0.5, 'some numbers')
+>>> plt.show()
+<stdin>:1: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+>>> matplotlib.get_backend()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'matplotlib' is not defined
+>>> import matplotlib
+>>> matplotlib.get_backend()
+'agg'
+>>> 
+```
+***<stdin>:1: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown*** 
+Source: https://pyimagesearch.com/2015/08/24/resolved-matplotlib-figures-not-showing-up-or-displaying/ and https://stackoverflow.com/questions/77507580/userwarning-figurecanvasagg-is-non-interactive-and-thus-cannot-be-shown-plt-sh 
+
+Install the following packages: 
+```
+sudo apt get install tcl-dev tk-dev  python3-tk PyQt6
+```
+```
+ssh -X 
+```
+Then it should work out. 
+
+
 #### How to generate timestamps 
 https://strftime.org/
 ```
@@ -44,10 +80,13 @@ by passing --break-system-packages.
 hint: See PEP 668 for the detailed specification.
 ```
 
-Solution is to setup the [venv](https://docs.python.org/3/library/venv.html) and use that. Sequence of commands: 
+Solution is to setup the [venv](https://docs.python.org/3/library/venv.html) and use that, see [this](https://stackoverflow.com/questions/75602063/pip-install-r-requirements-txt-is-failing-this-environment-is-externally-mana). Sequence of commands: 
+```
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
 ```
 
-```
 sudo access issue https://discuss.python.org/t/using-sudo-inside-venv/29148/2 (take the full path) 
 
 ```
