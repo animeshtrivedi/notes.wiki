@@ -52,7 +52,7 @@ Traceback (most recent call last):
     raise child_exception_type(errno_num, err_msg, err_filename)
 FileNotFoundError: [Errno 2] No such file or directory: 'latex'
 ```
-I am going to ignore debugging this as the target in the VM is PDF output type. But seems like I need to install the latex distribution which is not needed, [here](https://stackoverflow.com/questions/49224164/matplotlib-error-errno-2-no-such-file-or-directory-latex-latex/55137294#55137294)
+I am going to ignore debugging this as the target in the VM is PDF output type. But seems like I need to install the latex distribution which is not needed, [here](https://stackoverflow.com/questions/54477891/filenotfounderror-errno-2-no-such-file-or-directory-latex-latex-python)
 
 
 #### How to generate timestamps 
