@@ -7,7 +7,6 @@ https://strftime.org/
 
 >>> datetime.today().strftime('%Y-%m-%d %H:%M:%S')
 '2021-01-26 16:50:03'
-
 ```
 
 #### Python string formatting 
