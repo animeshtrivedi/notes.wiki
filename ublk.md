@@ -1,3 +1,13 @@
+## Code exploration and configuration options 
+where the logs: `journalctl | grep ublksrvd` 
+
+Linux doc: https://docs.kernel.org/block/ublk.html 
+
+Goal for today 
+  - [ ] Setup runs with python scripts to do a simple latency sweep QD={1,...512} in Python 
+     * plot CDF, and loaded latencies 
+  - [ ] Setup runs with python scripts to do a simple bandwidth sweep QD={1,...512} in Python 
+
 ## Compilation and setup 
   * git: https://github.com/ublk-org/ublksrv 
   * kernel documentation: https://docs.kernel.org/block/ublk.html 
@@ -60,7 +70,7 @@ scripts/config --disable SYSTEM_TRUSTED_KEYS
 scripts/config --disable SYSTEM_REVOCATION_KEYS
 ```
 
-Insert the kernel module: 
+Insert the kernel module (should already be there from the source code built): 
 ```
 sudo modprobe ublk_drv
 ```
