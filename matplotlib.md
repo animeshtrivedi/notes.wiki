@@ -1,5 +1,8 @@
 # matplotlib 
 
+Follow here: https://matplotlib.org/stable/users/explain/quick_start.html#quick-start 
+
+## Setup debugging
 You will get this error when running this basic code example: https://matplotlib.org/stable/tutorials/pyplot.html#introduction-to-pyplot 
 ```
 (.venv) atr@u24clean:~/src/python-fio-automation$ python3
