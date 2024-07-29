@@ -4,7 +4,8 @@
   * 
 
 ## VScode 
-include path expanded: 
+
+include path expanded [here](https://stackoverflow.com/questions/58386640/how-to-develop-linux-kernel-module-with-vscode-without-incorrect-error-detection): 
 ```
 ${workspaceFolder}/**
 /usr/src/linux-headers-6.9.0-atr-2024-07-05/arch/x86/include/
@@ -20,6 +21,10 @@ also in the defined:
 __GNUC__
 __KERNEL__
 MODULE 
+```
+### Debug build with Make 
+```
+make -n
 ```
 
 ## Debugging common crash commands/tricks 
