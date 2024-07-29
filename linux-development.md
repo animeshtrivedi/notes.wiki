@@ -3,6 +3,25 @@
   * Crash white paper: https://crash-utility.github.io/crash_whitepaper.html  
   * 
 
+## VScode 
+include path expanded: 
+```
+${workspaceFolder}/**
+/usr/src/linux-headers-6.9.0-atr-2024-07-05/arch/x86/include/
+/usr/src/linux-headers-6.9.0-atr-2024-07-05/arch/x86/include/generated/
+/usr/src/linux-headers-6.9.0-atr-2024-07-05/include/
+/usr/src/linux-headers-6.9.0-atr-2024-07-05/arch/x86/include/uapi/
+/usr/src/linux-headers-6.9.0-atr-2024-07-05/arch/x86/include/generated/uapi/
+/usr/src/linux-headers-6.9.0-atr-2024-07-05/include/linux/
+```
+
+also in the defined: 
+```
+__GNUC__
+__KERNEL__
+MODULE 
+```
+
 ## Debugging common crash commands/tricks 
 Crash commands are documented here: https://crash-utility.github.io/help_pages/mod.html (or `crash> help mod`)
 
