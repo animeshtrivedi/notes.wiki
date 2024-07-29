@@ -1,3 +1,8 @@
+### Zip returns an iterator, not a list 
+
+https://stackoverflow.com/questions/17777219/zip-variable-empty-after-first-use
+
+hence after the first use the iterator is empty. 
 
 
 #### How to generate timestamps 
