@@ -1,3 +1,16 @@
+### dict vs. list 
+See the difference between `{}` and `[]` 
+
+```
+>>> result:dict[str, int] = {}
+>>> type(result) 
+<class 'dict'>
+>>> result:dict[str, int] = []
+>>> type(result) 
+<class 'list'>
+>>> 
+```
+
 ### C-like structure 
 https://stackoverflow.com/questions/35988/c-like-structures-in-python
 
