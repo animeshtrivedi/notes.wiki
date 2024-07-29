@@ -2,6 +2,12 @@
 
 Follow here: https://matplotlib.org/stable/users/explain/quick_start.html#quick-start 
 
+## Figure and subplots 
+A image can contain multiple subplots in a grid, the default we work with is 1x1 
+
+https://stackoverflow.com/questions/34162443/why-do-many-examples-use-fig-ax-plt-subplots
+
+
 ## Setup debugging
 You will get this error when running this basic code example: https://matplotlib.org/stable/tutorials/pyplot.html#introduction-to-pyplot 
 ```
