@@ -8,21 +8,16 @@ class Point:
     y: float
     z: float = 0.0
 
-
 p = Point(1.5, 2.5)
-
 print(p)  # Point(x=1.5, y=2.5, z=0.0)
-
 ```
 
 immutable: 
 ```
 from typing import NamedTuple
 
-
 class User(NamedTuple):
     name: str
-
 
 class MyStruct(NamedTuple):
     foo: str
@@ -32,7 +27,6 @@ class MyStruct(NamedTuple):
 
 my_item = MyStruct('foo', 0, ['baz'], User('peter'))
 print(my_item) # MyStruct(foo='foo', bar=0, baz=['baz'], qux=User(name='peter'))
-
 ```
 ### Zip returns an iterator, not a list 
 
