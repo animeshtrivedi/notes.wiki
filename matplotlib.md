@@ -1,7 +1,25 @@
 # matplotlib 
 
 Follow here: https://matplotlib.org/stable/users/explain/quick_start.html#quick-start 
+
 Excellent set of examples to read: https://matplotlib.org/stable/gallery/index.html 
+
+Layout issue: https://stackoverflow.com/questions/3584805/what-does-the-argument-mean-in-fig-add-subplot111 
+
+```
+# fig.add_subplot(ROW,COLUMN,POSITION)
+# ROW=number of rows
+# COLUMN=number of columns
+# POSITION= position of the graph you are plotting
+
+fig = plt.figure()
+fig.add_subplot(1, 2, 1)   #top and bottom left
+fig.add_subplot(2, 2, 2)   #top right
+fig.add_subplot(2, 2, 4)   #bottom right 
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/4b5a54cb-decf-428a-8274-7c1c51b54cc7)
+
 
 
 ## Figure and subplots 
