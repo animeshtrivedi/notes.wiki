@@ -6,8 +6,15 @@ Mostly works out of the box many things. I have not tested it comprehensively.
   * I can not build a deb package, so I just have to untar the source code which was generated during the build process and make the tool in there. The code is untar in `/usr/src/linux/`
   * Some issues in the make, but mostly ok, see [here](https://github.com/animeshtrivedi/notes/wiki/fedora-systems-development#compiling-tools)
 
-Example run for collection and mapping traces: 
+Here is the command sequence: 
+```
+sudo apt install libzstd1 libdwarf-dev libdw-dev binutils-dev libcap-dev libelf-dev libnuma-dev python3 python3-dev libssl-dev libunwind-dev libdwarf-dev zlib1g-dev liblzma-dev libaio-dev libtraceevent-dev debuginfod libpfm4-dev libslang2-dev systemtap-sdt-dev libperl-dev binutils-dev libbabeltrace-dev libiberty-dev libzstd-dev libpopt-dev libnl-3-dev libcapstone-dev 
 
+# I gave up building others as they take much time. 
+make tools/perf 
+```
+
+Example run for collection and mapping traces: 
 ```
 atr@u24clean:~/tmp$ sudo /usr/src/linux-6.9.0-atr-2024-07-05/tools/perf/perf record -e cycles -- sleep  10 
 [ perf record: Woken up 1 times to write data ]
