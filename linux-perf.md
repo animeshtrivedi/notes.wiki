@@ -1,5 +1,59 @@
+## July 30th, 2024 
+
+Mostly works out of the box many things. I have not tested it comprehensively. 
+
+#### How to compile with RH-DEB issues 
+  * I can not build a deb package, so I just have to untar the source code which was generated during the build process and make the tool in there. The code is untar in `/usr/src/linux/`
+  * Some issues in the make, but mostly ok, see [here](https://github.com/animeshtrivedi/notes/wiki/fedora-systems-development#compiling-tools)
+
+Example run for collection and mapping traces: 
+
+```
+atr@u24clean:~/tmp$ sudo /usr/src/linux-6.9.0-atr-2024-07-05/tools/perf/perf record -e cycles -- sleep  10 
+[ perf record: Woken up 1 times to write data ]
+[ perf record: Captured and wrote 0.011 MB perf.data (10 samples) ]
+atr@u24clean:~/tmp$ sudo /usr/src/linux-6.9.0-atr-2024-07-05/tools/perf/perf report -n -m --stdio --full-source-path --source -s symbol,srcline 
+# To display the perf.data header info, please use --header/--header-only options.
+#
+addr2line /usr/lib/debug/boot/vmlinux-6.9.0-atr-2024-07-05: could not read first record
+addr2line /usr/lib/debug/boot/vmlinux-6.9.0-atr-2024-07-05: could not read first record
+#
+# Total Lost Samples: 0
+#
+# Samples: 10  of event 'cycles'
+# Event count (approx.): 1178318
+#
+# Overhead       Samples  Symbol                          Source:Line                                                 IPC   [IPC Coverage]
+# ........  ............  ..............................  ..........................................................  ....................
+#
+    26.36%             1  [k] pud_val                     /home/atr/src/linux/mm/memory.c:473                         -      -            
+    24.27%             1  [k] ___slab_alloc               /home/atr/src/linux/mm/slub.c:3488                          -      -            
+    19.48%             1  [k] mas_store_prealloc          mas_store_prealloc+102                                      -      -            
+    13.58%             1  [k] kmem_cache_alloc_bulk       /home/atr/src/linux/mm/slub.c:4623                          -      -            
+     8.07%             1  [.] dl_main                     ./elf/./setup-vdso.h:38                                     -      -            
+     4.39%             1  [k] irqentry_exit_to_user_mode  irqentry_exit_to_user_mode+352                              -      -            
+     2.02%             1  [k] psi_group_change            /home/atr/src/linux/kernel/sched/psi.c:238                  -      -            
+     0.92%             1  [k] pwq_tryinc_nr_active        /home/atr/src/linux/kernel/workqueue.c:1808                 -      -            
+     0.91%             1  [k] _raw_spin_lock_irq          /home/atr/src/linux/./arch/x86/include/asm/atomic.h:115     -      -            
+     0.00%             1  [k] native_write_msr            /home/atr/src/linux/./arch/x86/include/asm/jump_label.h:27  -      -            
+
+
+#
+# (Tip: Show estimate cycles per function and IPC in annotate use perf record -b ... ; perf report --total-cycles)
+#
+(reverse-i-search)`dd': git a^C src/nvme-cdfs-iops/single-ssd.py 
+atr@u24clean:~/tmp$ 
+```
+NOTE: addr2line takes a long time, hence, we need to be patient.
+
+Commands from ZR: 
+```
+perf record -e instructions -F 99 -o $PERF_RES/${e}.perf.out CMD-OF-WHAT-TO-RECORD
+perf report --vmlinux $VMLINUX -n -m --stdio --full-source-path --source -s symbol -i $PERF_RES/${e}.perf.out >> $PERF_PARSED_LIST/perf_parsed_${e}.txt
+```
+
+## ~Unresolved~ 
 Notes taken on 5.12 kernel 
-## Unresolved 
   * [Resolved] full path expansion of the kernel symbols. It use to be there, now it just shows the binary file location. Not the source file location where the symbol comes from. Somehow I remember -P use to do that. 
 
 ```
