@@ -111,6 +111,52 @@ meson setup --wrap-mode nofallback --prefix=/home/atr/local/ .build
 meson compile -C .build
 meson install -C .build
 ```
+
+## Compiling tools 
+```
+make tools/all deb-pkg
+
+pfrut.c:24:10: fatal error: uuid/uuid.h: No such file or directory
+   24 | #include <uuid/uuid.h>
+      |          ^~~~~~~~~~~~~
+
+sudo dnf install libuuid libuuid-devel 
+
+utils/helpers/amd.c:8:10: fatal error: pci/pci.h: No such file or directory
+    8 | #include <pci/pci.h>
+      |          ^~~~~~~~~~~
+compilation terminated.
+
+sudo dnf install pciutils-devel
+
+
+nosy-dump.c:12:10: fatal error: popt.h: No such file or directory
+   12 | #include <popt.h>
+      |          ^~~~~~~~
+compilation terminated.
+
+sudo dnf install popt-devel
+
+Makefile.config:455: No libdw DWARF unwind found, Please install elfutils-devel/libdw-dev >= 0.158 and/or set LIBDW_DIR
+Makefile.config:460: No libdw.h found or old libdw.h found or elfutils is older than 0.138, disables dwarf support. Please install new elfutils-devel/libdw-dev
+Makefile.config:602: No sys/sdt.h found, no SDT events are defined, please install systemtap-sdt-devel or systemtap-sdt-dev
+Makefile.config:650: No libunwind found. Please install libunwind-dev[el] >= 1.1 and/or set LIBUNWIND_DIR
+Makefile.config:688: Warning: Disabled BPF skeletons as clang (clang) is missing
+Makefile.config:720: Disabling post unwind, no support found.
+Makefile.config:800: slang not found, disables TUI support. Please install slang-devel, libslang-dev or libslang2-dev
+Makefile.config:847: Missing perl devel files. Disabling perl scripting support, please install perl-ExtUtils-Embed/libperl-dev
+Makefile.config:987: No liblzma found, disables xz kernel module decompression, please install xz-devel/liblzma-dev
+Makefile.config:1011: No libcap found, disables capability support, please install libcap-devel/libcap-dev
+Makefile.config:1024: No numa.h found, disables 'perf bench numa mem' benchmark, please install numactl-devel/libnuma-devel/libnuma-dev
+Makefile.config:1083: No libbabeltrace found, disables 'perf data' CTF format support, please install libbabeltrace-dev[el]/libbabeltrace-ctf-dev
+Makefile.config:1095: No libcapstone found, disables disasm engine support for 'perf script', please install libcapstone-dev/capstone-devel
+Makefile.config:1147: No openjdk development package found, please install JDK package, e.g. openjdk-8-jdk, java-1.8.0-openjdk-devel
+Makefile.config:1160: libpfm4 not found, disables libpfm4 support. Please install libpfm4-dev
+Makefile.config:1178: *** ERROR: libtraceevent is missing. Please install libtraceevent-dev/libtraceevent-devel or build with NO_LIBTRACEEVENT=1.  Stop.
+
+
+sudo dnf install elfutils-devel systemtap-sdt-devel libunwind-devel slang-devel perl-ExtUtils-Embed libcap-devel numactl-devel libbabeltrace-devel capstone-devel libtraceevent-devel 
+```
 ## Compiling kernel 
 Building a custom kernel on Fedroa, https://fedoraproject.org/wiki/Building_a_custom_kernel or https://docs.fedoraproject.org/en-US/quick-docs/kernel-build-custom/ 
 
