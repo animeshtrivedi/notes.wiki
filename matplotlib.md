@@ -4,7 +4,7 @@ Follow here: https://matplotlib.org/stable/users/explain/quick_start.html#quick-
 
 Excellent set of examples to read: https://matplotlib.org/stable/gallery/index.html 
 
-Layout issue: https://stackoverflow.com/questions/3584805/what-does-the-argument-mean-in-fig-add-subplot111 
+Layout issue: [What does the argument mean in fig.add_subplot(111)?](https://stackoverflow.com/questions/3584805/what-does-the-argument-mean-in-fig-add-subplot111)
 
 ```
 # fig.add_subplot(ROW,COLUMN,POSITION)
