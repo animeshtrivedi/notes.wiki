@@ -58,6 +58,11 @@ Commands from ZR:
 perf record -e instructions -F 99 -o $PERF_RES/${e}.perf.out CMD-OF-WHAT-TO-RECORD
 perf report --vmlinux $VMLINUX -n -m --stdio --full-source-path --source -s symbol -i $PERF_RES/${e}.perf.out >> $PERF_PARSED_LIST/perf_parsed_${e}.txt
 ```
+For sudo issues in the path, I made an alias 
+```
+alias sudo='sudo '
+alias perf='/usr/src/linux-6.9.0-atr-2024-07-05/tools/perf/perf' 
+```
 
 ## ~Unresolved~ 
 Notes taken on 5.12 kernel 
