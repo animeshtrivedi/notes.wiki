@@ -1,3 +1,6 @@
+## What are the different configuration options? And what is the life cycle of an I/O request? 
+
+
 ## Code exploration and configuration options 
 where the logs: `journalctl | grep ublksrvd` 
 
