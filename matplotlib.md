@@ -23,6 +23,9 @@ plt.show()
 ## location of the legend 
 [How to put the legend outside the plot](https://stackoverflow.com/questions/4700614/how-to-put-the-legend-outside-the-plot)
 
+## markers for lines formatting 
+`matplotlib.markers` : https://matplotlib.org/stable/api/markers_api.html#module-matplotlib.markers
+
 ## Figure and subplots 
 A image can contain multiple subplots in a grid, the default we work with is 1x1 
 
