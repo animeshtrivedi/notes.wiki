@@ -20,7 +20,8 @@ plt.show()
 ```
 ![image](https://github.com/user-attachments/assets/4b5a54cb-decf-428a-8274-7c1c51b54cc7)
 
-
+## location of the legend 
+[How to put the legend outside the plot](https://stackoverflow.com/questions/4700614/how-to-put-the-legend-outside-the-plot)
 
 ## Figure and subplots 
 A image can contain multiple subplots in a grid, the default we work with is 1x1 
