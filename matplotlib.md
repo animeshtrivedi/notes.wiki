@@ -1,6 +1,8 @@
 # matplotlib 
 
 Follow here: https://matplotlib.org/stable/users/explain/quick_start.html#quick-start 
+Excellent set of examples to read: https://matplotlib.org/stable/gallery/index.html 
+
 
 ## Figure and subplots 
 A image can contain multiple subplots in a grid, the default we work with is 1x1 
