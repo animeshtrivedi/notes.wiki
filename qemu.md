@@ -1,3 +1,9 @@
+## Download and test an `iso` quickly 
+
+```
+qemu-system-x86_64 -enable-kvm -boot d -cdrom ./ubuntu-18.04.6-desktop-amd64.iso -m 4G
+```
+
 ## Setting up a clean ubuntu server quickly 
 
 Download https://ubuntu.com/download/server
