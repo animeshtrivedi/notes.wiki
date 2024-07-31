@@ -1,6 +1,15 @@
 # code 
 [atr] code examples: https://github.com/animeshtrivedi/ebpf-example 
 
+# (july 2024) Examples sessions 
+## Tracking io_uring performance on tmpfs 
+
+dump CPU profiles with fio 
+
+```
+sudo profile-bpfcc -p `pidof -d, fio` -F 99 10 &> fast_stack
+````
+
 # A collection of system tools to benchmark Linux with eBPF 
 
   * https://www.brendangregg.com/ebpf.html
