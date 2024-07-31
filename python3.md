@@ -1,3 +1,13 @@
+### What is `drgn`
+Used in the `/tools/workqueue` scripts from https://www.kernel.org/doc/html/next/core-api/workqueue.html#examining-configuration and https://github.com/iovisor/bcc/blob/master/tools/wqlat_example.txt 
+```
+sudo apt-get install python3-drgn 
+```
+https://drgn.readthedocs.io/en/latest/
+https://github.com/osandov/drgn
+
+drgn was developed at [Meta](https://opensource.fb.com/) for debugging the Linux kernel (as an alternative to the [crash](https://crash-utility.github.io/) utility), but it can also debug userspace programs written in C. C++ support is in progress.
+
 ### dict vs. list 
 See the difference between `{}` and `[]` 
 
