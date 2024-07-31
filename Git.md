@@ -93,12 +93,17 @@ git log --tags --simplify-by-decoration --pretty="format:%ci %d"
 ```
 https://stackoverflow.com/questions/13208734/get-the-time-and-date-of-git-tags/13208830
 
+### Renaming a remote 
+```
+$ git remote rename <old-name> <new-name>
+```
+https://stackoverflow.com/questions/33840617/how-do-i-rename-a-git-remote
+
+
 ### Adding a new remote 
 ```shell
 git remote add my_awesome_new_remote_repo git@git
 ```
-
-
 
 ### merging branches with fast forward 
 
