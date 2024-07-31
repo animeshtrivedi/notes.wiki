@@ -1,3 +1,6 @@
+# Bookmarks 
+  * Readthedocs: https://fio.readthedocs.io/en/latest/fio_doc.html 
+
 ## Representative command 
 ```
 fio --name="iouring" --bs=4K --iodepth=1 --numjobs=1 --cpus_allowed=0 --time_based=1 --ramp_time=5s --runtime=30s --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=100% --norandommap=1 --group_reporting=1 --direct=1 --rw=randread --allow_file_create=0 --filename=/home/animesh.trivedi/mnt/tmpfs/
