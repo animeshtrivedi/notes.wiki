@@ -3,6 +3,41 @@
   * Crash white paper: https://crash-utility.github.io/crash_whitepaper.html  
   * 
 
+## Grub menu entry update 
+[How can I boot with an older kernel version?](https://askubuntu.com/questions/82140/how-can-i-boot-with-an-older-kernel-version)
+[What does GRUB_DEFAULT="1>2" mean?](https://superuser.com/questions/1358080/what-does-grub-default-12-mean)
+
+```
+ubuntu:~$ sudo grub-mkconfig | grep -iE "menuentry 'Ubuntu, with Linux" | awk '{print i++ " : "$1, $2, $3, $4, $5, $6, $7}'
+
+0 : menuentry 'Ubuntu, with Linux 5.4.0-80-generic' --class ubuntu
+1 : menuentry 'Ubuntu, with Linux 5.4.0-80-generic (recovery mode)'
+2 : menuentry 'Ubuntu, with Linux 4.15.0-159-generic' --class ubuntu
+3 : menuentry 'Ubuntu, with Linux 4.15.0-159-generic (recovery mode)'
+4 : menuentry 'Ubuntu, with Linux 4.15.0-45-generic' --class ubuntu
+5 : menuentry 'Ubuntu, with Linux 4.15.0-45-generic (recovery mode)'
+```
+Modify the `GRUB_DEFAULT=0` value as per your need. Currently my server booted with 5.4.0-80-generic
+```
+ubuntu:~# uname -srn
+Linux ubuntu 5.4.0-80-generic
+```
+so i want to boot my system with `4.15.0-45-generic` which is menu entry 4
+
+`modified GRUB_DEFAULT="1>4"` value in `/etc/default/grub` executed below command to regenerate a grub config file with modified GRUB_DEFAULT settings.
+
+Explained "1>4" format [here](https://superuser.com/a/1358087/548097)
+```
+sudo update-grub
+sudo systemctl reboot
+```
+post reboot my ubuntu server booted with old kernel `4.15.0-45-generic`
+```
+ubuntu:~# uname -srn
+Linux ubuntu 4.15.0-45-generic
+```
+
+
 ## VScode 
 
 include path expanded [here](https://stackoverflow.com/questions/58386640/how-to-develop-linux-kernel-module-with-vscode-without-incorrect-error-detection): 
