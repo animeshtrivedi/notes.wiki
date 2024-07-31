@@ -1,3 +1,7 @@
+# Bookmarks 
+  * [Main] perf Examples : https://www.brendangregg.com/perf.html 
+  * [Further talks] https://www.brendangregg.com/linuxperf.html 
+ 
 ## July 30th, 2024 
 
 Mostly works out of the box many things. I have not tested it comprehensively. 
