@@ -1,3 +1,9 @@
+## Representative command 
+```
+fio --name="iouring" --bs=4K --iodepth=1 --numjobs=1 --cpus_allowed=0 --time_based=1 --ramp_time=5s --runtime=30s --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=100% --norandommap=1 --group_reporting=1 --direct=1 --rw=randread --allow_file_create=0 --filename=/home/animesh.trivedi/mnt/tmpfs/
+# --output-format=json   -o ./logs-20240729-17h16m57s/bs_4Ki_qd_1.json 
+```
+
 ## Frequency used fio configurations and setups 
 Fio output explained: https://tobert.github.io/post/2014-04-17-fio-output-explained.html
 
