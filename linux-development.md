@@ -1,3 +1,10 @@
+## Keep track of Linux kernel feature releases 
+https://kernelnewbies.org/LinuxVersions
+
+Notes
+  * Faster asynchronous Direct I/O using io_uring, https://kernelnewbies.org/Linux_6.6#Faster_asynchronous_Direct_I.2FO_using_io_uring 
+  * User xattrs and direct IO https://kernelnewbies.org/Linux_6.6#TMPFS
+
 ## Bookmarks
   * Kernel Concurrency References, https://hackmd.io/@0xff07/linux-concurrency/%2F%400xff07%2FSk-G0xhY6 
   * Crash white paper: https://crash-utility.github.io/crash_whitepaper.html  
