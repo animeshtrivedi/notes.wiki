@@ -1,3 +1,8 @@
+#### Writing a file and terminal output 
+```
+SomeCommand 2>&1 | tee log.txt
+```
+
 #### Preserving `alias` in sudo 
 https://askubuntu.com/questions/22037/aliases-not-available-when-using-sudo
 
