@@ -6,7 +6,7 @@ Mostly works out of the box many things. I have not tested it comprehensively.
   * I can not build a deb package, so I just have to untar the source code which was generated during the build process and make the tool in there. The code is untar in `/usr/src/linux/`
   * Some issues in the make, but mostly ok, see [here](https://github.com/animeshtrivedi/notes/wiki/fedora-systems-development#compiling-tools)
 
-Here is the command sequence: 
+Here is the command sequence [Building Linux Perf tool](https://medium.com/@manas.marwah/building-perf-tool-fc838f084f71): 
 ```
 sudo apt install libzstd1 libdwarf-dev libdw-dev binutils-dev libcap-dev libelf-dev libnuma-dev python3 python3-dev libssl-dev libunwind-dev libdwarf-dev zlib1g-dev liblzma-dev libaio-dev libtraceevent-dev debuginfod libpfm4-dev libslang2-dev systemtap-sdt-dev libperl-dev binutils-dev libbabeltrace-dev libiberty-dev libzstd-dev libpopt-dev libnl-3-dev libcapstone-dev 
 
