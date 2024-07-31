@@ -2,36 +2,18 @@
 ***
 [Fedora-40](https://github.com/animeshtrivedi/notes/wiki/F40-settings)
 
-[Spark-SQL](https://github.com/animeshtrivedi/notes/wiki/Spark-SQL)
+[QEMU](https://github.com/animeshtrivedi/notes/wiki/qemu)
 
-[Hadoop](https://github.com/animeshtrivedi/notes/wiki/Hadoop)
+[Linux-perf](https://github.com/animeshtrivedi/notes/wiki/linux-perf)
 
-[General-Big-Data](https://github.com/animeshtrivedi/notes/wiki/General-Big-Data)
+[Linux-ebpf](https://github.com/animeshtrivedi/notes/wiki/eBPF-profiling)
 
-[Data-formats](https://github.com/animeshtrivedi/notes/wiki/Data-formats)
+[Fio](https://github.com/animeshtrivedi/notes/wiki/fio)
 
 [Git](https://github.com/animeshtrivedi/notes/wiki/Git)
 
-[Systems](https://github.com/animeshtrivedi/notes/wiki/Systems)
+[linux-development](https://github.com/animeshtrivedi/notes/wiki/linux-development)
 
-[Parquet](https://github.com/animeshtrivedi/notes/wiki/Parquet) 
+[Python3](https://github.com/animeshtrivedi/notes/wiki/python3) 
 
-[Arrow](https://github.com/animeshtrivedi/notes/wiki/Arrow) 
-
-[Misc](https://github.com/animeshtrivedi/notes/wiki/Misc) 
-
-[Posts](https://github.com/animeshtrivedi/notes/wiki/posts)
-
-[Crail](https://github.com/animeshtrivedi/notes/wiki/crail)
-
-[Maven](https://github.com/animeshtrivedi/notes/wiki/maven) 
-
-[Scala](https://github.com/animeshtrivedi/notes/wiki/scala) 
-
-[Java](https://github.com/animeshtrivedi/notes/wiki/java)
-
-[Discussions-on-internet](https://github.com/animeshtrivedi/notes/wiki/Discussions-on-internet)
-
-[Bookmarks](https://github.com/animeshtrivedi/notes/wiki/bookmarks)
-
-[blogs](https://github.com/animeshtrivedi/notes/wiki/blogs) 
+[Github](https://github.com/animeshtrivedi?tab=repositories) 
