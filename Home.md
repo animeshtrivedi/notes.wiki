@@ -69,8 +69,6 @@ https://github.com/animeshtrivedi/storage-systems-wiki-reading-list
 
 [[F40-settings]]
 
-[[eBPF]]
-
 [[cnf-dnf]]
 
 [[storage-notes]] 
