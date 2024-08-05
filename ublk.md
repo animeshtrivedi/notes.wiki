@@ -1,3 +1,26 @@
+## FIXME: non-privileged access to the device 
+
+I copied the `./utils/ublk_dev.rules` to `/etc/udev/rules.d/` folder and then updated (the path to my home `sbin`) 
+```
+$ cat /etc/udev/rules.d/ublk_dev.rules 
+# SPDX-License-Identifier: MIT or GPL-2.0-only
+# Udev rules for ublk devices.
+
+KERNEL=="ublk-control", MODE="0666", OPTIONS+="static_node=ublk-control"
+ACTION=="add",KERNEL=="ublk[bc]*",RUN+="/home/atr/local/sbin/ublk_chown.sh %k 'add' '%M' '%m'"
+ACTION=="remove",KERNEL=="ublk[bc]*",RUN+="/home/atr/local/sbin/ublk_chown.sh %k 'remove' '%M' '%m'"
+```
+With that I have this error: `sudo journalctl -f`
+```
+Aug 05 11:25:26 u24clean ublksrvd-0[13060]: tid 13066: ublk dev 0 queue 5 started
+Aug 05 11:25:26 u24clean sudo[13042]: pam_unix(sudo:session): session closed for user root
+Aug 05 11:25:26 u24clean (udev-worker)[13075]: ublkb0: Process '/usr/bin/unshare -m /usr/bin/snap auto-import --mount=/dev/ublkb0' failed with exit code 1.
+```
+
+Access without sudo does not work 
+
+
+
 ## What are the different configuration options? And what is the life cycle of an I/O request? 
 
 
