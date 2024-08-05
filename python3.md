@@ -1,3 +1,8 @@
+### What does `__name__ == "__main__"` do? 
+Special direct invocation guard 
+
+[What does if __name__ == "__main__": do?](https://stackoverflow.com/questions/419163/what-does-if-name-main-do)
+
 ### Good explanation of `subprocess` interface of python 
 https://stackoverflow.com/questions/4256107/running-bash-commands-in-python
 ```Python 
