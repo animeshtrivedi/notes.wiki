@@ -20,6 +20,21 @@ ublk -v [--version]
 ublk -h [--help]
 ```
 ## FIXME: non-privileged access to the device 
+```
+atr@u24clean:~/src/ublksrv$ sudo ./ublk add  -t null -q 16 -d 512 --unprivileged
+dev id 0: nr_hw_queues 8 queue_depth 512 block size 512 dev_capacity 524288000
+	max rq size 524288 daemon pid 13473 flags 0x42 state LIVE
+	ublkc: 237:0 ublkb: 259:1 owner: 0:0
+	queue 0: tid 13474 affinity(0 )
+	queue 1: tid 13475 affinity(1 )
+	queue 2: tid 13476 affinity(2 )
+	queue 3: tid 13477 affinity(3 )
+	queue 4: tid 13478 affinity(4 )
+	queue 5: tid 13479 affinity(5 )
+	queue 6: tid 13480 affinity(6 )
+	queue 7: tid 13481 affinity(7 )
+	target {"dev_size":268435456000,"name":"null","type":0}
+```
 
 I copied the `./utils/ublk_dev.rules` to `/etc/udev/rules.d/` folder and then updated (the path to my home `sbin`) 
 ```
