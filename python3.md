@@ -1,3 +1,29 @@
+### Good explanation of `subprocess` interface of python 
+https://stackoverflow.com/questions/4256107/running-bash-commands-in-python
+```Python 
+cmd = '''while read -r x;
+   do ping -c 3 "$x" | grep 'min/avg/max'
+   done <hosts.txt'''
+
+# Trivial but horrible
+results = subprocess.run(
+    cmd, shell=True, universal_newlines=True, check=True)
+print(results.stdout)
+
+# Reimplement with shell=False
+with open('hosts.txt') as hosts:
+    for host in hosts:
+        host = host.rstrip('\n')  # drop newline
+        ping = subprocess.run(
+             ['ping', '-c', '3', host],
+             text=True,
+             stdout=subprocess.PIPE,
+             check=True)
+        for line in ping.stdout.split('\n'):
+             if 'min/avg/max' in line:
+                 print('{}: {}'.format(host, line))
+```
+ 
 ### What is `drgn`
 Used in the `/tools/workqueue` scripts from https://www.kernel.org/doc/html/next/core-api/workqueue.html#examining-configuration and https://github.com/iovisor/bcc/blob/master/tools/wqlat_example.txt 
 ```
