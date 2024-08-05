@@ -3,7 +3,8 @@
 ## Installing `liburing` from source 
 
 ```
-git@github.com:axboe/liburing.git
+git clone https://github.com/axboe/liburing.git 
+# git@github.com:axboe/liburing.git
 cd liburing 
 ./configure --prefix=/home/atr/local/
 make -j 
