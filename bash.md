@@ -1,6 +1,13 @@
-#### Writing a file and terminal output 
+#### Writing/Piping a file and terminal output 
 ```
+# all output and show it 
 SomeCommand 2>&1 | tee log.txt
+
+#all to a file 
+SomeCommand &>./log.txt 
+
+#discard stderr 
+SomeCommand 2>/dev/null
 ```
 
 #### Preserving `alias` in sudo 
