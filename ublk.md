@@ -1,3 +1,24 @@
+# `ublk` command 
+```
+atr@u24clean:~$ ublk
+ublk add -t {null|loop|qcow2|nbd}
+	-n DEV_ID -q NR_HW_QUEUES -d QUEUE_DEPTH
+	-u URING_COMP -g NEED_GET_DATA -r USER_RECOVERY
+	-i USER_RECOVERY_REISSUE --debug_mask=0x{DBG_MASK}
+	--unprivileged
+
+	target specific command line:
+           loop: -f backing_file [--buffered_io]
+           	default is direct IO to backing file
+           qcow2: -f backing_file
+           nbd: --host=$HOST [--port=$PORT] | --unix=$UNIX_PATH
+ublk del -n DEV_ID [-a | --all]
+ublk list [-n DEV_ID]
+ublk recover [-n DEV_ID]
+ublk features
+ublk -v [--version]
+ublk -h [--help]
+```
 ## FIXME: non-privileged access to the device 
 
 I copied the `./utils/ublk_dev.rules` to `/etc/udev/rules.d/` folder and then updated (the path to my home `sbin`) 
