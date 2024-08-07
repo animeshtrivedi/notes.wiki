@@ -7,7 +7,7 @@
 
 ***
 
-# (july 2024) Examples sessions 
+# [July 2024] Examples sessions refresher 
 ## Tracking io_uring performance on tmpfs 
 
 dump CPU profiles with fio 
