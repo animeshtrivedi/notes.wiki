@@ -1,5 +1,11 @@
-# code 
-[atr] code examples: https://github.com/animeshtrivedi/ebpf-example 
+# code and bookmarks 
+  * [atr] code examples: https://github.com/animeshtrivedi/ebpf-example 
+  * https://github.com/iovisor/bcc/tree/master/examples
+  * https://www.brendangregg.com/ebpf.html
+  * Perf with eBPF, https://www.brendangregg.com/perf.html#eBPF 
+  * BCC events reference guide: https://github.com/iovisor/bcc/blob/master/docs/reference_guide.md 
+
+***
 
 # (july 2024) Examples sessions 
 ## Tracking io_uring performance on tmpfs 
@@ -9,15 +15,48 @@ dump CPU profiles with fio
 ```
 sudo profile-bpfcc -p `pidof -d, fio` -F 99 10 &> fast_stack
 ````
+## How to get a CPU off time histograms and stacks  
+Histogram: 
+```
+atr@u24clean:~/tmp$ sudo cpudist-bpfcc -O -p 6271 10 1 2>/dev/null
+Tracing off-CPU time... Hit Ctrl-C to end.
+
+     usecs               : count     distribution
+         0 -> 1          : 100      |                                        |
+         2 -> 3          : 112      |                                        |
+         4 -> 7          : 20752    |                                        |
+         8 -> 15         : 1342784  |****************************************|
+        16 -> 31         : 12664    |                                        |
+        32 -> 63         : 454      |                                        |
+        64 -> 127        : 143      |                                        |
+       128 -> 255        : 83       |                                        |
+       256 -> 511        : 3        |                                        |
+       512 -> 1023       : 1        |                                        |
+atr@u24clean:~/tmp$ sudo cpudist-bpfcc -O -p 6290 10 1 2>/dev/null
+Tracing off-CPU time... Hit Ctrl-C to end.
+
+     usecs               : count     distribution
+         0 -> 1          : 1298518  |****************                        |
+         2 -> 3          : 3098098  |****************************************|
+         4 -> 7          : 34802    |                                        |
+         8 -> 15         : 7021     |                                        |
+        16 -> 31         : 564      |                                        |
+        32 -> 63         : 36       |                                        |
+        64 -> 127        : 8        |                                        |
+       128 -> 255        : 6        |                                        |
+       256 -> 511        : 11       |                                        |
+       512 -> 1023       : 1        |                                        |
+```
+
+## Workqueue dump 
+```
+/usr/src/linux-6.9.0-atr-2024-07-05/tools/workqueue$ ./wq_dump.py 
+```
+
+***
 
 # A collection of system tools to benchmark Linux with eBPF 
-
-  * https://www.brendangregg.com/ebpf.html
-  * Perf with eBPF, https://www.brendangregg.com/perf.html#eBPF 
-  * BCC events reference guide: https://github.com/iovisor/bcc/blob/master/docs/reference_guide.md 
-
-Some issues 
-  * It seems like when `perf` is compiled from source it does not include eBPF tracepoint events.![https://www.brendangregg.com/eBPF/linux_ebpf_support.png](https://www.brendangregg.com/eBPF/linux_ebpf_support.png) 
+It seems like when `perf` is compiled from source it does not include eBPF tracepoint events.![https://www.brendangregg.com/eBPF/linux_ebpf_support.png](https://www.brendangregg.com/eBPF/linux_ebpf_support.png) 
 
 ### Showing all supported tracepoint events 
 on node2, `5.17.59`. Also `sudo` gives a different list than the normal user. 
