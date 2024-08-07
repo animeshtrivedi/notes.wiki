@@ -47,6 +47,12 @@ Tracing off-CPU time... Hit Ctrl-C to end.
        256 -> 511        : 11       |                                        |
        512 -> 1023       : 1        |                                        |
 ```
+## CPU stack histograms 
+here is an example of fio process. `-d,` uses ',' as delimiter of `pidof` output.
+
+```
+sudo profile-bpfcc -p `pidof -d, fio` -F 99 10 &> fast_stack
+```
 
 ## Workqueue dump 
 ```
