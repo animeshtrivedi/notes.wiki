@@ -1,3 +1,13 @@
+#### Typos in the commands 
+```
+(.venv) animesh.trivedi@flex19:~/src/python-fio-automation$ sudo /home/animesh.trivedi/src/ubdsrv/ublk add -t loop –f /dev/nullb0 -q 16 d 512
+start dev 0 daemon failed, ret -1
+(.venv) animesh.trivedi@flex19:~/src/python-fio-automation$ sudo /home/animesh.trivedi/src/ubdsrv/ublk add -t loop -f /dev/nullb0 -q 16 d 512
+dev id 0: nr_hw_queues 16 queue_depth 128 block size 512 dev_capacity 67108864
+```
+
+https://www.babelstone.co.uk/Unicode/whatisit.html
+
 #### Writing/Piping a file and terminal output 
 ```
 # all output and show it 
