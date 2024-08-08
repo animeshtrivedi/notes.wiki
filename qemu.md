@@ -1,5 +1,5 @@
 ## How to resize the LVM partition on a default Ubuntu installation 
-https://packetpushers.net/blog/ubuntu-extend-your-default-lvm-space/
+[How to Extend the Default Ubuntu LVM Partition](https://packetpushers.net/blog/ubuntu-extend-your-default-lvm-space/)
 
 ```
 atr@u24clean:~$ sudo vgdisplay 
