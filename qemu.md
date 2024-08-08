@@ -1,3 +1,114 @@
+## How to resize the LVM partition on a default Ubuntu installation 
+https://packetpushers.net/blog/ubuntu-extend-your-default-lvm-space/
+
+```
+atr@u24clean:~$ sudo vgdisplay 
+  --- Volume group ---
+  VG Name               ubuntu-vg
+  System ID             
+  Format                lvm2
+  Metadata Areas        1
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                1
+  Act PV                1
+  VG Size               <48.00 GiB
+  PE Size               4.00 MiB
+  Total PE              12287
+  Alloc PE / Size       6143 / <24.00 GiB
+  Free  PE / Size       6144 / 24.00 GiB
+  VG UUID               me8Qjt-riXz-ssyj-KYDf-9ZWf-kwZL-32q2Dt
+   
+atr@u24clean:~$ sudo lvdisplay
+  --- Logical volume ---
+  LV Path                /dev/ubuntu-vg/ubuntu-lv
+  LV Name                ubuntu-lv
+  VG Name                ubuntu-vg
+  LV UUID                mcaiHX-TQcI-1Le8-sQrE-M8mt-UPzO-RybFte
+  LV Write Access        read/write
+  LV Creation host, time ubuntu-server, 2024-07-04 12:43:10 +0200
+  LV Status              available
+  # open                 1
+  LV Size                <24.00 GiB
+  Current LE             6143
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     256
+  Block device           253:0
+   
+atr@u24clean:~$ sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
+  Size of logical volume ubuntu-vg/ubuntu-lv changed from <24.00 GiB (6143 extents) to <48.00 GiB (12287 extents).
+  Logical volume ubuntu-vg/ubuntu-lv successfully resized.
+atr@u24clean:~$ sudo lvdisplay
+  --- Logical volume ---
+  LV Path                /dev/ubuntu-vg/ubuntu-lv
+  LV Name                ubuntu-lv
+  VG Name                ubuntu-vg
+  LV UUID                mcaiHX-TQcI-1Le8-sQrE-M8mt-UPzO-RybFte
+  LV Write Access        read/write
+  LV Creation host, time ubuntu-server, 2024-07-04 12:43:10 +0200
+  LV Status              available
+  # open                 1
+  LV Size                <48.00 GiB
+  Current LE             12287
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     256
+  Block device           253:0
+   
+atr@u24clean:~$ sudo vgdisplay  
+  --- Volume group ---
+  VG Name               ubuntu-vg
+  System ID             
+  Format                lvm2
+  Metadata Areas        1
+  Metadata Sequence No  3
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                1
+  Act PV                1
+  VG Size               <48.00 GiB
+  PE Size               4.00 MiB
+  Total PE              12287
+  Alloc PE / Size       12287 / <48.00 GiB
+  Free  PE / Size       0 / 0   
+  VG UUID               me8Qjt-riXz-ssyj-KYDf-9ZWf-kwZL-32q2Dt
+   
+atr@u24clean:~$ df -h
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              743M  932K  742M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv   24G   23G   53M 100% /
+tmpfs                              3.7G     0  3.7G   0% /dev/shm
+tmpfs                              5.0M     0  5.0M   0% /run/lock
+/dev/sda2                          2.0G  186M  1.7G  11% /boot
+tmpfs                              743M   16K  743M   1% /run/user/1000
+atr@u24clean:~$ sudo resize2fs /dev/mapper/ubuntu--vg-ubuntu--lv
+resize2fs 1.47.0 (5-Feb-2023)
+Filesystem at /dev/mapper/ubuntu--vg-ubuntu--lv is mounted on /; on-line resizing required
+old_desc_blocks = 3, new_desc_blocks = 6
+The filesystem on /dev/mapper/ubuntu--vg-ubuntu--lv is now 12581888 (4k) blocks long.
+
+atr@u24clean:~$ df -h
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              743M  932K  742M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv   48G   23G   23G  50% /
+tmpfs                              3.7G     0  3.7G   0% /dev/shm
+tmpfs                              5.0M     0  5.0M   0% /run/lock
+/dev/sda2                          2.0G  186M  1.7G  11% /boot
+tmpfs                              743M   16K  743M   1% /run/user/1000
+atr@u24clean:~$ 
+```
 ## Download and test an `iso` quickly 
 
 ```
