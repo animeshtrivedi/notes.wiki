@@ -1,7 +1,24 @@
 ## Keep track of Linux kernel feature releases 
 https://kernelnewbies.org/LinuxVersions
+#### Notes on updates (v6.6)  
+  * Faster asynchronous Direct I/O using io_uring, https://kernelnewbies.org/Linux_6.6#Faster_asynchronous_Direct_I.2FO_using_io_uring 
+    * There are two optimizations that have an effect on the performance:
+      * [Reduce lock contention](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=de36a15f9a3842be24ca220060b77925f2f5435b)
+      * [work wakeup optimization](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=22f7fb80e6d91980785d235dc939695d3a271c3b)
+    * There are also some cache optimizations that might affect the performance:
+      * [null check](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=59fbc409e71649f558fb4578cdbfac67acb824dc)
+      * [reduce cache lines used for SQ/CQ](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=e5598d6ae62626d261b046a2f19347c38681ff51)
+      * [Remove SQ indirection](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=2af89abda7d9c2aeb573677e2c498ddb09f8058a)
+      * [move multishot cqe cache in ctx](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=0aa7aa5f766933d4f91b22d9658cd688e1f15dab)
 
-#### Enable/disable power and energy features in the kernel 
+  * User xattrs and direct IO https://kernelnewbies.org/Linux_6.6#TMPFS
+
+## Bookmarks
+  * Kernel Concurrency References, https://hackmd.io/@0xff07/linux-concurrency/%2F%400xff07%2FSk-G0xhY6 
+  * Crash white paper: https://crash-utility.github.io/crash_whitepaper.html  
+  * 
+
+## Enable/disable power and energy features in the kernel 
   * Excellent write up with experiments: https://wiki.linuxfoundation.org/realtime/documentation/howto/applications/cpuidle 
   * https://docs.kernel.org/admin-guide/pm/cpuidle.html
 
@@ -45,23 +62,6 @@ sudo modprobe -v amd_pstate
 /sys/devices/system/cpu/cpu0/cpuidle/
 ```
 
-#### Notes on updates (v6.6)  
-  * Faster asynchronous Direct I/O using io_uring, https://kernelnewbies.org/Linux_6.6#Faster_asynchronous_Direct_I.2FO_using_io_uring 
-    * There are two optimizations that have an effect on the performance:
-      * [Reduce lock contention](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=de36a15f9a3842be24ca220060b77925f2f5435b)
-      * [work wakeup optimization](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=22f7fb80e6d91980785d235dc939695d3a271c3b)
-    * There are also some cache optimizations that might affect the performance:
-      * [null check](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=59fbc409e71649f558fb4578cdbfac67acb824dc)
-      * [reduce cache lines used for SQ/CQ](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=e5598d6ae62626d261b046a2f19347c38681ff51)
-      * [Remove SQ indirection](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=2af89abda7d9c2aeb573677e2c498ddb09f8058a)
-      * [move multishot cqe cache in ctx](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=0aa7aa5f766933d4f91b22d9658cd688e1f15dab)
-
-  * User xattrs and direct IO https://kernelnewbies.org/Linux_6.6#TMPFS
-
-## Bookmarks
-  * Kernel Concurrency References, https://hackmd.io/@0xff07/linux-concurrency/%2F%400xff07%2FSk-G0xhY6 
-  * Crash white paper: https://crash-utility.github.io/crash_whitepaper.html  
-  * 
 
 ## Grub menu entry update 
 [How can I boot with an older kernel version?](https://askubuntu.com/questions/82140/how-can-i-boot-with-an-older-kernel-version)
