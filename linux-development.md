@@ -2,7 +2,10 @@
 https://kernelnewbies.org/LinuxVersions
 
 #### Enable/disable power and energy features in the kernel 
-https://docs.kernel.org/admin-guide/pm/cpuidle.html
+  * Excellent write up with experiments: https://wiki.linuxfoundation.org/realtime/documentation/howto/applications/cpuidle 
+  * https://docs.kernel.org/admin-guide/pm/cpuidle.html
+
+
  > There are four CPUIdle governors available, menu, [TEO](https://docs.kernel.org/admin-guide/pm/cpuidle.html#teo-gov), ladder and haltpoll. Which of them is used by default depends on the configuration of the kernel and in particular on whether or not the scheduler tick can be [stopped by the idle loop](https://docs.kernel.org/admin-guide/pm/cpuidle.html#idle-cpus-and-tick). Available governors can be read from the available_governors, and the governor can be changed at runtime. The name of the CPUIdle governor currently used by the kernel can be read from the current_governor_ro or current_governor file under /sys/devices/system/cpu/cpuidle/ in sysfs. Which CPUIdle driver is used, on the other hand, usually depends on the platform the kernel is running on, but there are platforms with more than one matching driver. For example, there are two drivers that can work with the majority of Intel platforms, intel_idle and acpi_idle, one with hardcoded idle states information and the other able to read that information from the system’s ACPI tables, respectively. Still, even in those cases, the driver chosen at the system initialization time cannot be replaced later, so the decision on which one of them to use has to be made early (on Intel platforms the acpi_idle driver will be used if intel_idle is disabled for some reason or if it does not recognize the processor). The name of the CPUIdle driver currently used by the kernel can be read from the current_driver file under /sys/devices/system/cpu/cpuidle/ in sysfs.
 
 tickless vs ticked system with idle state management 
