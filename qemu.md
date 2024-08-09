@@ -11,10 +11,8 @@ cd build
 sudo apt-get install ninja-build libglib2.0-dev libaio-dev meson libpixman-1-dev 
 ```
 patch the `meson.build` file: https://github.com/animeshtrivedi/notes/wiki/qemu#compiling-qemu-oct-2023 and install libslirp 4.7 version 
-```
- ../configure --target-list=x86_64-softmmu --enable-kvm --enable-linux-aio --enable-trace-backends=log --disable-werror --disable-gtk --prefix=/home/$USER/local/ --enable-slirp --enable-docs --enable-vnc --enable-linux-io-uring
+  > ../configure --target-list=x86_64-softmmu --enable-kvm --enable-linux-aio --enable-trace-backends=log --disable-werror --disable-gtk --prefix=/home/$USER/local/ --enable-slirp --enable-docs --enable-vnc --enable-linux-io-uring
 
-```
 
 
 ## How to resize the LVM partition on a default Ubuntu installation 
