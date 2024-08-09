@@ -14,6 +14,8 @@ patch the `meson.build` file: https://github.com/animeshtrivedi/notes/wiki/qemu#
   > ../configure --target-list=x86_64-softmmu --enable-kvm --enable-linux-aio --enable-trace-backends=log --disable-werror --disable-gtk --prefix=/home/$USER/local/ --enable-slirp --enable-docs --enable-vnc --enable-linux-io-uring
 
 Running command: 
+  > qemu-img create -f qcow2 nvmessd-1G.qcow2 1G
+
   > sudo env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" /home/animesh.trivedi/local/bin//qemu-system-x86_64 #-name dev -m 8G --enable-kvm -cpu host -smp 8 -hda ./ubuntu-2404.qcow2 -net user,hostfwd=tcp::7777-:22 -net nic -drive file=./nvmessd-1G.qcow2,id=nvme-device,format=raw,if=none -device nvme,drive=nvme-device,serial=nvme-dev,physical_block_size=4096,logical_block_size=4096
 
 
