@@ -1,3 +1,11 @@
+# Compiling from source 
+On Fedora: https://github.com/animeshtrivedi/notes/wiki/fedora-systems-development#kernelqemu-compilation-on-fedroa
+
+on Ubuntu: To-be-filled: 
+```
+```
+
+
 ## How to resize the LVM partition on a default Ubuntu installation 
 [How to Extend the Default Ubuntu LVM Partition](https://packetpushers.net/blog/ubuntu-extend-your-default-lvm-space/)
 
