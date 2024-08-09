@@ -1,6 +1,32 @@
 ## Keep track of Linux kernel feature releases 
 https://kernelnewbies.org/LinuxVersions
 
+#### Enable/disable power and energy features in the kernel 
+https://docs.kernel.org/admin-guide/pm/cpuidle.html
+ > There are four CPUIdle governors available, menu, [TEO](https://docs.kernel.org/admin-guide/pm/cpuidle.html#teo-gov), ladder and haltpoll. Which of them is used by default depends on the configuration of the kernel and in particular on whether or not the scheduler tick can be [stopped by the idle loop](https://docs.kernel.org/admin-guide/pm/cpuidle.html#idle-cpus-and-tick). Available governors can be read from the available_governors, and the governor can be changed at runtime. The name of the CPUIdle governor currently used by the kernel can be read from the current_governor_ro or current_governor file under /sys/devices/system/cpu/cpuidle/ in sysfs. Which CPUIdle driver is used, on the other hand, usually depends on the platform the kernel is running on, but there are platforms with more than one matching driver. For example, there are two drivers that can work with the majority of Intel platforms, intel_idle and acpi_idle, one with hardcoded idle states information and the other able to read that information from the system’s ACPI tables, respectively. Still, even in those cases, the driver chosen at the system initialization time cannot be replaced later, so the decision on which one of them to use has to be made early (on Intel platforms the acpi_idle driver will be used if intel_idle is disabled for some reason or if it does not recognize the processor). The name of the CPUIdle driver currently used by the kernel can be read from the current_driver file under /sys/devices/system/cpu/cpuidle/ in sysfs.
+
+tickless vs ticked system with idle state management 
+
+ > The kernel can be configured to disable stopping the scheduler tick in the idle loop altogether. That can be done through the build-time configuration of it (by unsetting the CONFIG_NO_HZ_IDLE configuration option) or by passing nohz=off to it in the command line. In both cases, as the stopping of the scheduler tick is disabled, the governor’s decisions regarding it are simply ignored by the idle loop code and the tick is never stopped.
+
+ > If the given system is tickless, it will use the menu governor by default and if it is not tickless, the default CPUIdle governor on it will be ladder.
+
+```
+flex19:~$ sudo cat /sys/devices/system/cpu/cpuidle/current_governor
+menu
+flex19:~$ sudo cat /sys/devices/system/cpu/cpuidle/current_governor_ro 
+menu
+flex19:~$ sudo ls  /sys/devices/system/cpu/cpuidle/
+available_governors  current_driver  current_governor  current_governor_ro
+flex19:~$ sudo cat /sys/devices/system/cpu/cpuidle/available_governors 
+ladder menu teo 
+flex19:~$ sudo cat /sys/devices/system/cpu/cpuidle/current_driver 
+acpi_idle
+animesh.trivedi@flex19:~$ cat /boot/config-`uname -r` | grep CONFIG_NO_HZ_IDLE 
+CONFIG_NO_HZ_IDLE=y
+```
+
+
 #### Notes on updates (v6.6)  
   * Faster asynchronous Direct I/O using io_uring, https://kernelnewbies.org/Linux_6.6#Faster_asynchronous_Direct_I.2FO_using_io_uring 
     * There are two optimizations that have an effect on the performance:
