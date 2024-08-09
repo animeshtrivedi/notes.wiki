@@ -1,5 +1,33 @@
 ## Finding systems information 
 
+#### Who is using a particular device or details: 
+```
+$ lsblk -f 
+
+NAME        FSTYPE            FSVER LABEL    UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+loop0       squashfs          4.0                                                       0   100% /snap/snapd/21759
+nullb0                                                                                           
+nvme4n1     linux_raid_member 1.2   XXX:1 f458521f-60b4-e9e2-6385-a4de38e7b1f2                
+└─md1       xfs                              74ffc5cc-b273-4084-b2c2-8eba2373bb5f                
+nvme2n1     linux_raid_member 1.2   XXX:1 f458521f-60b4-e9e2-6385-a4de38e7b1f2                
+└─md1       xfs                              74ffc5cc-b273-4084-b2c2-8eba2373bb5f                
+nvme5n1     linux_raid_member 1.2   XXX:1 f458521f-60b4-e9e2-6385-a4de38e7b1f2                
+└─md1       xfs                              74ffc5cc-b273-4084-b2c2-8eba2373bb5f                
+nvme3n1     linux_raid_member 1.2   XXX:1 f458521f-60b4-e9e2-6385-a4de38e7b1f2                
+└─md1       xfs                              74ffc5cc-b273-4084-b2c2-8eba2373bb5f                
+nvme0n1                                                                                          
+├─nvme0n1p1 vfat              FAT32 efi      845D-9488                             504.9M     1% /boot/efi
+└─nvme0n1p2 ext4              1.0   root     5560dbe9-b75a-442c-8d67-ce3bdde75b63  792.3G     5% /
+nvme1n1     ceph_bluestore                                                                       
+├─nvme1n1p2                                                                                      
+└─nvme1n1p3                                                                                      
+ublkb0                                                                                           
+```
+or then 
+```
+lsof /dev/nvme1n1
+```
+
 #### Which system type I have 
 ```
 dmidecode | grep -A3 '^System Information' 
