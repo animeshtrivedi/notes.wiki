@@ -21,7 +21,7 @@ lscpu
 ```
 sudo dmidecode --type 9
 ```
-Types: 
+`dmidecode` Types: 
 ```
           0   BIOS
           1   System
