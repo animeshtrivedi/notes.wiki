@@ -26,6 +26,16 @@ animesh.trivedi@flex19:~$ cat /boot/config-`uname -r` | grep CONFIG_NO_HZ_IDLE
 CONFIG_NO_HZ_IDLE=y
 ```
 
+Kernel/AMD modules: 
+```
+amd-uncore 
+amd-pstate 
+amd_freq_sensitivity
+# 
+sudo modprobe -v amd_pstate
+# Does not do anything? 
+```
+
 
 #### Notes on updates (v6.6)  
   * Faster asynchronous Direct I/O using io_uring, https://kernelnewbies.org/Linux_6.6#Faster_asynchronous_Direct_I.2FO_using_io_uring 
