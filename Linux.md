@@ -1,3 +1,43 @@
+## Finding systems information 
+
+#### Which system type I have 
+```
+dmidecode | grep -A3 '^System Information' 
+```
+#### What kind of RAM I have 
+```
+sudo lshw -short -C memory
+# or 
+sudo dmidecode | grep DDR
+# or 
+sudo lshw | grep DDR
+```
+#### What kind of CPU I have 
+```
+lscpu 
+```
+
+### What kind of PCIe slots have 
+```
+sudo dmidecode --type 9
+```
+Types: 
+```
+          0   BIOS
+          1   System
+          2   Baseboard
+          3   Chassis
+          4   Processor
+          5   Memory Controller
+          6   Memory Module
+          7   Cache
+          8   Port Connector
+          9   System Slots
+         10   On Board Devices
+         11   OEM Strings
+         12   System Configuration Options
+```
+
 ## Upgrading Ubuntu distribution 
 https://linuxiac.com/how-to-upgrade-ubuntu-server-to-22-04-from-20-04/
 
