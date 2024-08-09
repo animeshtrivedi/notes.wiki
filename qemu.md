@@ -3,6 +3,17 @@ On Fedora: https://github.com/animeshtrivedi/notes/wiki/fedora-systems-developme
 
 on Ubuntu: To-be-filled: 
 ```
+git clone https://github.com/qemu/qemu.git
+cd qemu 
+git checkout v9.0.2
+mkidr build 
+cd build 
+sudo apt-get install ninja-build libglib2.0-dev libaio-dev meson libpixman-1-dev 
+```
+patch the `meson.build` file: https://github.com/animeshtrivedi/notes/wiki/qemu#compiling-qemu-oct-2023 and install libslirp 4.7 version 
+```
+ ../configure --target-list=x86_64-softmmu --enable-kvm --enable-linux-aio --enable-trace-backends=log --disable-werror --disable-gtk --prefix=/home/$USER/local/ --enable-slirp --enable-docs --enable-vnc --enable-linux-io-uring
+
 ```
 
 
@@ -207,8 +218,13 @@ index 925a7a15f05..bc6c4cc39eb 100644
 ```
 
 
-Install libslirp 4.7 by hand
+Install libslirp 4.7 by hand because this specific version is asked: 
+
 ```
+animesh.trivedi@flex19:~$ sudo /home/animesh.trivedi/local/bin//qemu-system-x86_64
+/home/animesh.trivedi/local/bin//qemu-system-x86_64: /lib/x86_64-linux-gnu/libslirp.so.0: version `SLIRP_4.7' not found (required by /home/animesh.trivedi/local/bin//qemu-system-x86_64)
+
+## 
 git clone https://gitlab.freedesktop.org/slirp/libslirp/-/tree/v4.7.0?ref_type=tags
 meson build
 ninja -C build install
