@@ -221,10 +221,12 @@ Install libslirp 4.7 by hand because this specific version is asked:
 ```
 animesh.trivedi@flex19:~$ sudo /home/animesh.trivedi/local/bin//qemu-system-x86_64
 /home/animesh.trivedi/local/bin//qemu-system-x86_64: /lib/x86_64-linux-gnu/libslirp.so.0: version `SLIRP_4.7' not found (required by /home/animesh.trivedi/local/bin//qemu-system-x86_64)
-
-## 
-git clone https://gitlab.freedesktop.org/slirp/libslirp/-/tree/v4.7.0?ref_type=tags
-meson build
+```
+```
+git clone https://gitlab.freedesktop.org/slirp/libslirp/
+cd libslirp 
+git checkout v4.7.0 
+meson build --prefix=/home/$USER/local/
 ninja -C build install
 ```
 
