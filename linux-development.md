@@ -36,6 +36,11 @@ sudo modprobe -v amd_pstate
 # Does not do anything? 
 ```
 
+#### Different states and details 
+  > For each CPU in the system, there is a /sys/devices/system/cpu/cpu<N>/cpuidle/ directory in sysfs, where the number <N> is assigned to the given CPU at the initialization time. That directory contains a set of subdirectories called state0, state1 and so on, up to the number of idle state objects defined for the given CPU minus one. Each of these directories corresponds to one idle state object and the larger the number in its name, the deeper the (effective) idle state represented by it.
+```
+/sys/devices/system/cpu/cpu0/cpuidle/
+```
 
 #### Notes on updates (v6.6)  
   * Faster asynchronous Direct I/O using io_uring, https://kernelnewbies.org/Linux_6.6#Faster_asynchronous_Direct_I.2FO_using_io_uring 
