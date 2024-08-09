@@ -333,11 +333,19 @@ See here: https://github.com/animeshtrivedi/qemu-xzns/blob/xzns-qemu-6.0.0/atr-n
 
 Arch wiki QEMU: https://wiki.archlinux.org/title/QEMU 
 
-#### VNC tunnel example 
+## Setup ssh tunnel to forward the VNC traffic 
+In this example, I have VM running on node3 for which I can do an ssh access. 
+
 ```shell
 ssh -L 127.0.0.1:6000:127.0.0.1:5900 atr@node3
 ```
-This makes the traffic on node3 127.0.0.1:5900 to be available on my local machine on 6000, via node3 
+What is happening: The "127.0.0.1:5900" (private network) traffic will be looped from `node3` (from which I have access to this private network), on my local desktop machine at "127.0.0.1:6000" port. Then open Reminna and connect to the VNC traffic at the local port 6000 
+
+Example: 
+  > Let’s say you have a MySQL database server running on machine db001.host (Eqv of 127.0.0.1:5900) on an internal (private) network, on port 3306, which is accessible from the machine pub001.host (my node3), and you want to connect using your local machine MySQL client (my desktop) to the database server. To do so, you can forward the connection using the following command:
+```
+ssh -L 3336:db001.host:3306 user@pub001.host
+```
 
 See this: https://linuxize.com/post/how-to-setup-ssh-tunneling/ 
 
