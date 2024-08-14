@@ -24,6 +24,7 @@ https://kernelnewbies.org/LinuxVersions
   * Excellent write up with experiments: https://wiki.linuxfoundation.org/realtime/documentation/howto/applications/cpuidle 
   * https://docs.kernel.org/admin-guide/pm/cpuidle.html
   * https://vstinner.github.io/intel-cpus.html 
+  * https://wiki.archlinux.org/title/CPU_frequency_scaling 
 
 
 **AMD**: `amd_pstate=disable amd_prefcore=disable cpuidle.off=1 cpufreq.off=1 processor.max_cstate=0  idle=halt`
