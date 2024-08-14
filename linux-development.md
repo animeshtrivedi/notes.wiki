@@ -111,6 +111,8 @@ Linux ubuntu 4.15.0-45-generic
 
 ## VScode 
 
+VScode has the following in the include path that needs to be expanded in order to compile the kernel source module. 
+
 include path expanded [here](https://stackoverflow.com/questions/58386640/how-to-develop-linux-kernel-module-with-vscode-without-incorrect-error-detection): 
 ```
 ${workspaceFolder}/**
