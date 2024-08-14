@@ -2,6 +2,11 @@
 
 [[fedora-systems-development]]
 
+## EVDI is broken right now on my laptop with secure boot 
+https://github.com/DisplayLink/evdi/issues/369
+
+Solution: disable secure boot. 
+
 ## Checking error messages 
 ```
 journalctl -b -p 3
