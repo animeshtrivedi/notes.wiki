@@ -107,9 +107,26 @@ post reboot my ubuntu server booted with old kernel `4.15.0-45-generic`
 ubuntu:~# uname -srn
 Linux ubuntu 4.15.0-45-generic
 ```
+## tmpfs and null block device options
+```
+sudo mount -t tmpfs -o size=32G,noswap,uid=$USER,mpol=prefer:0 animesh.trivedi ~/mnt/tmpfs/
+```
+https://docs.kernel.org/block/null_blk.html
 
+```
+sudo modprobe null_blk queue_mode=2 home_node=0 gb=32 bs=4096 nr_devices=1 irqmode=1 hw_queue_depth=8 use_per_node_hctx=1 memory_backed=1 cache_size=0 mbps=0 no_sched=1 blocking=0 
+```
 
-## VScode 
+* 2 = multi-queue 
+* home_node=0 (0 NUMA node)
+* irq_mode=1 (uses IPI, only with mode 2 i.e. Timer it will simulate the latency injection with `completion_nsec`, completion_nsec=1000)
+* use_per_node_hctx=1  tells to use 1 queue:CPU model (otherwise, set this to 0, and then specify the queues using `submit_queues`)
+* hw_queue_depth=8 (The hardware queue depth of the device) 
+* memory_backed=1 (yes, do actual work is done)
+* no_sched=1 (no scheduler, 0 is MQ-sched)
+* blocking=? `Register as a blocking blk-mq driver device, null_blk will set the BLK_MQ_F_BLOCKING flag, indicating that it sometimes/always needs to block in its ->queue_rq() function.`
+
+## VScode include path 
 
 VScode has the following in the include path that needs to be expanded in order to compile the kernel source module. 
 
