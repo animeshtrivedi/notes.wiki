@@ -257,11 +257,16 @@ Removed:
 Complete!
 ```
 
-### Compiling displaylink drivers 
-These instructions work
+### Compiling displaylink/evdi drivers 
+This is the recipe for building the [DisplayLink driver](http://www.displaylink.com/) in a RPM package for Fedora, CentOS Stream, Rocky Linux and AlmaLinux OS. This driver supports the following device families: These instructions work
 
-https://github.com/displaylink-rpm/displaylink-rpm
+DisplayLink RPM : https://github.com/displaylink-rpm/displaylink-rpm
 
+Go here, and then download from the releases: https://github.com/displaylink-rpm/displaylink-rpm/releases/tag/v6.0.0  
+
+This is the one I use: https://github.com/displaylink-rpm/displaylink-rpm/releases/download/v6.0.0/fedora-40-displaylink-1.14.4-2.github_evdi.x86_64.rpm  
+
+(see also the problem above with `6.10` kernel, kernel module signing and secure boot) 
 
 ### Set of shortcuts 
   * lunch terminal 
