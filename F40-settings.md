@@ -5,6 +5,16 @@
 ## EVDI is broken right now on my laptop with secure boot 
 https://github.com/DisplayLink/evdi/issues/369
 
+```
+atr@cordova:~/src/evdi/module$ sudo /usr/src/kernels/6.10.3-200.fc40.x86_64/scripts/sign-file sha256 /home/atr/display-link-key/3/MOC3.priv /home/atr/display-link-key/3/MOC3.der /lib/modules/6.10.3-200.fc40.x86_64/kernel/drivers/gpu/drm/evdi/evdi.ko 
+At main.c:142:
+- SSL error:FFFFFFFF80000002:system library::No such file or directory: crypto/bio/bss_file.c:67
+- SSL error:10000080:BIO routines::no such file: crypto/bio/bss_file.c:75
+sign-file: /home/atr/display-link-key/3/MOC3.priv
+atr@cordova:~/src/evdi/module$ 
+
+```
+
 Solution: disable secure boot. 
 
 ## Checking error messages 
