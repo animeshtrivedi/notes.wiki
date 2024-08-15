@@ -4,6 +4,14 @@ Follow here: https://matplotlib.org/stable/users/explain/quick_start.html#quick-
 
 Excellent set of examples to read: https://matplotlib.org/stable/gallery/index.html 
 
+
+## Example: 
+
+## Capabilities: 
+  * arbitrary function to the axes: https://matplotlib.org/stable/users/explain/axes/axes_scales.html#arbitrary-function-scales
+  * Map projections: https://matplotlib.org/basemap/stable/users/examples.html
+ 
+## Old notes 
 Layout issue: [What does the argument mean in fig.add_subplot(111)?](https://stackoverflow.com/questions/3584805/what-does-the-argument-mean-in-fig-add-subplot111)
 
 ```
