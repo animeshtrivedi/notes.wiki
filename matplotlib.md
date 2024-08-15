@@ -30,7 +30,7 @@ ax.text(6, 0.5, "A", transform=ax.transData, fontsize=16, fontweight='bold', va=
     * https://builtin.com/data-science/matplotlib-legend-outside-plot
     * https://stackoverflow.com/questions/39803385/what-does-a-4-element-tuple-argument-for-bbox-to-anchor-mean-in-matplotlib 
   
-  * Internal ZRL python commit:     
+  * Internal ZRL python commit (`77cda65b003e53454d0d47995596aa62f006b609`):     
 ```python 
     # loc are normaled to 1, 1 values 
     ax.legend(title='Fruit color', loc=(1,1)) 
