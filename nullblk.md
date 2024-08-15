@@ -1,6 +1,5 @@
 # Null block device driver
-**Always read the modinfo help** 
-
+<mark>Always read the modinfo help</mark>
   * documentation: https://docs.kernel.org/block/null_blk.html
   * code: https://github.com/torvalds/linux/tree/v6.8/drivers/block/null_blk (it has its own folder now, from being a single file) 
 
