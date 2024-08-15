@@ -1,7 +1,6 @@
 # Experiments with NVMeVirt 
-notes on Userspace block driver(ublk) [[ublk]] 
-notes on Null block device driver (nullblk)[[nullblk]] 
-
+  * notes on Userspace block driver(ublk) [[ublk]] 
+  * notes on Null block device driver (nullblk)[[nullblk]] 
 
 ## Notes on the internal code architecture 
 
