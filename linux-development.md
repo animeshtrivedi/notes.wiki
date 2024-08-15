@@ -135,7 +135,8 @@ sudo modprobe null_blk queue_mode=2 home_node=0 gb=32 bs=4096 nr_devices=1 irqmo
 * 2 = multi-queue 
 * home_node=0 (0 NUMA node)
 * irq_mode=1 (uses IPI, only with mode 2 i.e. Timer it will simulate the latency injection with `completion_nsec`, completion_nsec=1000)
-* use_per_node_hctx=1  tells to use 1 queue:CPU model (otherwise, set this to 0, and then specify the queues using `submit_queues`)
+* use_per_node_hctx=1  tells to use **1 queue:NUMA_NODE** mode (otherwise, set this to 0, and then specify the queues using `submit_queues`)
+    * parm:           use_per_node_hctx:Use per-node allocation for hardware context queues. Default: false (bool)
 * hw_queue_depth=8 (The hardware queue depth of the device) 
 * memory_backed=1 (yes, do actual work is done)
 * no_sched=1 (no scheduler, 0 is MQ-sched)
