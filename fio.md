@@ -10,6 +10,33 @@ fio --name="iouring" --bs=4K --iodepth=1 --numjobs=1 --cpus_allowed=0 --time_bas
 ## Frequency used fio configurations and setups 
 Fio output explained: https://tobert.github.io/post/2014-04-17-fio-output-explained.html
 
+## Fio BW output has following fields 
+(https://github.com/axboe/fio/issues/538) 
+Their documentation is not entirely complete or consistent. 
+
+```json 
+        "io_bytes" : 24122617856,
+        "io_kbytes" : 23557244,
+        "bw_bytes" : 804060459,
+        "bw" : 785215,
+        "iops" : 196303.789874,
+        "runtime" : 30001,
+        "total_ios" : 5889310,
+        "short_ios" : 0,
+        "drop_ios" : 0,
+
+        "bw_min" : 779511,
+        "bw_max" : 791024,
+        "bw_agg" : 100.000000,
+        "bw_mean" : 785431.766667,
+        "bw_dev" : 2992.810540,
+        "bw_samples" : 60,
+        "iops_min" : 194877,
+        "iops_max" : 197756,
+        "iops_mean" : 196357.916667,
+        "iops_stddev" : 748.178065,
+        "iops_samples" : 60
+```
 
 ## formatting related settings worth noticing 
 ```
