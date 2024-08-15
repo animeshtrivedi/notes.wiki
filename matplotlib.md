@@ -25,6 +25,10 @@ ax.text(6, 0.5, "A", transform=ax.transData, fontsize=16, fontweight='bold', va=
   * arbitrary function to the axes: https://matplotlib.org/stable/users/explain/axes/axes_scales.html#arbitrary-function-scales
     * https://matplotlib.org/stable/gallery/scales/custom_scale.html#custom-scale
   * Map projections: https://matplotlib.org/basemap/stable/users/examples.html
+  * placing coordinate outside the graph 
+    * https://stackoverflow.com/questions/4700614/how-to-put-the-legend-outside-the-plot 
+    * https://builtin.com/data-science/matplotlib-legend-outside-plot
+    * https://stackoverflow.com/questions/39803385/what-does-a-4-element-tuple-argument-for-bbox-to-anchor-mean-in-matplotlib 
  
 ## Old notes 
 Layout issue: [What does the argument mean in fig.add_subplot(111)?](https://stackoverflow.com/questions/3584805/what-does-the-argument-mean-in-fig-add-subplot111)
