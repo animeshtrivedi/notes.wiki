@@ -29,7 +29,18 @@ ax.text(6, 0.5, "A", transform=ax.transData, fontsize=16, fontweight='bold', va=
     * https://stackoverflow.com/questions/4700614/how-to-put-the-legend-outside-the-plot 
     * https://builtin.com/data-science/matplotlib-legend-outside-plot
     * https://stackoverflow.com/questions/39803385/what-does-a-4-element-tuple-argument-for-bbox-to-anchor-mean-in-matplotlib 
- 
+  
+  * Internal ZRL python commit:     
+```python 
+    # loc are normaled to 1, 1 values 
+    ax.legend(title='Fruit color', loc=(1,1)) 
+    # This automaticlaly manages the size! 
+    # https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.tight_layout.html
+    plt.tight_layout()
+    plt.savefig("./x.pdf", bbox_inches='tight', dpi=300)
+    plt.show()
+```
+
 ## Old notes 
 Layout issue: [What does the argument mean in fig.add_subplot(111)?](https://stackoverflow.com/questions/3584805/what-does-the-argument-mean-in-fig-add-subplot111)
 
