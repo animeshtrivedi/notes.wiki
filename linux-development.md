@@ -18,7 +18,13 @@ https://kernelnewbies.org/LinuxVersions
   * Crash white paper: https://crash-utility.github.io/crash_whitepaper.html  
   * kernel boot params: https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html 
   * Elixir: https://elixir.bootlin.com/linux/v6.9/source 
-  
+
+## Sysbench benchmarking 
+https://github.com/akopytov/sysbench
+
+```
+sysbench --threads=128 --time=10 memory --memory-total-size=1T --memory-block-size=$((128*1024)) --memory-scope=global --memory-access-mode=rnd --memory-oper=read run
+```  
 
 ## Enable/disable power and energy features in the kernel 
   * Excellent write up with experiments: https://wiki.linuxfoundation.org/realtime/documentation/howto/applications/cpuidle 
