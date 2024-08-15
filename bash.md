@@ -1,3 +1,27 @@
+### SSH tunnel 
+`.ssh/config` example: Both keys needs (first, and second) to be on the local machine 
+
+```
+Host host 
+	Hostname a.b.c.d 
+	ProxyJump JumpSrv 
+	User atr2
+	IdentityFile ~/.ssh/second 
+
+Host JumpSrv 
+	HostName w.x.y.z
+	User atr1
+	IdentityFile ~/.ssh/first 
+	IdentitiesOnly yes
+```
+
+Note: make sure to use the right key extension `id_rsa` not `id_rsa.pub` otherwise cryptic messages. 
+```
+debug1: Trying private key: id_rsa
+Load key "id_rsa": error in libcrypto
+debug2: we did not send a packet, disable method
+debug3: authmethod_lookup password
+```
 #### Typos in the commands 
 ```
 $ sudo /home/animesh.trivedi/src/ubdsrv/ublk add -t loop –f /dev/nullb0 -q 16 d 512
