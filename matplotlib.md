@@ -9,6 +9,7 @@ Excellent set of examples to read: https://matplotlib.org/stable/gallery/index.h
 
 ## Capabilities: 
   * arbitrary function to the axes: https://matplotlib.org/stable/users/explain/axes/axes_scales.html#arbitrary-function-scales
+    * https://matplotlib.org/stable/gallery/scales/custom_scale.html#custom-scale
   * Map projections: https://matplotlib.org/basemap/stable/users/examples.html
  
 ## Old notes 
