@@ -7,6 +7,20 @@ Excellent set of examples to read: https://matplotlib.org/stable/gallery/index.h
 
 ## Example: 
 
+## Concepts 
+### Coordinates 
+https://matplotlib.org/stable/users/explain/artists/transforms_tutorial.html 
+
+It has multiple coordinate system, where data and axes is most commonly used. Here is an example of using `data` and `axes` coordinates when trying to place the bounding box for the legend. This uses normalized axis 
+```python
+ax.text(0.05, 0.5, "A", transform=ax.transAxes, fontsize=16, fontweight='bold', va='top')
+```
+This uses data driven coordinates, see `transData` and (6, 0.5) setup 
+```python
+ax.text(6, 0.5, "A", transform=ax.transData, fontsize=16, fontweight='bold', va='top')
+```
+
+
 ## Capabilities: 
   * arbitrary function to the axes: https://matplotlib.org/stable/users/explain/axes/axes_scales.html#arbitrary-function-scales
     * https://matplotlib.org/stable/gallery/scales/custom_scale.html#custom-scale
