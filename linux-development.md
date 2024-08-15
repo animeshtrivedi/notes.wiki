@@ -22,9 +22,18 @@ https://kernelnewbies.org/LinuxVersions
 ## Sysbench benchmarking 
 https://github.com/akopytov/sysbench
 
+  * https://upcloud.com/blog/evaluating-cloud-server-performance-with-sysbench
+  * https://wiki.gentoo.org/wiki/Sysbench 
+  * https://towshif.github.io/site/tutorials/Linux%20Shell/benchmark-linux/ 
+  * https://blog.cloud-mercato.com/why-i-love-sysbench/ 
+
 ```
 sysbench --threads=128 --time=10 memory --memory-total-size=1T --memory-block-size=$((128*1024)) --memory-scope=global --memory-access-mode=rnd --memory-oper=read run
 ```  
+
+![image](https://github.com/user-attachments/assets/d8f47320-bbe5-4120-8a06-5041f45863df)
+
+![image](https://github.com/user-attachments/assets/fb2d2d1c-8985-403a-aeea-09ad7f8e88d8)
 
 ## Enable/disable power and energy features in the kernel 
   * Excellent write up with experiments: https://wiki.linuxfoundation.org/realtime/documentation/howto/applications/cpuidle 
