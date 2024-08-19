@@ -1,3 +1,12 @@
+### When `/usr/bin/env: python: No such file or directory`
+[/usr/bin/env: python: No such file or directory](https://stackoverflow.com/questions/3655306/ubuntu-usr-bin-env-python-no-such-file-or-directory)
+
+```
+sudo apt install python-is-python3
+# or 
+sudo ln -s /usr/bin/python3 /usr/bin/python
+```
+
 ### What does `__name__ == "__main__"` do? 
 Special direct invocation guard 
 
