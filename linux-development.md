@@ -1,3 +1,11 @@
+## Compile kernel from source Ubuntu 
+https://wiki.ubuntu.com/KernelTeam/GitKernelBuild
+
+```
+make -j $(getconf _NPROCESSORS_ONLN) deb-pkg LOCALVERSION=-custom
+```
+
+
 ## Keep track of Linux kernel feature releases 
 https://kernelnewbies.org/LinuxVersions
 #### Notes on updates (v6.6)  
