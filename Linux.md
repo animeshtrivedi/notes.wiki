@@ -1,3 +1,10 @@
+## Who provides a particular file? 
+https://askubuntu.com/questions/481/how-do-i-find-the-package-that-provides-a-file
+
+```
+dpkg -S /bin/ls
+```
+
 ## Finding systems information 
 
 #### Who is using a particular device or details: 
