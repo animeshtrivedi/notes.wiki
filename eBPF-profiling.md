@@ -6,7 +6,7 @@
   * BCC events reference guide: https://github.com/iovisor/bcc/blob/master/docs/reference_guide.md 
   * Python tools example: https://github.com/iovisor/bcc/tree/master/examples/tracing  
 
-**Ubuntu:** `sudo apt-get install bpfcc-tools` (to get all the `profile-*` tools, so from  https://github.com/iovisor/bcc/tree/master/examples/tracing become `profile-XXX` in home. 
+**Ubuntu:** `sudo apt-get install bpfcc-tools` (to get all the `*-bpfcc` tools, so from  https://github.com/iovisor/bcc/tree/master/examples/tracing become `XXX-bpfcc` in home. 
 
 ***
 # Compile from source for a particular kernel verion `bpftools` 
