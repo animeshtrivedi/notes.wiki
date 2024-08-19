@@ -1,3 +1,10 @@
+### Cmake Prefix 
+https://stackoverflow.com/questions/6003374/what-is-cmake-equivalent-of-configure-prefix-dir-make-all-install
+
+```
+cmake -DCMAKE_INSTALL_PREFIX=/usr . 
+```
+
 ### g++ undefined reference to typeinfo
 
 [g++ undefined reference to typeinfo](https://stackoverflow.com/questions/307352/g-undefined-reference-to-typeinfo)
