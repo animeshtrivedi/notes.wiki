@@ -6,6 +6,6 @@
 
 ## Working example command 
 ```
-sudo modprobe null_blk no_sched=1 gb=32 bs=512 nr_devices=1 irqmode=1 completion_nsec=1000 use_per_node_hctx=1 memory_backed=1 hw_queue_depth=8
+sudo modprobe null_blk queue_mode=2 gb=32 bs=4096 nr_devices=1 irqmode=2 hw_queue_depth=512 use_per_node_hctx=0 completion_nsec=10000 memory_backed=1
 ```
 https://github.com/animeshtrivedi/notes/wiki/linux-development#tmpfs-and-null-block-device-options 
