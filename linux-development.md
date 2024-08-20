@@ -5,6 +5,12 @@ https://wiki.ubuntu.com/KernelTeam/GitKernelBuild
 make -j $(getconf _NPROCESSORS_ONLN) deb-pkg LOCALVERSION=-custom
 ```
 
+## Where is BTF information? 
+```
+-> Kernel hacking
+-> Compile-time checks and compiler options
+-> Generate BTF typeinfo (DEBUG_INFO_BTF [=n])
+```
 
 ## Keep track of Linux kernel feature releases 
 https://kernelnewbies.org/LinuxVersions
