@@ -19,7 +19,22 @@ Couldn't find kernel BTF; set VMLINUX_BTF to specify its location.
 make[1]: *** [Makefile:77: /home/animesh.trivedi/src/linux/tools/bpf/runqslower/.output//vmlinux.h] Error 1
 make: *** [Makefile:122: runqslower] Error 2
 ```
-TODO: make kernel from source
+https://github.com/iovisor/bcc/blob/master/INSTALL.md#ubuntu---source
+
+On Ubuntu 24 (make sure to use the llvm 18) 
+```
+sudo apt install -y zip bison build-essential cmake flex git libedit-dev \
+  libllvm16 llvm-18-dev libclang-18-dev python3 zlib1g-dev libelf-dev libfl-dev python3-setuptools \
+  liblzma-dev libdebuginfod-dev arping netperf iperf libpolly-18-dev python-is-python3 
+```
+Then clone and install 
+```
+git clone https://github.com/iovisor/bcc.git
+mkdir bcc/build; cd bcc/build
+cmake ..
+make
+sudo make install
+```
 
 # [July 2024] Examples sessions refresher 
 ## Tracking io_uring performance on tmpfs 
