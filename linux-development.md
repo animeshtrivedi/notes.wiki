@@ -153,10 +153,11 @@ post reboot my ubuntu server booted with old kernel `4.15.0-45-generic`
 ubuntu:~# uname -srn
 Linux ubuntu 4.15.0-45-generic
 ```
-## tmpfs and null block device options
+## Setup tmpfs 
 ```
-sudo mount -t tmpfs -o size=32G,noswap,uid=$USER,mpol=prefer:0 animesh.trivedi ~/mnt/tmpfs/
+sudo mount -t tmpfs -o size=32G,noswap,uid=$USER,mpol=prefer:0,huge=never animesh.trivedi ~/mnt/tmpfs/
 ```
+## Setup null-block device 
 https://docs.kernel.org/block/null_blk.html
 
 ```
