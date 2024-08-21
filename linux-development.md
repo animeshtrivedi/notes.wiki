@@ -165,6 +165,9 @@ sudo modprobe null_blk queue_mode=2 home_node=0 gb=32 bs=4096 nr_devices=1 irqmo
 
 ## VScode include path 
 
+Reload window: https://stackoverflow.com/questions/60714159/is-there-a-way-to-reconnect-to-a-disconnected-vs-code-remote-ssh-connection 
+`ctl + shift + P` and then "reload window" 
+
 VScode has the following in the include path that needs to be expanded in order to compile the kernel source module. 
 
 include path expanded [here](https://stackoverflow.com/questions/58386640/how-to-develop-linux-kernel-module-with-vscode-without-incorrect-error-detection): 
