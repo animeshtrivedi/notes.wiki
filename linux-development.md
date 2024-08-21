@@ -1,3 +1,10 @@
+## Compiling kernel module 
+
+Excellent introduction: https://sysprog21.github.io/lkmpg/ (https://github.com/sysprog21) 
+
+When compiling kernel module, it will inherit all the defined modules from `/usr/src/linux-headers-xxx/include/generated/autoconf.h`
+
+
 ## Compile kernel from source Ubuntu 
 https://wiki.ubuntu.com/KernelTeam/GitKernelBuild
 
