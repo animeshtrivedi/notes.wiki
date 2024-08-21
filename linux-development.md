@@ -174,11 +174,17 @@ sudo modprobe null_blk queue_mode=2 home_node=0 gb=32 bs=4096 nr_devices=1 irqmo
 * no_sched=1 (no scheduler, 0 is MQ-sched)
 * blocking=? `Register as a blocking blk-mq driver device, null_blk will set the BLK_MQ_F_BLOCKING flag, indicating that it sometimes/always needs to block in its ->queue_rq() function.`
 
-## VScode include path 
+## VScode Hacks 
+### keyboard shortcuts 
+https://stackoverflow.com/questions/35424367/how-can-i-navigate-back-to-the-last-cursor-position-in-visual-studio-code
+  * `ctrl` + `shift` + `-` (forward) 
+  * `ctrl` + `alt` + `-` (backward) 
 
+### reload disconnected window 
 Reload window: https://stackoverflow.com/questions/60714159/is-there-a-way-to-reconnect-to-a-disconnected-vs-code-remote-ssh-connection 
 `ctl + shift + P` and then "reload window" 
 
+### include path to compile the kernel 
 VScode has the following in the include path that needs to be expanded in order to compile the kernel source module. 
 
 include path expanded [here](https://stackoverflow.com/questions/58386640/how-to-develop-linux-kernel-module-with-vscode-without-incorrect-error-detection): 
