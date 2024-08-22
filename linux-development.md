@@ -6,7 +6,8 @@
 [[nvme-drivers]]
 
 ## Check debug symbol information 
-`objdump --syms` or `file` 
+  * Compile with `-fno-omit-frame-pointer -g` 
+  * check with `objdump --syms` or `file` 
 ```
 animesh.trivedi@flex20:~/fio$ objdump --syms /usr/bin/fio
 
