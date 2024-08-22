@@ -1,3 +1,38 @@
+## Check debug symbol information 
+`objdump --syms` or `file` 
+```
+animesh.trivedi@flex20:~/fio$ objdump --syms /usr/bin/fio
+
+/usr/bin/fio:     file format elf64-x86-64
+
+SYMBOL TABLE:
+no symbols
+
+
+animesh.trivedi@flex20:~/fio$ file /usr/bin/fio
+/usr/bin/fio: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=cc5e0dd0e9922054dbdc229d347e67e887eff56f, for GNU/Linux 3.2.0, stripped
+animesh.trivedi@flex20:~/fio$ file `which fio`
+/home/animesh.trivedi/local/bin//fio: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=0f4edf72789f267f27cc426deb210a916cd47bc0, for GNU/Linux 3.2.0, with debug_info, not stripped
+animesh.trivedi@flex20:~/fio$ objdump --syms ./fio
+
+./fio:     file format elf64-x86-64
+
+SYMBOL TABLE:
+0000000000000000 l    df *ABS*	0000000000000000              Scrt1.o
+00000000000003c4 l     O .note.ABI-tag	0000000000000020              __abi_tag
+0000000000000000 l    df *ABS*	0000000000000000              gettime.c
+000000000002c450 l     F .text	0000000000000038              clock_cmp
+000000000002c490 l     F .text	00000000000001e0              clock_thread_fn
+000000000002c670 l     F .text	0000000000000025              fio_get_mono_time.part.0
+00000000000bbfe0 l     O .rodata	0000000000000012              __PRETTY_FUNCTION__.2
+000000000002c6a0 l     F .text	00000000000001e8              __fio_gettime
+00000000001d0190 l     O .bss	0000000000000004              cycles_wrap
+00000000001d01b8 l     O .bss	0000000000000008              cycles_start
+00000000001d0194 l     O .bss	0000000000000004              max_cycles_shift
+[..]
+
+```
+
 ## Setup `hugetlbfs` 
 [Redhat writeup](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/5/html/tuning_and_optimizing_red_hat_enterprise_linux_for_oracle_9i_and_10g_databases/sect-oracle_9i_and_10g_tuning_guide-large_memory_optimization_big_pages_and_huge_pages-configuring_huge_pages_in_red_hat_enterprise_linux_4_or_5#sect-Oracle_9i_and_10g_Tuning_Guide-Large_Memory_Optimization_Big_Pages_and_Huge_Pages-Configuring_Huge_Pages_in_Red_Hat_Enterprise_Linux_4_or_5) 
 
