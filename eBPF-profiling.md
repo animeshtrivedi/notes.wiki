@@ -19,6 +19,23 @@ Couldn't find kernel BTF; set VMLINUX_BTF to specify its location.
 make[1]: *** [Makefile:77: /home/animesh.trivedi/src/linux/tools/bpf/runqslower/.output//vmlinux.h] Error 1
 make: *** [Makefile:122: runqslower] Error 2
 ```
+Remove the pre-installed packages: https://github.com/iovisor/bcc/issues/3993#issuecomment-1228217609  
+```
+apt purge bpfcc-tools libbpfcc python3-bpfcc
+wget https://github.com/iovisor/bcc/releases/download/v0.25.0/bcc-src-with-submodule.tar.gz
+tar xf bcc-src-with-submodule.tar.gz
+cd bcc/
+apt install -y python-is-python3
+apt install -y bison build-essential cmake flex git libedit-dev   libllvm11 llvm-11-dev libclang-11-dev zlib1g-dev libelf-dev libfl-dev python3-distutils
+apt install -y checkinstall
+# This you can follow the instruction below 
+mkdir build
+cd build/
+cmake -DCMAKE_INSTALL_PREFIX=/usr -DPYTHON_CMD=python3 ..
+make
+checkinstall
+```
+
 https://github.com/iovisor/bcc/blob/master/INSTALL.md#ubuntu---source
 
 On Ubuntu 24 (make sure to use the llvm 18) 
