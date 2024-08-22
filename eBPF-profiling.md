@@ -5,6 +5,7 @@
   * Perf with eBPF, https://www.brendangregg.com/perf.html#eBPF 
   * BCC events reference guide: https://github.com/iovisor/bcc/blob/master/docs/reference_guide.md 
   * Python tools example: https://github.com/iovisor/bcc/tree/master/examples/tracing  
+  * [ntehrany] setup bpftrace, https://github.com/nicktehrany/notes/wiki/bpftrace  
 
 **Ubuntu:** `sudo apt-get install bpfcc-tools` (to get all the `*-bpfcc` tools, so from  https://github.com/iovisor/bcc/tree/master/examples/tracing become `XXX-bpfcc` in home. 
 
