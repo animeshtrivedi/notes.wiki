@@ -55,6 +55,8 @@ sudo make install
 ```
 
 # Tracing framework (choices, formats) 
+https://blogs.oracle.com/linux/post/taming-tracepoints-in-the-linux-kernel
+
 ```
 # show available events 
 sudo cat  /sys/kernel/debug/tracing/available_events
