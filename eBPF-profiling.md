@@ -54,6 +54,18 @@ make
 sudo make install
 ```
 
+# Tracing framework (choices, formats) 
+```
+# show available events 
+sudo cat  /sys/kernel/debug/tracing/available_events
+atr@cordova:~$ sudo ls -l  /sys/kernel/debug/tracing/events/ | wc -l 
+151
+atr@cordova:~$ sudo cat  /sys/kernel/debug/tracing/available_events | wc -l 
+2618
+# There is a bit of difference in how many events have format directory 
+# showing the format. OK, it seems like there is a recursive directory structure where events are grouped together 
+sudo cat  /sys/kernel/debug/tracing/events/xhci-hcd/xhci_setup_device/format
+```
 # [July 2024] Examples sessions refresher 
 ## Tracking io_uring performance on tmpfs 
 
