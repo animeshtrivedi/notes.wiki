@@ -1,3 +1,6 @@
+## .gitignore file 
+https://gist.github.com/animeshtrivedi/7b2f742524a0ee3795635a79666f8faf
+
 ### Recovering major f'ups 
 IMPORTANT; make a copy of the git repo code 
 
