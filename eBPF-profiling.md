@@ -68,6 +68,9 @@ atr@cordova:~$ sudo cat  /sys/kernel/debug/tracing/available_events | wc -l
 # showing the format. OK, it seems like there is a recursive directory structure where events are grouped together 
 sudo cat  /sys/kernel/debug/tracing/events/xhci-hcd/xhci_setup_device/format
 ```
+# Some hints on how to compile the C/eBPF program directly 
+https://github.com/anakryiko/bpf-ringbuf-examples/tree/main
+
 # [July 2024] Examples sessions refresher 
 ## Tracking io_uring performance on tmpfs 
 
