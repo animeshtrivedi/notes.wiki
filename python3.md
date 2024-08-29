@@ -12,6 +12,9 @@ from parse import parse as p
 dev_name = p("/dev/{}", ("/dev/loop0").strip(), case_sensitive=True)
 ```
 May be you will get : `ModuleNotFoundError: No module named 'parse'`
+```
+pip install parse
+```
 
 ## zip'ed enumerated index on a list 
 ```python
