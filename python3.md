@@ -6,6 +6,12 @@ sudo apt install python-is-python3
 # or 
 sudo ln -s /usr/bin/python3 /usr/bin/python
 ```
+## parsing example to match simple pattern 
+```python 
+from parse import parse as p
+dev_name = p("/dev/{}", ("/dev/loop0").strip(), case_sensitive=True)
+```
+May be you will get : `ModuleNotFoundError: No module named 'parse'`
 
 ## zip'ed enumerated index on a list 
 ```python
