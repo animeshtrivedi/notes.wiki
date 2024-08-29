@@ -11,7 +11,7 @@ https://stackoverflow.com/questions/6076270/lambda-function-in-list-comprehensio
 https://stackoverflow.com/questions/10712002/create-an-empty-list-with-certain-size-in-python
 
 This inits a list with the sequence of (0, 10) and then applies the lambda function which makes it zero (or any constant that we want) 
-```
+```python 
 # Make a null list 
 xs = [None] * 10
 # set all to zero 
