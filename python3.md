@@ -6,8 +6,21 @@ sudo apt install python-is-python3
 # or 
 sudo ln -s /usr/bin/python3 /usr/bin/python
 ```
+## Generate a list of all zeros 
+https://stackoverflow.com/questions/6076270/lambda-function-in-list-comprehensions
+https://stackoverflow.com/questions/10712002/create-an-empty-list-with-certain-size-in-python
 
-### Formatting strings
+This inits a list with the sequence of (0, 10) and then applies the lambda function which makes it zero (or any constant that we want) 
+```
+# Make a null list 
+xs = [None] * 10
+# set all to zero 
+[(lambda x: 0)(x) for x in [None] * 10]
+# or an int list then square them 
+last_values = [(lambda x: x*x)(x) for x in range(10)]
+```
+
+## Formatting strings
 https://docs.python.org/3/library/string.html#formatspec
 ```python
 '{:<30}'.format('left aligned')
