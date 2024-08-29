@@ -6,6 +6,13 @@ sudo apt install python-is-python3
 # or 
 sudo ln -s /usr/bin/python3 /usr/bin/python
 ```
+
+## zip'ed enumerated index on a list 
+```python
+L = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
+for (idx, i) in zip(range(0, len(L)), L): 
+    print(i, e)
+``` 
 ## Generate a list of all zeros 
 https://stackoverflow.com/questions/6076270/lambda-function-in-list-comprehensions
 https://stackoverflow.com/questions/10712002/create-an-empty-list-with-certain-size-in-python
