@@ -7,6 +7,32 @@ sudo apt install python-is-python3
 sudo ln -s /usr/bin/python3 /usr/bin/python
 ```
 
+### Formatting strings
+https://docs.python.org/3/library/string.html#formatspec
+```python
+'{:<30}'.format('left aligned')
+'left aligned                  '
+'{:>30}'.format('right aligned')
+'                 right aligned'
+'{:^30}'.format('centered')
+'           centered           '
+'{:*^30}'.format('centered')  # use '*' as a fill char
+'***********centered***********'
+```
+I think `{1}` just meant the second argument in the parsing! Positional argument access. 
+```python
+'{0}, {1}, {2}'.format('a', 'b', 'c')
+'a, b, c'
+'{}, {}, {}'.format('a', 'b', 'c')  # 3.1+ only
+'a, b, c'
+'{2}, {1}, {0}'.format('a', 'b', 'c')
+'c, b, a'
+'{2}, {1}, {0}'.format(*'abc')      # unpacking argument sequence
+'c, b, a'
+'{0}{1}{0}'.format('abra', 'cad')   # arguments' indices can be repeated
+'abracadabra'
+```
+
 ### What does `__name__ == "__main__"` do? 
 Special direct invocation guard 
 
