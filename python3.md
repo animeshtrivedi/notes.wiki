@@ -6,6 +6,33 @@ sudo apt install python-is-python3
 # or 
 sudo ln -s /usr/bin/python3 /usr/bin/python
 ```
+## Check kernel version dependency 
+```python
+    import platform 
+
+    print('Uname:', platform.uname())
+    print()    
+    print('Machine :', platform.machine())
+    print('Node :', platform.node())
+    print('Processor :', platform.processor())
+    print('Release :', platform.release())
+    print('System :', platform.system())
+    print('Version :', platform.version())
+    print('Platform :', platform.platform())
+    (major, minor, patch) = platform.release().strip().split('.')[:3]
+    if int(major) != 6 or int(minor) != 9:
+        term_size = os.get_terminal_size()
+        print('#' * int(term_size.columns/2))
+        print("WARNING: This code was written for the 6.9 kernel version, so please check the kprobe signatures in case you get bogus values.")
+        print('#' * int(term_size.columns/2))
+```
+## print column-wide pattern 
+```python
+import os 
+term_size = os.get_terminal_size()
+print('_' * int(term_size.columns/2))
+```
+
 ## parsing example to match simple pattern 
 ```python 
 from parse import parse as p
