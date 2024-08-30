@@ -5,6 +5,8 @@
 
 [[nvme-drivers]]
 
+[[python-drgn]] 
+
 ## Check debug symbol information 
   * Compile with `-fno-omit-frame-pointer -g` 
   * check with `objdump --syms` or `file` 
