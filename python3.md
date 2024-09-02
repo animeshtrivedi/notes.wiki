@@ -61,6 +61,8 @@ xs = [None] * 10
 [(lambda x: 0)(x) for x in [None] * 10]
 # or an int list then square them 
 last_values = [(lambda x: x*x)(x) for x in range(10)]
+# o rjust directly create a list of all Zeros ;) like here with 256 
+prev = [0] * 256
 ```
 
 ## Formatting strings
