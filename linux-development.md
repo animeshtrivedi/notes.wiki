@@ -7,6 +7,28 @@
 
 [[python-drgn]] 
 
+
+## Keep track of Linux kernel feature releases 
+https://kernelnewbies.org/LinuxVersions
+#### Notes on updates (v6.6)  
+  * Faster asynchronous Direct I/O using io_uring, https://kernelnewbies.org/Linux_6.6#Faster_asynchronous_Direct_I.2FO_using_io_uring 
+    * There are two optimizations that have an effect on the performance:
+      * [Reduce lock contention](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=de36a15f9a3842be24ca220060b77925f2f5435b)
+      * [work wakeup optimization](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=22f7fb80e6d91980785d235dc939695d3a271c3b)
+    * There are also some cache optimizations that might affect the performance:
+      * [null check](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=59fbc409e71649f558fb4578cdbfac67acb824dc)
+      * [reduce cache lines used for SQ/CQ](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=e5598d6ae62626d261b046a2f19347c38681ff51)
+      * [Remove SQ indirection](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=2af89abda7d9c2aeb573677e2c498ddb09f8058a)
+      * [move multishot cqe cache in ctx](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=0aa7aa5f766933d4f91b22d9658cd688e1f15dab)
+
+  * User xattrs and direct IO https://kernelnewbies.org/Linux_6.6#TMPFS
+
+## Bookmarks
+  * Kernel Concurrency References, https://hackmd.io/@0xff07/linux-concurrency/%2F%400xff07%2FSk-G0xhY6 
+  * Crash white paper: https://crash-utility.github.io/crash_whitepaper.html  
+  * kernel boot params: https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html 
+  * Elixir: https://elixir.bootlin.com/linux/v6.9/source 
+
 ## Check debug symbol information 
   * Compile with `-fno-omit-frame-pointer -g` 
   * check with `objdump --syms` or `file` 
@@ -73,27 +95,6 @@ make -j $(getconf _NPROCESSORS_ONLN) deb-pkg LOCALVERSION=-custom
 -> Compile-time checks and compiler options
 -> Generate BTF typeinfo (DEBUG_INFO_BTF [=n])
 ```
-
-## Keep track of Linux kernel feature releases 
-https://kernelnewbies.org/LinuxVersions
-#### Notes on updates (v6.6)  
-  * Faster asynchronous Direct I/O using io_uring, https://kernelnewbies.org/Linux_6.6#Faster_asynchronous_Direct_I.2FO_using_io_uring 
-    * There are two optimizations that have an effect on the performance:
-      * [Reduce lock contention](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=de36a15f9a3842be24ca220060b77925f2f5435b)
-      * [work wakeup optimization](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=22f7fb80e6d91980785d235dc939695d3a271c3b)
-    * There are also some cache optimizations that might affect the performance:
-      * [null check](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=59fbc409e71649f558fb4578cdbfac67acb824dc)
-      * [reduce cache lines used for SQ/CQ](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=e5598d6ae62626d261b046a2f19347c38681ff51)
-      * [Remove SQ indirection](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=2af89abda7d9c2aeb573677e2c498ddb09f8058a)
-      * [move multishot cqe cache in ctx](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=0aa7aa5f766933d4f91b22d9658cd688e1f15dab)
-
-  * User xattrs and direct IO https://kernelnewbies.org/Linux_6.6#TMPFS
-
-## Bookmarks
-  * Kernel Concurrency References, https://hackmd.io/@0xff07/linux-concurrency/%2F%400xff07%2FSk-G0xhY6 
-  * Crash white paper: https://crash-utility.github.io/crash_whitepaper.html  
-  * kernel boot params: https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html 
-  * Elixir: https://elixir.bootlin.com/linux/v6.9/source 
 
 ## Sysbench benchmarking 
 https://github.com/akopytov/sysbench
