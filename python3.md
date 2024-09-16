@@ -6,6 +6,13 @@ sudo apt install python-is-python3
 # or 
 sudo ln -s /usr/bin/python3 /usr/bin/python
 ```
+## read file 
+```
+f = open("demofile.txt", "r")
+print(f.read())
+```
+
+
 ## Check kernel version dependency 
 ```python
     import platform 
