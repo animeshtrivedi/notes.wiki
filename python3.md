@@ -1,10 +1,41 @@
-### When `/usr/bin/env: python: No such file or directory`
-[/usr/bin/env: python: No such file or directory](https://stackoverflow.com/questions/3655306/ubuntu-usr-bin-env-python-no-such-file-or-directory)
+# Bookmarks 
+  * https://www.w3schools.com/python/python_operators.asp 
+  * Python tutorial: https://www.w3schools.com/python/default.asp
 
+## When `/usr/bin/env: python: No such file or directory`
+[/usr/bin/env: python: No such file or directory](https://stackoverflow.com/questions/3655306/ubuntu-usr-bin-env-python-no-such-file-or-directory)
 ```
 sudo apt install python-is-python3
 # or 
 sudo ln -s /usr/bin/python3 /usr/bin/python
+```
+
+## Check an empty set 
+```python 
+return len(c) == 0
+```
+
+## Make a dictionary from tuple list 
+```python
+>>> tuple_list = [('a', 1), ('b', 2), ('c', 3)] 
+>>> d = dict(tuple_list)
+>>> print(d) 
+{'a': 1, 'b': 2, 'c': 3}
+# or 
+>>> h = {k:v for k,v in tuple_list}
+>>> print(h) 
+{'a': 1, 'b': 2, 'c': 3}
+>>> 
+```
+
+## Return a default value if key is not present in the dictionary 
+https://stackoverflow.com/questions/6130768/return-a-default-value-if-a-dictionary-key-is-not-available
+
+```python
+# Returns None, if does not exist 
+value = d.get(key)
+# can provide a default value 
+value = d.get(key, "empty")
 ```
 ## list get first/last elements 
 https://sparkbyexamples.com/python/python-get-the-last-n-elements-of-a-list/
