@@ -6,6 +6,25 @@ sudo apt install python-is-python3
 # or 
 sudo ln -s /usr/bin/python3 /usr/bin/python
 ```
+## list get first/last elements 
+https://sparkbyexamples.com/python/python-get-the-last-n-elements-of-a-list/
+https://www.geeksforgeeks.org/how-to-get-first-n-items-from-a-list-in-python/
+
+```python
+>>> list = [1, 2, 3, 4, 5, 6, 8, 9 , 10]
+# first 3 
+>>> list[:3]
+[1, 2, 3]
+# except the last three 
+>>> list[:-3]
+[1, 2, 3, 4, 5, 6]
+# the last three 
+>>> list[-3:]
+[8, 9, 10]
+>>> 
+
+```
+
 ## read file 
 ```
 f = open("demofile.txt", "r")
