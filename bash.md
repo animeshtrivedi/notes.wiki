@@ -1,3 +1,13 @@
+## RegEx 
+
+```
+# match lines containing numbers 
+grep -E -i [0-9]+
+# that also contain blk keyword 
+
+```
+https://www.cyberciti.biz/faq/grep-regular-expressions/
+
 ### SSH tunnel 
 `.ssh/config` example: Both keys needs (first, and second) to be on the local machine 
 
