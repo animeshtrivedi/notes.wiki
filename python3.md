@@ -10,6 +10,9 @@ sudo apt install python-is-python3
 sudo ln -s /usr/bin/python3 /usr/bin/python
 ```
 ## Python RegEx 
+https://docs.python.org/3/howto/regex.html
+
+The image below: https://docs.python.org/3/howto/regex.html#performing-matches 
 
 ![image](https://github.com/user-attachments/assets/83270ee1-4223-4078-94d6-ad69750bed53)
 
