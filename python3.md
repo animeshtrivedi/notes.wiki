@@ -9,6 +9,25 @@ sudo apt install python-is-python3
 # or 
 sudo ln -s /usr/bin/python3 /usr/bin/python
 ```
+## Python RegEx 
+
+![image](https://github.com/user-attachments/assets/83270ee1-4223-4078-94d6-ad69750bed53)
+
+Always use the 'search' method (typically). 
+
+```python
+import regex as re 
+# a line containing numbers 
+re.search("[0-9]+", line)
+# a line containing a keyword anywhere 
+re.search("blk", line)
+```
+
+## Set difference methods 
+https://www.w3schools.com/python/ref_set_difference.asp 
+```
+unique = set1.keys() - set1.keys()
+```
 
 ## Check an empty set 
 ```python 
