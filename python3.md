@@ -26,6 +26,8 @@ re.search("[0-9]+", line)
 re.search("blk", line)
 ```
 
+Further reference: https://www.cyberciti.biz/faq/grep-regular-expressions/ 
+
 ## Set difference methods 
 https://www.w3schools.com/python/ref_set_difference.asp 
 ```
