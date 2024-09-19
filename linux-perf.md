@@ -1,7 +1,22 @@
 # Bookmarks 
   * [Main] perf Examples : https://www.brendangregg.com/perf.html 
   * [Further talks] https://www.brendangregg.com/linuxperf.html 
+
+## Generating Flame Graphs 
+https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html
+
+```
+# git clone https://github.com/brendangregg/FlameGraph  # or download it from github
+# cd FlameGraph
+# perf record -F 99 -a -g -- sleep 60
+# perf script | ./stackcollapse-perf.pl > out.perf-folded
+# ./flamegraph.pl out.perf-folded > perf.svg
+# firefox perf.svg  # or chrome, etc.
+```
+
+There is a script here: `python-fio-automation/flame-graphs/cat sh-generate-graph.sh`
  
+
 ## July 30th, 2024 
 
 Mostly works out of the box many things. I have not tested it comprehensively. 
