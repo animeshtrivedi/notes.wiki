@@ -28,6 +28,60 @@ https://kernelnewbies.org/LinuxVersions
   * Crash white paper: https://crash-utility.github.io/crash_whitepaper.html  
   * kernel boot params: https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html 
   * Elixir: https://elixir.bootlin.com/linux/v6.9/source 
+## format of `/proc/kallsyms` 
+```
+cat /proc/kallsyms | grep 'memset'
+0000000000000000 t __pfx_text_poke_memset
+0000000000000000 t text_poke_memset
+0000000000000000 T __pfx_memset_io
+0000000000000000 T memset_io
+0000000000000000 T __pfx___memset
+0000000000000000 T __pfx_memset
+0000000000000000 T memset
+0000000000000000 T __memset
+0000000000000000 t __pfx_memset_orig
+0000000000000000 t memset_orig
+0000000000000000 r __ksymtab___memset
+0000000000000000 r __ksymtab_memset
+0000000000000000 r __ksymtab_memset_io
+0000000000000000 t time_nsec_memset_show	[null_ablk]
+0000000000000000 b time_nsec_memset	[null_ablk]
+0000000000000000 t num_fcount_memset_show	[null_ablk]
+0000000000000000 b num_fcount_memset	[null_ablk]
+0000000000000000 d kobj_num_fcount_memset	[null_ablk]
+0000000000000000 d kobj_time_nsec_memset	[null_ablk]
+0000000000000000 t __pfx_time_nsec_memset_show	[null_ablk]
+0000000000000000 t __pfx_num_fcount_memset_show	[null_ablk]
+0000000000000000 t __pfx_memset_probe2	[null_ablk]
+0000000000000000 t memset_probe2	[null_ablk]
+0000000000000000 t memset_extent_buffer	[btrfs]
+0000000000000000 t memset_extent_buffer.cold	[btrfs]
+0000000000000000 t __pfx_memset_extent_buffer	[btrfs]
+```
+https://man7.org/linux/man-pages/man1/nm.1.html: If
+           lowercase, the symbol is usually local; if uppercase, the
+           symbol is global (external).  There are however a few
+           lowercase symbols that are shown for special global symbols
+           ("u", "v" and "w").
+
+
+```
+"B"
+"b" The symbol is in the BSS data section.  This section
+               typically contains zero-initialized or uninitialized
+               data, although the exact behavior is system dependent.
+"D"
+"d" The symbol is in the initialized data section.
+
+"T"
+"t" The symbol is in the text (code) section.
+
+"R"
+"r" The symbol is in a read only data section.
+```
+
+T means that symbol is globally visible, and can be used in other kernel's code.
+https://stackoverflow.com/questions/39120818/what-is-the-difference-between-t-and-t-in-proc-kallsyms
 
 ## kernel module symbols not showing up in perf 
 https://stackoverflow.com/questions/44326565/perf-kernel-module-symbols-not-showing-up-in-profiling
