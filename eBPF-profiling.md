@@ -71,6 +71,20 @@ sudo cat  /sys/kernel/debug/tracing/events/xhci-hcd/xhci_setup_device/format
 # Some hints on how to compile the C/eBPF program directly 
 https://github.com/anakryiko/bpf-ringbuf-examples/tree/main
 
+## kernel symbols which are non-traceable or probe-able 
+list the kernel functions that can be probed: 
+```
+less /proc/kallsyms
+```
+There are function names with `.constprop` or `__pfx` names. What do the symbols means: 
+https://people.redhat.com/~jolawren/klp-compiler-notes/livepatch/compiler-considerations.html
+
+What to do about them? https://github.com/iovisor/bcc/issues/4261
+```
+If not changing static inline void to void would resolve this.
+```
+On my own OOT nullblk, this did work. 
+
 # [July 2024] Examples sessions refresher 
 ## Tracking io_uring performance on tmpfs 
 
