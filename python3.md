@@ -9,6 +9,14 @@ sudo apt install python-is-python3
 # or 
 sudo ln -s /usr/bin/python3 /usr/bin/python
 ```
+## Get caller info 
+```python
+import inspect 
+>>> print(inspect.stack()) 
+[FrameInfo(frame=<frame at 0x7f8462b852d0, file '<stdin>', line 1, code <module>>, filename='<stdin>', lineno=1, function='<module>', code_context=None, index=None, positions=Positions(lineno=1, end_lineno=1, col_offset=6, end_col_offset=21))]
+```
+https://docs.python.org/3/library/inspect.html#inspect.stack
+
 ## Python RegEx 
 https://docs.python.org/3/howto/regex.html
 
