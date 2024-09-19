@@ -71,6 +71,42 @@ sudo cat  /sys/kernel/debug/tracing/events/xhci-hcd/xhci_setup_device/format
 # Some hints on how to compile the C/eBPF program directly 
 https://github.com/anakryiko/bpf-ringbuf-examples/tree/main
 
+## Get function "anything" histogram 
+I am taking the size as an example: see `bitehist.py` file in the bcc github. https://github.com/iovisor/bcc/blob/master/examples/tracing/bitehist.py 
+
+
+## Get function execution time distribution 
+```
+atr@f20u24:~/src/ebpf-probes-traces$ sudo /usr/share/bcc/tools//funclatency -d 10 memset_probe2
+Tracing 1 functions for "memset_probe2"... Hit Ctrl-C to end.
+
+     nsecs               : count     distribution
+         0 -> 1          : 0        |                                        |
+         2 -> 3          : 0        |                                        |
+         4 -> 7          : 0        |                                        |
+         8 -> 15         : 0        |                                        |
+        16 -> 31         : 0        |                                        |
+        32 -> 63         : 0        |                                        |
+        64 -> 127        : 0        |                                        |
+       128 -> 255        : 0        |                                        |
+       256 -> 511        : 849777   |****                                    |
+       512 -> 1023       : 7156535  |****************************************|
+      1024 -> 2047       : 12235    |                                        |
+      2048 -> 4095       : 69       |                                        |
+      4096 -> 8191       : 1394     |                                        |
+      8192 -> 16383      : 801      |                                        |
+     16384 -> 32767      : 74       |                                        |
+     32768 -> 65535      : 20       |                                        |
+     65536 -> 131071     : 12       |                                        |
+    131072 -> 262143     : 1        |                                        |
+    262144 -> 524287     : 2        |                                        |
+    524288 -> 1048575    : 3        |                                        |
+
+avg = 572 nsecs, total: 4590811412 nsecs, count: 8021354
+
+Detaching...
+```
+
 ## kernel symbols which are non-traceable or probe-able 
 list the kernel functions that can be probed: 
 ```
