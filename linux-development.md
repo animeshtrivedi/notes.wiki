@@ -29,6 +29,17 @@ https://kernelnewbies.org/LinuxVersions
   * kernel boot params: https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html 
   * Elixir: https://elixir.bootlin.com/linux/v6.9/source 
 
+## kernel module symbols not showing up in perf 
+https://stackoverflow.com/questions/44326565/perf-kernel-module-symbols-not-showing-up-in-profiling
+
+make sure to add to gcc ` -g -fno-omit-frame-pointer`
+
+Then make install so that the module shows up in /lib/modules/`uname -r`/[extra|updates]/
+
+Also do not forget to do, `sudo depmod -a` afterwards. 
+
+See the OOT-nullblk Makefile/Kbuild files. 
+
 ## Check debug symbol information 
   * Compile with `-fno-omit-frame-pointer -g` 
   * check with `objdump --syms` or `file` 
