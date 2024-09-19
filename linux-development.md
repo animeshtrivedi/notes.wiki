@@ -94,6 +94,31 @@ Also do not forget to do, `sudo depmod -a` afterwards.
 
 See the OOT-nullblk Makefile/Kbuild files. 
 
+## Enable/disable IOMMU and check 
+boot time parameter set in `/etc/default/grub` and then `update-grub2` 
+
+```
+BOOT_IMAGE=/boot/vmlinuz-6.9.0-atr root=UUID=615a8273-ed80-47b3-87ff-d967f08e23af ro amd_pstate=disable amd_prefcore=disable cpuidle.off=1 cpufreq.off=1 processor.max_cstate=0 idle=halt nosmt=force iommu=off crashkernel=512M-:192M
+```
+
+checking : https://stackoverflow.com/questions/44286683/check-for-iommu-support-on-linux 
+
+Not enabled: 
+```
+$ sudo find /sys | grep dmar
+$ 
+```
+
+Enabled: 
+```
+$ sudo find /sys | grep dmar
+/sys/class/iommu/dmar2
+/sys/class/iommu/dmar0
+/sys/class/iommu/dmar3
+/sys/class/iommu/dmar1
+[...]
+```
+
 ## Check debug symbol information 
   * Compile with `-fno-omit-frame-pointer -g` 
   * check with `objdump --syms` or `file` 
