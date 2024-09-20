@@ -1,3 +1,11 @@
+## Careful!
+You have to be careful with setting up 'CMAKE_C_STANDARD' vs 'CMAKE_CXX_STANDARD' flags with all other variable. All files with a `.c` extension will match to `_C_` standards, and all `.cpp` or `.cxx` file will go to `_CXX_` macros. 
+  * CMAKE_C_STANDARD
+  * CMAKE_C_STANDARD_REQUIRED 
+  * CMAKE_C_EXTENSIONS 
+  * CMAKE_C_COMPILER 
+  * CMAKE_C_FLAGS 
+
 ### Cmake Prefix 
 https://stackoverflow.com/questions/6003374/what-is-cmake-equivalent-of-configure-prefix-dir-make-all-install
 
