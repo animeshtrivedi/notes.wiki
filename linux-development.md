@@ -154,6 +154,13 @@ SYMBOL TABLE:
 [..]
 
 ```
+## details of a CPU (cpuid command) 
+`cpuid` command is useful to extract microarchitectural features of a CPU 
+https://linux.die.net/man/1/cpuid
+
+```
+sudo apt-get install cpuid 
+```
 
 ## Setup `hugetlbfs` 
 [Redhat writeup](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/5/html/tuning_and_optimizing_red_hat_enterprise_linux_for_oracle_9i_and_10g_databases/sect-oracle_9i_and_10g_tuning_guide-large_memory_optimization_big_pages_and_huge_pages-configuring_huge_pages_in_red_hat_enterprise_linux_4_or_5#sect-Oracle_9i_and_10g_Tuning_Guide-Large_Memory_Optimization_Big_Pages_and_Huge_Pages-Configuring_Huge_Pages_in_Red_Hat_Enterprise_Linux_4_or_5) 
