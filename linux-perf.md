@@ -101,6 +101,24 @@ $ formula
        [All L2 Cache Misses]
        [l2_cache_req_stat.ic_dc_miss_in_l2 + l2_pf_miss_l2_hit_l3 + l2_pf_miss_l2_l3]
 ```
+To remove statistical sampling, I dropped some counters, then : 
+
+```
+atr@f20u24:~/src/python-fio-automation/tmp/l2-profile$ sudo perf stat -M all_l2_cache_accesses,all_l2_cache_hits -p `pidof memset` -r 3 -- sleep 10
+
+ Performance counter stats for process id '5884' (3 runs):
+
+           948,006      l2_pf_miss_l2_l3                 # 17446327688.00 all_l2_cache_accesses  ( +-  2.40% )
+     1,555,070,441      l2_pf_hit_l2                                                            ( +-  0.01% )
+     7,385,117,737      l2_pf_miss_l2_hit_l3                                                    ( +-  0.04% )
+     8,505,191,504      l2_request_g1.all_no_prefetch                                           ( +-  0.04% )
+     1,555,070,607      l2_pf_hit_l2                     # 1555073936.00 all_l2_cache_hits      ( +-  0.01% )
+             3,329      l2_cache_req_stat.ic_dc_hit_in_l2                                        ( +- 38.37% )
+
+        10.0020641 +- 0.0000519 seconds time elapsed  ( +-  0.00% )
+
+atr@f20u24:~/src/python-fio-automation/tmp/l2-profile$ 
+```
 
 ## Generating Flame Graphs 
 https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html
