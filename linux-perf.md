@@ -2,6 +2,106 @@
   * [Main] perf Examples : https://www.brendangregg.com/perf.html 
   * [Further talks] https://www.brendangregg.com/linuxperf.html 
 
+## Perf metric groups 
+https://lpc.events/event/17/contributions/1514/attachments/1335/2675/LPC%202023%20Linux%20Perf%20Metrics%20Talk%20Slides.pdf
+(local copy: file:///home/atr/Downloads/2023-LPC-Linux%20Perf%20Tool%20Metrics%202023%20Linux%20Perf%20Metrics%20Talk%20Slides.pdf) 
+
+Composite event class, to see how they are calculated 
+```
+$ sudo perf list --details 
+[...]
+Metric Groups:
+
+branch_prediction:
+  branch_misprediction_ratio
+       [Execution-Time Branch Misprediction Ratio (Non-Speculative)]
+       [d_ratio(ex_ret_brn_misp, ex_ret_brn)]
+
+data_fabric:
+  all_remote_links_outbound
+       [Approximate: Outbound data bytes for all Remote Links for a node (die)]
+       [remote_outbound_data_controller_0 + remote_outbound_data_controller_1 + remote_outbound_data_controller_2 + remote_outbound_data_controller_3]
+  nps1_die_to_dram
+       [Approximate: Combined DRAM B/bytes of all channels on a NPS1 node (die)]
+       [dram_channel_data_controller_0 + dram_channel_data_controller_1 + dram_channel_data_controller_2 + dram_channel_data_controller_3 +
+        dram_channel_data_controller_4 + dram_channel_data_controller_5 + dram_channel_data_controller_6 + dram_channel_data_controller_7]
+
+decoder:
+  macro_ops_dispatched
+       [Macro-ops Dispatched]
+       [de_dis_cops_from_decoder.disp_op_type.any_integer_dispatch + de_dis_cops_from_decoder.disp_op_type.any_fp_dispatch]
+
+l2_cache:
+  all_l2_cache_accesses
+       [All L2 Cache Accesses]
+       [l2_request_g1.all_no_prefetch + l2_pf_hit_l2 + l2_pf_miss_l2_hit_l3 + l2_pf_miss_l2_l3]
+  all_l2_cache_hits
+       [All L2 Cache Hits]
+       [l2_cache_req_stat.ic_dc_hit_in_l2 + l2_pf_hit_l2]
+  all_l2_cache_misses
+       [All L2 Cache Misses]
+       [l2_cache_req_stat.ic_dc_miss_in_l2 + l2_pf_miss_l2_hit_l3 + l2_pf_miss_l2_l3]
+  ic_fetch_miss_ratio
+       [Instruction Cache (32B) Fetch Miss Ratio]
+       [d_ratio(ic_tag_hit_miss.instruction_cache_miss, ic_tag_hit_miss.all_instruction_cache_accesses)]
+  l2_cache_accesses_from_l2_hwpf
+       [L2 Cache Accesses from L2 HWPF]
+       [l2_pf_hit_l2 + l2_pf_miss_l2_hit_l3 + l2_pf_miss_l2_l3]
+  l2_cache_misses_from_l2_hwpf
+       [L2 Cache Misses from L2 Cache HWPF]
+       [l2_pf_miss_l2_hit_l3 + l2_pf_miss_l2_l3]
+  op_cache_fetch_miss_ratio
+       [Op Cache (64B) Fetch Miss Ratio]
+       [d_ratio(op_cache_hit_miss.op_cache_miss, op_cache_hit_miss.all_op_cache_accesses)]
+
+l3_cache:
+  l3_read_miss_latency
+       [Average L3 Read Miss Latency (in core clocks)]
+       [xi_sys_fill_latency * 16 / xi_ccx_sdp_req1]
+
+tlb:
+  l1_itlb_misses
+       [L1 ITLB Misses]
+       [bp_l1_tlb_miss_l2_tlb_hit + bp_l1_tlb_miss_l2_tlb_miss]
+[...]
+```
+
+Metric group only works with stats (not with record, for that you need to use the raw events) 
+```
+sudo perf stat -M 
+    -M, --metrics <metric/metric group list>
+                          monitor specified metrics or metric groups (separated by ,)
+```
+So for CPU cache L2 monitoring with memset: 
+```
+atr@f20u24:~/src/python-fio-automation/tmp/l2-profile$ sudo perf stat -M all_l2_cache_accesses,all_l2_cache_misses,all_l2_cache_hits -p `pidof memset`  -- sleep 10
+
+ Performance counter stats for process id '5866':
+
+           729,753      l2_pf_miss_l2_l3                 # 13335140259.00 all_l2_cache_accesses  (66.65%)
+     1,496,264,279      l2_pf_hit_l2                                                            (66.65%)
+     3,596,871,668      l2_pf_miss_l2_hit_l3                                                    (66.65%)
+     8,241,274,559      l2_request_g1.all_no_prefetch                                           (66.65%)
+           741,878      l2_pf_miss_l2_l3                 # 7508684886.00 all_l2_cache_misses    (33.42%)
+     7,167,909,193      l2_pf_miss_l2_hit_l3                                                    (33.42%)
+       340,033,815      l2_cache_req_stat.ic_dc_miss_in_l2                                        (33.42%)
+     1,494,462,593      l2_pf_hit_l2                     # 9448133571.00 all_l2_cache_hits      (66.77%)
+     7,953,670,978      l2_cache_req_stat.ic_dc_hit_in_l2                                        (66.77%)
+
+      10.002230649 seconds time elapsed
+
+$ formula 
+  all_l2_cache_accesses
+       [All L2 Cache Accesses]
+       [l2_request_g1.all_no_prefetch + l2_pf_hit_l2 + l2_pf_miss_l2_hit_l3 + l2_pf_miss_l2_l3]
+  all_l2_cache_hits
+       [All L2 Cache Hits]
+       [l2_cache_req_stat.ic_dc_hit_in_l2 + l2_pf_hit_l2]
+  all_l2_cache_misses
+       [All L2 Cache Misses]
+       [l2_cache_req_stat.ic_dc_miss_in_l2 + l2_pf_miss_l2_hit_l3 + l2_pf_miss_l2_l3]
+```
+
 ## Generating Flame Graphs 
 https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html
 
