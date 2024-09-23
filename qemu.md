@@ -1,3 +1,7 @@
+# QEMU user guide 
+https://www.qemu.org/docs/master/system/qemu-manpage.html
+
+
 # Compiling from source 
 On Fedora: https://github.com/animeshtrivedi/notes/wiki/fedora-systems-development#kernelqemu-compilation-on-fedroa
 
