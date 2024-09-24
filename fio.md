@@ -1,5 +1,9 @@
 # Bookmarks 
   * Readthedocs: https://fio.readthedocs.io/en/latest/fio_doc.html 
+ 
+```
+make install DESTDIR=/home/atr/local/
+```
 
 ## Representative command 
 ```
