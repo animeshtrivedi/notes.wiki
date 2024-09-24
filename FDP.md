@@ -31,11 +31,14 @@ following command line parameter for QEMU.
 ```
 > It is necessary to create a namespace. The following command configures both the “drive” (file) that holds the data and the emulated NVMe namespace.
 ```
--drive id=fdp-1,file=data.img,format=raw,if=none -device nvme-ns,id=fdp-1,drive=fdp-1,nsid=1,fdp.ruhs=1-15
+-drive id=fdp-1,file=data.img,format=raw,if=none \
+-device nvme-ns,id=fdp-1,drive=fdp-1,nsid=1,fdp.ruhs=1-15
 ```
 
 > At this point, reclaim unit handles 1 through 15 (both inclusive) will be assigned to the namespace. Reclaim unit handle 0 will remain as a controller-specified reclaim unit handle – if other namespaces are added to the subsystem without fdp.ruhs being specified, they will automatically use reclaim unit handle 0.
 fdp.ruhs accepts a semi-colon (“;”) separated list of identifiers and may include ranges. For example, to assign reclaim unit handle 1, 2, 3 and 8, set fdp.ruhs to “1-3;8” which will yield the same result as “1,2,3,8”. 
+
+> The example shown creates two namespaces within the same endurance group. Since namespace 1 does not specify fdp.ruhs,the controller will assign reclaim unit handle 0 and make it the controller-specified reclaim unit handle.
 
 ## `nvme-cli` experiments 
 
