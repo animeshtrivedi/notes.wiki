@@ -16,6 +16,26 @@ sudo /home/atr/local/bin/qemu-system-x86_64 \
 -drive id=fdp-2,file=$FDP_IMG_HOME/fdp-2.img,format=raw,if=none \
 -device nvme-ns,id=fdp-2,drive=fdp-2,nsid=2,fdp.ruhs=1-15
 ```
+Explanation [from](https://download.semiconductor.samsung.com/resources/white-paper/getting-started-with-fdp-v4.pdf) :
+
+> Because FDP is a feature that is enabled at the Endurance Group level, it is necessary to configure an “NVMe Subsystem” device
+that will serve as the Endurance Group “container” and configure some FDP values on it. Adding such a device requires the
+following command line parameter for QEMU.
+
+```
+-device nvme-subsys,id=nvme-subsys0,fdp=on,fdp.runs=96M,fdp.nrg=1,fdp.nruh=16
+```
+> This configures the endurance group with a reclaim unit nominal size of 96M (fdp.runs), 1 reclaim group (fdp.nrg), and 16 reclaim unit handles (fdp.nruh). The next command configures the controller and sets it up to be linked to the subsystem.
+```
+-device nvme,id=nvme0,serial=deadbeef,subsys=nvme-subsys0
+```
+> It is necessary to create a namespace. The following command configures both the “drive” (file) that holds the data and the emulated NVMe namespace.
+```
+-drive id=fdp-1,file=data.img,format=raw,if=none -device nvme-ns,id=fdp-1,drive=fdp-1,nsid=1,fdp.ruhs=1-15
+```
+
+> At this point, reclaim unit handles 1 through 15 (both inclusive) will be assigned to the namespace. Reclaim unit handle 0 will remain as a controller-specified reclaim unit handle – if other namespaces are added to the subsystem without fdp.ruhs being specified, they will automatically use reclaim unit handle 0.
+fdp.ruhs accepts a semi-colon (“;”) separated list of identifiers and may include ranges. For example, to assign reclaim unit handle 1, 2, 3 and 8, set fdp.ruhs to “1-3;8” which will yield the same result as “1,2,3,8”. 
 
 ## `nvme-cli` experiments 
 
@@ -46,4 +66,10 @@ Reclaim Unit Handle List:
   [14]: Initially Isolated
   [15]: Initially Isolated
 atr@u24clean:~$ 
+```
+
+## Setting up the `fio` experiment 
+from https://github.com/axboe/fio/blob/master/examples/uring-cmd-fdp.fio 
+```
+
 ```
