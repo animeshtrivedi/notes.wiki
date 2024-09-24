@@ -73,6 +73,10 @@ atr@u24clean:~$
 
 ## Setting up the `fio` experiment 
 from https://github.com/axboe/fio/blob/master/examples/uring-cmd-fdp.fio 
+> This assumes the namespace is already configured with FDP support and has at least 8 available reclaim units.
+So you need to run it on `n2` not `n1` as the default is in the code. 
 ```
+sudo ./fio examples/uring-cmd-fdp.fio
 
 ```
+***question*** Why did the code failed? It is going to have an error if not compatible with the FDP model? 
