@@ -7,6 +7,8 @@
 
 [[python-drgn]] 
 
+[storage-notes](https://github.com/animeshtrivedi/notes/wiki/storage-notes)
+
 
 ## Keep track of Linux kernel feature releases 
 https://kernelnewbies.org/LinuxVersions
