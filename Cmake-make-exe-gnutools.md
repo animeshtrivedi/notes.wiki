@@ -6,6 +6,21 @@ You have to be careful with setting up 'CMAKE_C_STANDARD' vs 'CMAKE_CXX_STANDARD
   * CMAKE_C_COMPILER 
   * CMAKE_C_FLAGS 
 
+### errors on code 
+https://stackoverflow.com/questions/53217370/undefined-reference-to-le16toh-error-in-makefile
+
+```
+undefined reference to `le32toh'
+```
+Needs `_DEFAULT_SOURCE`
+
+```cmake 
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O0 -ggdb -Wl,--no-as-needed -Wall -Wextra -Wundef -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -fno-omit-frame-pointer")
+```
+
+```
+
 ### Cmake Prefix 
 https://stackoverflow.com/questions/6003374/what-is-cmake-equivalent-of-configure-prefix-dir-make-all-install
 
