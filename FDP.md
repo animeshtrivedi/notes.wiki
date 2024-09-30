@@ -2,6 +2,7 @@
 ## Bookmarks 
   * libvnvme docs: https://libnvme.readthedocs.io/en/latest/api.html 
   * FDP code in `nvme-cli`: https://github.com/linux-nvme/nvme-cli/tree/master/plugins/fdp 
+  * fio code : https://github.com/axboe/fio/blob/master/dataplacement.c 
 
 ## QEMU options (`9.0.1`): 
 ```
