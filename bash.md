@@ -8,6 +8,14 @@ grep -E -i [0-9]+
 ```
 https://www.cyberciti.biz/faq/grep-regular-expressions/
 
+### Multi-line comments 
+```
+: ' 
+Here 
+it 
+is 
+'
+```
 ### SSH tunnel 
 `.ssh/config` example: Both keys needs (first, and second) to be on the local machine 
 
