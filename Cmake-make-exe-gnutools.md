@@ -19,8 +19,6 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O0 -ggdb -Wl,--no-as-needed -Wall -Wextra -
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -fno-omit-frame-pointer")
 ```
 
-```
-
 ### Cmake Prefix 
 https://stackoverflow.com/questions/6003374/what-is-cmake-equivalent-of-configure-prefix-dir-make-all-install
 
