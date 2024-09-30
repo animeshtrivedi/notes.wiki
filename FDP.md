@@ -1,4 +1,7 @@
 # FDP 
+## Bookmarks 
+  * libvnvme docs: https://libnvme.readthedocs.io/en/latest/api.html 
+  * 
 
 ## QEMU options (`9.0.1`): 
 ```
