@@ -18,4 +18,4 @@
 
 [Github](https://github.com/animeshtrivedi?tab=repositories) 
 
-[screen](https://github.com/animeshtrivedi/notes/wiki/screen) 
+[storage-notes](https://github.com/animeshtrivedi/notes/wiki/storage-notes) 
