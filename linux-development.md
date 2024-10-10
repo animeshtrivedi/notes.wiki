@@ -9,7 +9,6 @@
 
 [storage-notes](https://github.com/animeshtrivedi/notes/wiki/storage-notes)
 
-
 ## Keep track of Linux kernel feature releases 
 https://kernelnewbies.org/LinuxVersions
 #### Notes on updates (v6.6)  
@@ -156,6 +155,15 @@ SYMBOL TABLE:
 [..]
 
 ```
+## `swapon` on copy-on-write file systems 
+
+```
+sudo btrfs filesystem mkswapfile --size 4g --uuid clear ~/swapfile 
+sudo swapon -p 101 ~/swapfile 
+swapon
+`
+https://forum.garudalinux.org/t/create-a-swapfile-afterwards-problems-with-btrfs/34326
+
 ## details of a CPU (cpuid command) 
 `cpuid` command is useful to extract microarchitectural features of a CPU 
 https://linux.die.net/man/1/cpuid
