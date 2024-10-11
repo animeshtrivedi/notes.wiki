@@ -37,6 +37,30 @@ Running command:
   > sudo env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" /home/animesh.trivedi/local/bin//qemu-system-x86_64 #-name dev -m 8G --enable-kvm -cpu host -smp 8 -hda ./ubuntu-2404.qcow2 -net user,hostfwd=tcp::7777-:22 -net nic -drive file=./nvmessd-1G.qcow2,id=nvme-device,format=raw,if=none -device nvme,drive=nvme-device,serial=nvme-dev,physical_block_size=4096,logical_block_size=4096
 
 
+futex compiling issue on the cluster: 
+
+```
+In file included from /home/animesh.trivedi/src/qemu/include/qemu/futex.h:18,
+                 from ../tests/unit/test-aio-multithread.c:287:
+/usr/include/linux/futex.h:89:8: error: redefinition of ‘struct futex_waitv’
+   89 | struct futex_waitv {
+      |        ^~~~~~~~~~~
+
+In file included from /home/animesh.trivedi/local/include/liburing.h:17,
+                 from /home/animesh.trivedi/src/qemu/include/block/aio.h:18,
+                 from ../tests/unit/test-aio-multithread.c:14:
+/home/animesh.trivedi/local/include/liburing/compat.h:16:8: note: originally defined here
+   16 | struct futex_waitv {
+      |        ^~~~~~~~~~~
+ninja: build stopped: subcommand failed.
+make: *** [Makefile:167: run-ninja] Error 1
+```
+
+Some header mix matches, now tries to disable libaio backend, and just include io_uring if that compiles 
+
+The problem is in the io_uring backend that defines this futex strucutre again :( 
+
+
 ## How to resize the LVM partition on a default Ubuntu installation 
 [How to Extend the Default Ubuntu LVM Partition](https://packetpushers.net/blog/ubuntu-extend-your-default-lvm-space/)
 
