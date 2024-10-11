@@ -1,6 +1,16 @@
 # QEMU user guide 
-https://www.qemu.org/docs/master/system/qemu-manpage.html
+  * https://www.qemu.org/docs/master/system/qemu-manpage.html
+  * https://qemu-project.gitlab.io/qemu/system/devices/nvme.html 
 
+# NVMe notes 
+
+src is in `hw/nvme/` 
+  * `ctrl.c` has 9K lines of code where majority of the logic is 
+  * `ns.c` namespace related concepts 
+  * `nvme.h` implementation header files 
+  * `subsys.c` nvme subsystem related code 
+
+QEMU NVMe details: https://kvm-forum.qemu.org/2021/jensen-qemu-emulated-nvme.pdf  
 
 # Compiling from source 
 On Fedora: https://github.com/animeshtrivedi/notes/wiki/fedora-systems-development#kernelqemu-compilation-on-fedroa
