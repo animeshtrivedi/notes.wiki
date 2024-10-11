@@ -42,7 +42,13 @@ atr> pid is 255 and ph is 0 (which maps to ruhid: 4) and rg 0
 atr> nlb is 8 and ru->ruamw is 196608 
 ```
 There seems to be some bug. The (0,0) gets updated and reflected immediately. Even though the value is updated. So I suspect may be it is then the reading the logic. 
-
+```
+./ns.c:423:            ruh->ruamw = endgrp->fdp.runs >> ns->lbaf.ds;
+./ns.c:426:                ruh->rus[rg].ruamw = ruh->ruamw;
+./ns.c:509:            ruh->ruamw = endgrp->fdp.runs >> ns->lbaf.ds;
+./ns.c:512:                ruh->rus[rg].ruamw = ruh->ruamw;
+```
+Must be between these lines (grep "ruamw"). Other accesses are from the write path, that I just checked. 
 
  
 
