@@ -22,3 +22,16 @@ static bool nvme_subsys_setup(NvmeSubsystem *subsys, Error **errp)
 ///
 }
 ```
+
+## All NVMe controllers are meant to have the same `serial` 
+What is the role of serial here with NVMe controller anyways? 
+https://github.com/qemu/qemu/blob/master/hw/nvme/subsys.c#L86
+```C
+    if (!subsys->serial) {
+        subsys->serial = g_strdup(n->params.serial);
+    } else if (strcmp(subsys->serial, n->params.serial)) {
+        error_setg(errp, "invalid controller serial");
+        return -1;
+    }
+```
+The first controller sets the serial property, and then the second one must match it. 
