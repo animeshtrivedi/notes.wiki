@@ -57,9 +57,9 @@ make: *** [Makefile:167: run-ninja] Error 1
 ```
 
 Some header mix matches, now tries to disable libaio backend, and just include io_uring if that compiles 
-
 The problem is in the io_uring backend that defines this futex strucutre again :( 
 
+OK, the problem seems to come from that on fedora, CPATH is needed, and on ubuntu is is not. Hence, if I `unset CPATH` then it compiles. 
 
 ## How to resize the LVM partition on a default Ubuntu installation 
 [How to Extend the Default Ubuntu LVM Partition](https://packetpushers.net/blog/ubuntu-extend-your-default-lvm-space/)
