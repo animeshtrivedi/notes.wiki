@@ -12,6 +12,40 @@ QEMU NVMe details: https://kvm-forum.qemu.org/2021/jensen-qemu-emulated-nvme.pdf
 
 `ctrl.c` has `static bool nvme_check_params(NvmeCtrl *n, Error **errp)` for param parsing and sanity checks for controllers 
 
+## FDP write logic 
+`ctrl.c` 
+```C
+static void nvme_do_write_fdp(NvmeCtrl *n, NvmeRequest *req, uint64_t slba,
+                              uint32_t nlb)
+{
+   if (dtype != NVME_DIRECTIVE_DATA_PLACEMENT ||
+        !nvme_parse_pid(ns, pid, &ph, &rg)) {
+        ph = 0;
+        rg = 0;
+    }
+   printf(" pid is %d and ph is %d and rg %d \n", pid, ph, rg);
+}
+```
+  * So I pass anything which is not 0x2 then it will default to (0,0) which made sense to what was happening before 
+  * prints what I expects it to print with the split parsing ;) 
+ 
+```
+I am guess subsystem serial is initialized here, subsys->serial 111 
+VNC server running on 127.0.0.1:5900
+atr> pid is 16386 and ph is 2 (which maps to ruhid: 6) and rg 2 
+atr> nlb is 8 and ru->ruamw is 196608 
+
+atr> pid is 16386 and ph is 2 (which maps to ruhid: 6) and rg 2 
+atr> nlb is 8 and ru->ruamw is 196600 
+
+atr> pid is 255 and ph is 0 (which maps to ruhid: 4) and rg 0 
+atr> nlb is 8 and ru->ruamw is 196608 
+```
+There seems to be some bug. The (0,0) gets updated and reflected immediately. Even though the value is updated. So I suspect may be it is then the reading the logic. 
+
+
+ 
+
 ## How does the subsystem gets the nqn from the id when id is not an official parameter? 
 https://github.com/qemu/qemu/blob/master/hw/nvme/subsys.c#L210
 ```C
