@@ -34,4 +34,22 @@ https://github.com/qemu/qemu/blob/master/hw/nvme/subsys.c#L86
         return -1;
     }
 ```
-The first controller sets the serial property, and then the second one must match it. 
+The first controller sets the serial property, and then the second one must match it. What is the role of the serial? it is not used or checked anywhere 
+
+```bash 
+./nvme.h:104:    char        *serial;
+./nvme.h:520:    char     *serial;
+./ctrl.c:30: *      -device nvme,serial=<serial>,id=<bus_name>, \
+./ctrl.c:7803:    if (!params->serial) {
+./ctrl.c:7804:        error_setg(errp, "serial property not set");
+./ctrl.c:8182:                 "nqn.2019-08.org.qemu:%s", n->params.serial);   <-- this generate subsys ID
+./ctrl.c:8200:    strpadcpy((char *)id->sn, sizeof(id->sn), n->params.serial, ' ');
+./ctrl.c:8348:         * Set PF's serial value to a new string memory to prevent 'serial'
+./ctrl.c:8351:        n->params.serial = g_strdup(pn->params.serial);
+./ctrl.c:8428:    DEFINE_PROP_STRING("serial", NvmeCtrl, params.serial),
+./subsys.c:84:    if (!subsys->serial) {
+./subsys.c:85:        subsys->serial = g_strdup(n->params.serial);
+./subsys.c:86:    } else if (strcmp(subsys->serial, n->params.serial)) {
+./subsys.c:87:        printf("invalid controller serial subsys->serial %s n->params.serial %s \n", subsys->serial, n->params.serial);
+./subsys.c:88:        error_setg(errp, "invalid controller serial");
+```
