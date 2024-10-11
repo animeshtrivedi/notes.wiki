@@ -12,7 +12,9 @@
 [QEMU-NVMe-notes](https://github.com/animeshtrivedi/notes/wiki/QEMU-NVMe-notes)
 
 ## Keep track of Linux kernel feature releases 
-https://kernelnewbies.org/LinuxVersions
+ * https://kernelnewbies.org/LinuxVersions
+ * https://github.com/axboe/liburing/wiki/What%27s-new-with-io_uring-in-6.11-and-6.12
+
 #### Notes on updates (v6.6)  
   * Faster asynchronous Direct I/O using io_uring, https://kernelnewbies.org/Linux_6.6#Faster_asynchronous_Direct_I.2FO_using_io_uring 
     * There are two optimizations that have an effect on the performance:
