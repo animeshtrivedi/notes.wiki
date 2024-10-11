@@ -2,6 +2,8 @@
   * https://www.qemu.org/docs/master/system/qemu-manpage.html
   * https://qemu-project.gitlab.io/qemu/system/devices/nvme.html 
 
+[[QEMU-NVMe-notes]]
+
 # NVMe notes 
 
 src is in `hw/nvme/` 
