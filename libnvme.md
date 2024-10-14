@@ -8,6 +8,7 @@
 git clone git@github.com:linux-nvme/libnvme.git
 cd libnvme
 meson setup --prefix=/home/$USER/local/ .build
+meson compile -C .build 
 meson install -C .build 
 ```
 
