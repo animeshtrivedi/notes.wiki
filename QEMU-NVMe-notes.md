@@ -48,9 +48,7 @@ There seems to be some bug. The (0,0) gets updated and reflected immediately. Ev
 ./ns.c:509:            ruh->ruamw = endgrp->fdp.runs >> ns->lbaf.ds;
 ./ns.c:512:                ruh->rus[rg].ruamw = ruh->ruamw;
 ```
-Must be between these lines (grep "ruamw"). Other accesses are from the write path, that I just checked. 
-
- 
+Must be between these lines (grep "ruamw"). Other accesses are from the write path, that I just checked. OK, it was a bug in my code, where total_size variable was re-used between the calls.  
 
 ## How does the subsystem gets the nqn from the id when id is not an official parameter? 
 https://github.com/qemu/qemu/blob/master/hw/nvme/subsys.c#L210
