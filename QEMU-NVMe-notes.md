@@ -12,6 +12,24 @@ QEMU NVMe details: https://kvm-forum.qemu.org/2021/jensen-qemu-emulated-nvme.pdf
 
 `ctrl.c` has `static bool nvme_check_params(NvmeCtrl *n, Error **errp)` for param parsing and sanity checks for controllers 
 
+## FDP event processing and conditions 
+https://github.com/qemu/qemu/blob/master/hw/nvme/nvme.h#L163
+
+Follows the NVMe 2.1 specification figure 289 
+
+```C
+static const uint8_t nvme_fdp_evf_shifts[FDP_EVT_MAX] = {
+    /* Host events */
+    [FDP_EVT_RU_NOT_FULLY_WRITTEN]      = 0,
+    [FDP_EVT_RU_ATL_EXCEEDED]           = 1,
+    [FDP_EVT_CTRL_RESET_RUH]            = 2,
+    [FDP_EVT_INVALID_PID]               = 3,
+    /* CTRL events */
+    [FDP_EVT_MEDIA_REALLOC]             = 32,
+    [FDP_EVT_RUH_IMPLICIT_RU_CHANGE]    = 33,
+};
+
+```
 ## FDP management I/O send request process 
 https://github.com/qemu/qemu/blob/master/hw/nvme/ctrl.c#L4579
 
