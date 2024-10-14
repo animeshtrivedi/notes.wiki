@@ -25,7 +25,7 @@ attempt to open /lib/x86_64-linux-gnu/libnvme.so succeeded
 [...]
 ```
 
-`libnvme` installs in `/home/atr/local/lib/x86_64-linux-gnu/pkgconfig` so add it to `$PKG_CONFIG_PATH`
+`libnvme` installs in `/home/atr/local/lib/x86_64-linux-gnu/pkgconfig` so add it to `$PKG_CONFIG_PATH`. 
 
 ```
 meson setup --wrap-mode nofallback --prefix=/home/atr/local/ .build 
@@ -39,7 +39,10 @@ Found CMake: /usr/bin/cmake (3.28.3)
 Run-time dependency libnvme found: NO (tried pkgconfig and cmake)
 ```
 
-
+```
+meson compile -C .build 
+meson install -C .build 
+```
 
 ## where is I/O send management 
 https://github.com/linux-nvme/nvme-cli/blob/master/nvme.c#L2068
