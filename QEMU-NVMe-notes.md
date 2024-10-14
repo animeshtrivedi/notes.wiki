@@ -12,6 +12,39 @@ QEMU NVMe details: https://kvm-forum.qemu.org/2021/jensen-qemu-emulated-nvme.pdf
 
 `ctrl.c` has `static bool nvme_check_params(NvmeCtrl *n, Error **errp)` for param parsing and sanity checks for controllers 
 
+## FDP management I/O send request process 
+https://github.com/qemu/qemu/blob/master/hw/nvme/ctrl.c#L4579
+
+```C
+static uint16_t nvme_io_mgmt_send(NvmeCtrl *n, NvmeRequest *req)
+{
+    NvmeCmd *cmd = &req->cmd;
+    uint32_t cdw10 = le32_to_cpu(cmd->cdw10);
+    uint8_t mo = (cdw10 & 0xff);
+
+    switch (mo) {
+    case NVME_IOMS_MO_NOP:
+        return 0;
+    case NVME_IOMS_MO_RUH_UPDATE:
+        return nvme_io_mgmt_send_ruh_update(n, req);
+    default:
+        return NVME_INVALID_FIELD | NVME_DNR;
+    };
+}
+```
+
+`nvme_io_mgmt_send_ruh_update`:  
+
+
+## io command processing path entry 
+https://github.com/qemu/qemu/blob/master/hw/nvme/ctrl.c#L4595
+
+```C
+static uint16_t nvme_io_cmd(NvmeCtrl *n, NvmeRequest *req)
+{
+...
+}
+```
 ## FDP write logic 
 `ctrl.c` 
 ```C
