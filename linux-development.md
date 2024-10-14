@@ -169,7 +169,8 @@ SYMBOL TABLE:
 sudo btrfs filesystem mkswapfile --size 4g --uuid clear ~/swapfile 
 sudo swapon -p 101 ~/swapfile 
 swapon
-`
+```
+
 https://forum.garudalinux.org/t/create-a-swapfile-afterwards-problems-with-btrfs/34326
 
 ## details of a CPU (cpuid command) 
