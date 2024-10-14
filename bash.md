@@ -2,6 +2,10 @@
 ```
 tar -czvf filename.tar.gz /path/to/dir1 dir2 dir3 
 ```
+extract in the /tmp folder 
+```
+tar -xzvf projects.tar.gz -C /tmp/
+```
 
 ## RegEx 
 
