@@ -24,7 +24,9 @@ attempt to open /lib/x86_64-linux-gnu/libnvme.so succeeded
 /lib/x86_64-linux-gnu/libnvme.so
 [...]
 ```
- 
+
+`libnvme` installs in `/home/atr/local/lib/x86_64-linux-gnu/pkgconfig` so add it to `$PKG_CONFIG_PATH`
+
 ```
 meson setup --wrap-mode nofallback --prefix=/home/atr/local/ .build 
 # or 
