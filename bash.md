@@ -1,3 +1,8 @@
+## Make a tar archive 
+```
+tar -czvf filename.tar.gz /path/to/dir1 dir2 dir3 
+```
+
 ## RegEx 
 
 ```
