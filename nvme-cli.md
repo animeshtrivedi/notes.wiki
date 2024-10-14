@@ -90,4 +90,43 @@ static int fdp_set_events(int argc, char **argv, struct command *cmd, struct plu
 }
 ```
 
-## 
+## get feature id processing is here 
+```C
+static int get_feature_id(struct nvme_dev *dev, struct feat_cfg *cfg,
+			  void **buf, __u32 *result)
+{}
+```
+called by `get_feature_id_changed()` which is then called by 
+```C
+static int get_feature_ids(struct nvme_dev *dev, struct feat_cfg cfg)
+{
+	int err = 0;
+	int i;
+	int feat_max = 0x100;
+	int feat_num = 0;
+	int status = 0;
+	enum nvme_status_type type = NVME_STATUS_TYPE_NVME;
+
+	if (cfg.feature_id)
+		feat_max = cfg.feature_id + 1;
+
+	for (i = cfg.feature_id; i < feat_max; i++, feat_num++) {
+		cfg.feature_id = i;
+		err = get_feature_id_changed(dev, cfg);
+		if (!err)
+			continue;
+		status = filter_out_flags(err);
+		if (nvme_status_equals(status, type, NVME_SC_INVALID_FIELD))
+			continue;
+		if (!nvme_status_equals(status, type, NVME_SC_INVALID_NS))
+			break;
+		nvme_show_error_status(err, "get-feature:%#0*x (%s)", cfg.feature_id ? 4 : 2,
+				       cfg.feature_id, nvme_feature_to_string(cfg.feature_id));
+	}
+
+	if (feat_num == 1 && nvme_status_equals(status, type, NVME_SC_INVALID_FIELD))
+		nvme_show_status(err);
+
+	return err;
+}
+```
