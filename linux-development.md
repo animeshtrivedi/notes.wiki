@@ -13,6 +13,8 @@
 
 [[nvme-cli]] 
 
+[[libnvme]]
+
 ## Keep track of Linux kernel feature releases 
  * https://kernelnewbies.org/LinuxVersions
  * https://github.com/axboe/liburing/wiki/What%27s-new-with-io_uring-in-6.11-and-6.12
