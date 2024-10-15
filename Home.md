@@ -96,3 +96,5 @@ https://github.com/animeshtrivedi/storage-systems-wiki-reading-list
 [[container-K8-management]]
 
 [[screen]]
+
+[[sudo]] 
