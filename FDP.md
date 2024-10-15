@@ -4,6 +4,24 @@
   * FDP code in `nvme-cli`: https://github.com/linux-nvme/nvme-cli/tree/master/plugins/fdp 
   * fio code : https://github.com/axboe/fio/blob/master/dataplacement.c 
 
+## How to `set-features` to enable event logging  
+
+## How to `get-features` to see the event logging status 
+
+## How to see the host|controller events 
+
+## How to pass placement information in an example write command 
+
+## How to get an status 
+
+## How to get a stats 
+
+## How to get RUH usage 
+
+## How to check FDP Configuration 
+
+## How to test a FDP directive write operation and verify it 
+
 ## QEMU options (`9.0.1`): 
 ```
 $ qemu-system-x86_64 --device  nvme-subsys,help 
