@@ -72,6 +72,7 @@ static const uint8_t nvme_fdp_evf_shifts[FDP_EVT_MAX] = {
     [FDP_EVT_MEDIA_REALLOC]             = 32,
     [FDP_EVT_RUH_IMPLICIT_RU_CHANGE]    = 33,
 };
+```
 
 set-feature where the `ruh->event_filter` is updated. 
 
@@ -122,8 +123,8 @@ static uint16_t nvme_set_feature_fdp_events(NvmeCtrl *n, NvmeNamespace *ns,
 }
 ```
 
-```
 ## FDP management I/O send request process 
+
 https://github.com/qemu/qemu/blob/master/hw/nvme/ctrl.c#L4579
 
 ```C
