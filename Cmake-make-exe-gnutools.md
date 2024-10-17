@@ -29,7 +29,7 @@ cmake -DCMAKE_INSTALL_PREFIX=/usr .
 
 -nostdlib is a superset of -nodefaultlibs and -nostartfiles . It also disables virtual table verification. So -nostdlib is sufficient to disable all the related features; -nodefaultlibs and -nostartfiles don't add anything to it. (But it doesn't hurt to mention them too.)
 
-https://gcc.gnu.org/onlinedocs/gcc-4.4.2/gcc/Link-Options.html
+https://gcc.gnu.org/onlinedocs/gcc-4.4.2/gcc/Link-Options.html (new: https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html) 
 
 
  * `-nostartfiles` : Do not use the standard system startup files when linking. The standard system libraries are used normally, unless -nostdlib or -nodefaultlibs is used.
