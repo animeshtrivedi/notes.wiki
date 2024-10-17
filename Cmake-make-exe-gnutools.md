@@ -1,12 +1,12 @@
 ## Careful!
-You have to be careful with setting up 'CMAKE_C_STANDARD' vs 'CMAKE_CXX_STANDARD' flags with all other variable. All files with a `.c` extension will match to `_C_` standards, and all `.cpp` or `.cxx` file will go to `_CXX_` macros. 
+With CMake, you have to be careful with setting up 'CMAKE_C_STANDARD' vs 'CMAKE_CXX_STANDARD' flags with all other variable. All files with a `.c` extension will match to `_C_` standards, and all `.cpp` or `.cxx` file will go to `_CXX_` macros. 
   * CMAKE_C_STANDARD
   * CMAKE_C_STANDARD_REQUIRED 
   * CMAKE_C_EXTENSIONS 
   * CMAKE_C_COMPILER 
   * CMAKE_C_FLAGS 
 
-### errors on code 
+## errors on code 
 https://stackoverflow.com/questions/53217370/undefined-reference-to-le16toh-error-in-makefile
 
 ```
@@ -19,14 +19,27 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O0 -ggdb -Wl,--no-as-needed -Wall -Wextra -
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -fno-omit-frame-pointer")
 ```
 
-### Cmake Prefix 
+## Cmake Prefix 
 https://stackoverflow.com/questions/6003374/what-is-cmake-equivalent-of-configure-prefix-dir-make-all-install
 
 ```
 cmake -DCMAKE_INSTALL_PREFIX=/usr . 
 ```
+## gcc `nostdlib` 
 
-### g++ undefined reference to typeinfo
+-nostdlib is a superset of -nodefaultlibs and -nostartfiles . It also disables virtual table verification. So -nostdlib is sufficient to disable all the related features; -nodefaultlibs and -nostartfiles don't add anything to it. (But it doesn't hurt to mention them too.)
+
+https://gcc.gnu.org/onlinedocs/gcc-4.4.2/gcc/Link-Options.html
+
+
+ * `-nostartfiles` : Do not use the standard system startup files when linking. The standard system libraries are used normally, unless -nostdlib or -nodefaultlibs is used.
+
+ * `-nodefaultlibs` : Do not use the standard system libraries when linking. Only the libraries you specify will be passed to the linker. The standard startup files are used normally, unless -nostartfiles is used. The compiler may generate calls to memcmp, memset, memcpy and memmove. These entries are usually resolved by entries in libc. These entry points should be supplied through some other mechanism when this option is specified.
+ * `-nostdlib` : Do not use the standard system startup files or libraries when linking. No startup files and only the libraries you specify will be passed to the linker. The compiler may generate calls to memcmp, memset, memcpy and memmove. These entries are usually resolved by entries in libc. These entry points should be supplied through some other mechanism when this option is specified.
+One of the standard libraries bypassed by -nostdlib and -nodefaultlibs is libgcc.a, a library of internal subroutines that GCC uses to overcome shortcomings of particular machines, or special needs for some languages. (See [Interfacing to GCC Output](https://gcc.gnu.org/onlinedocs/gcc-4.4.2/gccint/Interface.html#Interface), for more discussion of libgcc.a.) In most cases, you need libgcc.a even when you want to avoid other standard libraries. In other words, when you specify -nostdlib or -nodefaultlibs you should usually specify -lgcc as well. This ensures that you have no unresolved references to internal GCC library subroutines. (For example, `__main', used to ensure C++ constructors will be called; see [collect2](https://gcc.gnu.org/onlinedocs/gcc-4.4.2/gccint/Collect2.html#Collect2).)
+
+
+## g++ undefined reference to typeinfo
 
 [g++ undefined reference to typeinfo](https://stackoverflow.com/questions/307352/g-undefined-reference-to-typeinfo)
 
