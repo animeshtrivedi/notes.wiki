@@ -1,5 +1,7 @@
 # Linux io_uring notes 
-
+  * liburing docs: https://unixism.net/loti/ref-liburing/ 
+  * ArchLinux man pages: https://man.archlinux.org/listing/extra/liburing/ 
+ 
 ## Installing `liburing` from source 
 
 ```
