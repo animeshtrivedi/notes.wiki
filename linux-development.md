@@ -3,7 +3,7 @@
 
 [[block-layer]]
 
-[[nvme-drivers]]
+[[nvme-driver]]
 
 [[python-drgn]] 
 
