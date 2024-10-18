@@ -12,6 +12,27 @@ QEMU NVMe details: https://kvm-forum.qemu.org/2021/jensen-qemu-emulated-nvme.pdf
 
 `ctrl.c` has `static bool nvme_check_params(NvmeCtrl *n, Error **errp)` for param parsing and sanity checks for controllers 
 
+## Where are the entry points for admin and I/O commands 
+
+There is worker process per SQ: `ctrl.c` https://github.com/qemu/qemu/blob/master/hw/nvme/ctrl.c#L7345 
+```C
+static void nvme_process_sq(void *opaque)
+{
+    NvmeSQueue *sq = opaque;
+    NvmeCtrl *n = sq->ctrl;
+    NvmeCQueue *cq = n->cq[sq->cqid];
+
+...
+}
+```
+
+From this function: https://github.com/qemu/qemu/blob/master/hw/nvme/ctrl.c#L7404C3-L7405C3 
+```C
+status = sq->sqid ? nvme_io_cmd(n, req) :
+            nvme_admin_cmd(n, req);
+```
+
+
 ## QEMU update RUH call accounting 
 https://github.com/qemu/qemu/blob/master/hw/nvme/ctrl.c#L478C1-L514C1
 
