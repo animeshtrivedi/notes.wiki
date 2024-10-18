@@ -44,6 +44,10 @@ static int nvme_ns_uring_cmd(struct nvme_ns *ns, struct io_uring_cmd *ioucmd,
 }
 ```
 
+From the paper, https://www.usenix.org/system/files/fast24-joshi.pdf 
+
+![image](https://github.com/user-attachments/assets/7ce071b7-f0d0-4f02-a76d-93c32614a75e)
+
 ## Enabling `printf` 
 Since the version 2.4 `CONFIG_NOLBC` is enabled by default, which include `-nostdlic` flag to gcc. In this case, we get 
 ```
