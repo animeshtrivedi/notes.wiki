@@ -214,6 +214,8 @@ https://serverfault.com/questions/235825/disable-hyperthreading-from-within-linu
 ```
 sudo iostat -d 1 /dev/nullb0
 ```
+#### SSH force password
+ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no 
 
 #### hung ssh connection 
 ```
