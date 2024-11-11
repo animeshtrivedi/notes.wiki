@@ -2,7 +2,7 @@
   * https://www.qemu.org/docs/master/system/qemu-manpage.html
   * https://qemu-project.gitlab.io/qemu/system/devices/nvme.html 
 
-[[QEMU-NVMe-notes]]
+  * [[linux development]] / [[QEMU-NVMe-notes]]
 
 # Compiling from source 
 On Fedora: https://github.com/animeshtrivedi/notes/wiki/fedora-systems-development#kernelqemu-compilation-on-fedroa
