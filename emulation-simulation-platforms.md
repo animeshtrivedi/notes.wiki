@@ -2,7 +2,7 @@
   * notes on Userspace block driver(ublk) [[ublk]] 
 
 # Null, memory-backed block device 
-  * notes on Null block device driver (nullblk)[[nullblk]] 
+  * notes on Null block device driver (nullblk) [[nullblk]] 
 
 # QEMU-based setups 
   * [QEMU-NVMe-notes](https://github.com/animeshtrivedi/notes/wiki/QEMU-NVMe-notes)
