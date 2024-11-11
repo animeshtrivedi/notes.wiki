@@ -1,7 +1,13 @@
-# Experiments with NVMeVirt 
+# User-space io_uring block device 
   * notes on Userspace block driver(ublk) [[ublk]] 
+
+# Null, memory-backed block device 
   * notes on Null block device driver (nullblk)[[nullblk]] 
 
+# QEMU-based setups 
+  * [QEMU-NVMe-notes](https://github.com/animeshtrivedi/notes/wiki/QEMU-NVMe-notes)
+
+# Experiments with NVMeVirt 
 ## Notes on the internal code architecture 
 
 ## Performance configuration parameters 
