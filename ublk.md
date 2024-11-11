@@ -1,3 +1,7 @@
+# Talks 
+  * DevConf 2023, ublk: virtual block devices in user space, https://static.sched.com/hosted_files/devconfcz2023/07/DevConf_2023_ublk.pdf 
+    * https://devconfcz2023.sched.com/event/1MYlg 
+
 # `ublk` command 
 ```
 atr@u24clean:~$ ublk
