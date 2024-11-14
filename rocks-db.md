@@ -1,4 +1,7 @@
-# RocksDB code notes 
+# RocksDB notes
+## Bookmarks 
+  * https://github.com/stonet-research/storage-systems-wiki-reading-list/wiki/RocksDB-notes
+  * https://github.com/facebook/rocksdb  
 
 ## 2024-12 
 building rocksdb from src  
