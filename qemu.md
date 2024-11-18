@@ -1,8 +1,7 @@
 # QEMU user guide 
   * https://www.qemu.org/docs/master/system/qemu-manpage.html
   * https://qemu-project.gitlab.io/qemu/system/devices/nvme.html 
-
-  * [[linux development]] / [[QEMU-NVMe-notes]]
+  * <mark>Code development:</mark> [[linux development]], [[QEMU-NVMe-notes]]
 
 # Compiling from source 
 On Fedora: https://github.com/animeshtrivedi/notes/wiki/fedora-systems-development#kernelqemu-compilation-on-fedroa
@@ -51,6 +50,12 @@ The problem is in the io_uring backend that defines this futex strucutre again :
 
 OK, the problem seems to come from that on fedora, CPATH is needed, and on ubuntu is is not. Hence, if I `unset CPATH` then it compiles. 
 
+## QEMU Networking 
+  * https://medium.com/@dmitryshnayder/qemu-kvm-networking-in-ubuntu-752d8a2b1af6 
+  * https://www.core27.co/post/bridge-networks-for-kvm-on-ubuntu-2204-server 
+  * https://www.dzombak.com/blog/2024/02/Setting-up-KVM-virtual-machines-using-a-bridged-network.html
+  * https://www.spad.uk/posts/really-simple-network-bridging-with-qemu/ 
+  * 
 ## How to resize the LVM partition on a default Ubuntu installation 
 [How to Extend the Default Ubuntu LVM Partition](https://packetpushers.net/blog/ubuntu-extend-your-default-lvm-space/)
 
