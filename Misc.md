@@ -1,3 +1,7 @@
+## Add ebook cover for epub 
+https://manual.calibre-ebook.com/edit.html
+
+## Old 
 https://www.superhi.com/blog/how-to-start-a-startup-without-ruining-your-life
 
 ***
