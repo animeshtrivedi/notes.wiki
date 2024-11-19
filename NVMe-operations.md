@@ -84,5 +84,23 @@ $ sudo nvme id-ns -H /dev/nvme4n1 | grep -e "LBA Format"
 LBA Format  0 : Metadata Size: 0   bytes - Data Size: 512 bytes - Relative Performance: 0 Best (in use)
 LBA Format  1 : Metadata Size: 0   bytes - Data Size: 4096 bytes - Relative Performance: 0 Best 
 ```
+## Reformat a namespace with a different block size 
+```
+$ sudo nvme format --lbaf=1 /dev/nvme4n1
+You are about to format nvme4n1, namespace 0x1.
+Namespace nvme4n1 has parent controller(s):nvme4
+
+WARNING: Format may irrevocably delete this device's data.
+You have 10 seconds to press Ctrl-C to cancel this operation.
+
+Use the force [--force|-f] option to suppress this warning.
+Sending format operation ... 
+Success formatting namespace:1
+
+$ sudo nvme id-ns -H /dev/nvme4n1 | grep -e "LBA Format"
+  [3:0] : 0x1	Current LBA Format Selected
+LBA Format  0 : Metadata Size: 0   bytes - Data Size: 512 bytes - Relative Performance: 0 Best 
+LBA Format  1 : Metadata Size: 0   bytes - Data Size: 4096 bytes - Relative Performance: 0 Best (in use)
+```
 
 ## Do a small read, and write example 
