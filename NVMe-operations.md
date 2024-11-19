@@ -48,6 +48,32 @@ create-ns: Success, created nsid:1
 
 The capacity here in the count of LBA size, hence 100GB/512 count.
 
+#### Consuming remaining space 
+There seems to be some granularity on which the space allocation happens 
+
+```
+$ sudo nvme id-ctrl /dev/nvme4 |grep unvmcap | awk '{print $3}'
+26297413632
+
+$ sudo nvme create-ns /dev/nvme4 -s $((25*1024*1024*2))  -c $((25*1024*1024*2)) -b 512
+NVMe status: NS_INSUFFICIENT_CAPACITY: Creating the namespace requires more free space than is currently available. The Command Specific Information field of the Error Information Log specifies the total amount of NVM capacity required to create the namespace in bytes(0x2115)
+
+$ sudo nvme create-ns /dev/nvme4 -s $((24*1024*1024*2))  -c $((24*1024*1024*2)) -b 512
+NVMe status: INVALID_FORMAT: The LBA Format specified is not supported. This may be due to various conditions(0x410a)
+
+$ sudo nvme create-ns /dev/nvme4 -s $((20*1024*1024*2))  -c $((20*1024*1024*2)) -b 512
+NVMe status: INVALID_FORMAT: The LBA Format specified is not supported. This may be due to various conditions(0x410a)
+
+$ sudo nvme create-ns /dev/nvme4 -s $((10*1024*1024*2))  -c $((10*1024*1024*2)) -b 512
+NVMe status: INVALID_FORMAT: The LBA Format specified is not supported. This may be due to various conditions(0x410a)
+
+$ sudo nvme create-ns /dev/nvme4 -s $((1*1024*1024*2))  -c $((1*1024*1024*2)) -b 512
+create-ns: Success, created nsid:8
+
+$ sudo nvme create-ns /dev/nvme4 -s $((8*1024*1024*2))  -c $((8*1024*1024*2)) -b 512
+create-ns: Success, created nsid:9
+
+```
 
 ## list namespaces 
 ```
