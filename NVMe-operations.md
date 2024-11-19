@@ -5,9 +5,9 @@ Node                  SN       Model          Namespace Usage                   
 --------------------- --- ------ --------- -------------------------- ---------------- --------
 /dev/nvme0n1          YY         XX              1          49.60  GB / 960.20  GB    512   B +  0 B   0106    
 /dev/nvme1n1          YY         XX              1         960.04  GB / 960.20  GB    512   B +  0 B   0106    
-/dev/nvme2n1          YY         XX              1           3.84  TB /   3.84  TB      4 KiB +  0 B   E1MU23BC
-/dev/nvme3n1          YY         XX              1           3.84  TB /   3.84  TB      4 KiB +  0 B   E1MU23BC
-/dev/nvme4n1          YY         XX              1          54.07  GB /   3.84  TB    512   B +  0 B   GDC5A02Q
+/dev/nvme2n1          YY         XX              1           3.84  TB /   3.84  TB      4 KiB +  0 B   0106
+/dev/nvme3n1          YY         XX              1           3.84  TB /   3.84  TB      4 KiB +  0 B   0106
+/dev/nvme4n1          YY         XX              1          54.07  GB /   3.84  TB    512   B +  0 B   0106
 ```
 
 ## delete namespace 
@@ -77,6 +77,12 @@ $ sudo nvme attach-ns /dev/nvme4 -n 1 -c 6
 attach-ns: Success, nsid:1
 ```
 
-## Do a small read, and write example 
+## What LBA sizes are supported by the NVMe device? 
+```
+$ sudo nvme id-ns -H /dev/nvme4n1 | grep -e "LBA Format"
+  [3:0] : 0	Current LBA Format Selected
+LBA Format  0 : Metadata Size: 0   bytes - Data Size: 512 bytes - Relative Performance: 0 Best (in use)
+LBA Format  1 : Metadata Size: 0   bytes - Data Size: 4096 bytes - Relative Performance: 0 Best 
+```
 
-## What LBA sizes are supported? 
+## Do a small read, and write example 
