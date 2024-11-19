@@ -102,5 +102,29 @@ $ sudo nvme id-ns -H /dev/nvme4n1 | grep -e "LBA Format"
 LBA Format  0 : Metadata Size: 0   bytes - Data Size: 512 bytes - Relative Performance: 0 Best 
 LBA Format  1 : Metadata Size: 0   bytes - Data Size: 4096 bytes - Relative Performance: 0 Best (in use)
 ```
+## Identify MDTS 
+```
+sudo nvme id-ctrl /dev/nvme4 -H | grep -ie MDTS
+mdts      : 9
+```
+  > This field indicates the maximum data transfer
+size for a command that transfers data between host-accessible memory (refer to section
+1.5.44) and the controller. The host should not submit a command that exceeds this
+maximum data transfer size. If a command is submitted that exceeds this transfer size,
+then the command is aborted with a status code of Invalid Field in Command. The value
+is in units of the minimum memory page size (CAP.MPSMIN) and is reported as a power
+of two (2^n). A value of 0h indicates that there is no maximum data transfer size.
 
+## Identify NVMe version 
+```
+sudo nvme id-ctrl /dev/nvme4 -H | grep -wi ver
+ver       : 0x10400
+```
+
+## Show NVMe controller capability field 
+broken? 
+```
+$ sudo nvme primary-ctrl-caps /dev/nvme4 
+NVMe status: INVALID_FIELD: A reserved coded value or an unsupported value in a defined field(0x2)
+```
 ## Do a small read, and write example 
