@@ -3,8 +3,14 @@
   * https://github.com/stonet-research/storage-systems-wiki-reading-list/wiki/RocksDB-notes
   * https://github.com/facebook/rocksdb  
 
-## 2024-12 
-building rocksdb from src  
+## Plan 
+  - [x] install from source 
+  - [ ] test a run with a single location 
+  - [ ] read through the db_bench parameters 
+  - [ ] generate per-seconds ops timeline 
+  - [ ] separate the locations 
+
+## building rocksdb from src   (2024-12)
 
 ```
 sudo apt install autoconf automake libgflags-dev libtool autoconf-archive m4
