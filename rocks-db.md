@@ -3,12 +3,23 @@
   * https://github.com/stonet-research/storage-systems-wiki-reading-list/wiki/RocksDB-notes
   * https://github.com/facebook/rocksdb  
 
+## Configuration space 
+Chenxingyu Zhao, Tapan Chugh, Jaehong Min, Ming Liu, and Arvind Krishnamurthy. 2022. Dremel: Adaptive Configuration Tuning of RocksDB KV-Store. Proc. ACM Meas. Anal. Comput. Syst. 6, 2, Article 37 (June 2022), 30 pages. https://doi.org/10.1145/3530903
+
+![image](https://github.com/user-attachments/assets/6c9d2bcc-9cb1-49eb-aabd-f85588fbbc4b)
+
+
 ## Plan 
   - [x] install from source 
   - [ ] test a run with a single location 
   - [ ] read through the db_bench parameters 
   - [ ] generate per-seconds ops timeline 
   - [ ] separate the locations 
+
+
+## 
+## When does a flush happens from memtable 
+https://github.com/facebook/rocksdb/wiki/MemTable#flush
 
 ## building rocksdb from src   (2024-12)
 
