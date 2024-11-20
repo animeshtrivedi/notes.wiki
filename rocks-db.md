@@ -20,8 +20,14 @@ Chenxingyu Zhao, Tapan Chugh, Jaehong Min, Ming Liu, and Arvind Krishnamurthy. 2
   - [ ] setup NVMe namespaces 
   - [ ] setup long-running experiments 
 
+## Benchmarks and generating stats 
 
-## 
+use : `fillrandom,stats,levelstats,memstats,sstables`
+
+[ref](https://github.com/mdcallag/rocksdb-1/commit/ca730213a9d42af994b3156a8bcde357d163b0ae)
+
+## How to generate per-second ops/s timeline 
+
 ## When does a flush happens from memtable 
 https://github.com/facebook/rocksdb/wiki/MemTable#flush
 
@@ -34,6 +40,11 @@ git tag
 git checkout v9.4.7 
 #DEBUG_LEVEL=0 ROCKSDB_PLUGINS="s2fs" USE_RTTI=1 PREFIX=/home/$USER/local/ DISABLE_JEMALLOC=1 DISABLE_WARNING_AS_ERROR=1 make -j4 db_bench install
 DEBUG_LEVEL=0 USE_RTTI=1 PREFIX=/home/$USER/local/ DISABLE_JEMALLOC=1 DISABLE_WARNING_AS_ERROR=1 make -j32 db_bench install
+```
+
+Compile for release: 
+```
+PREFIX=/home/$USER/local/ make -j32 release install
 ```
 
 ## Old 
