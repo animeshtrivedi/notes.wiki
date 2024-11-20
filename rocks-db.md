@@ -11,10 +11,14 @@ Chenxingyu Zhao, Tapan Chugh, Jaehong Min, Ming Liu, and Arvind Krishnamurthy. 2
 
 ## Plan 
   - [x] install from source 
-  - [ ] test a run with a single location 
-  - [ ] read through the db_bench parameters 
-  - [ ] generate per-seconds ops timeline 
-  - [ ] separate the locations 
+  - [x] test a run with a single location 
+  - [x] read through the db_bench parameters 
+  - [x] generate per-seconds ops timeline 
+  - [x] separate the locations 
+  - [x] clean release build 
+  - [ ] device pre-conditioning 
+  - [ ] setup NVMe namespaces 
+  - [ ] setup long-running experiments 
 
 
 ## 
