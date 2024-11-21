@@ -43,9 +43,19 @@ or generic
 cat /sys/class/?/"dev_name"/device/numa_node
 ```
 
+## ebpf/bcc one-liners (references) 
+### Get the CPU stack profiler 
+https://github.com/iovisor/bcc/blob/master/tools/profile_example.txt
+
+Show the count for all active stack on the CPU (and filters) 
+
+```
+$ sudo profile 
+```
+
+### Stack counter on particular pattern or filter 
+https://github.com/iovisor/bcc/blob/master/tools/stackcount_example.txt
+
 ## TODO 
-  * [rocksdb-commands]()
-  * [ebpf-commnads]() 
-  * [linux-commands]() 
   * [spdk-commands]() 
   * [qemu-commnads]() 
