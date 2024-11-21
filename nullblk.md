@@ -62,7 +62,7 @@ This code path
     null_queue_rq
     null_queue_rqs
 ```
-This is the lock here that stops scaling: https://elixir.bootlin.com/linux/v6.9/source/drivers/block/null_blk/main.c#L1215
+This is the lock here that stops scaling (global per-device lock!): https://elixir.bootlin.com/linux/v6.9/source/drivers/block/null_blk/main.c#L1215
 
 ## Working example command 
 ```
