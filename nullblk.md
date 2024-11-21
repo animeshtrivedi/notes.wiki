@@ -1,7 +1,11 @@
+  > Location: linux development -> storage notes -> emulation simulation platforms -> Null, memory-backed block device
+
 # Null block device driver
 <mark>Always read the modinfo help</mark>
   * documentation: https://docs.kernel.org/block/null_blk.html
   * code: https://github.com/torvalds/linux/tree/v6.8/drivers/block/null_blk (it has its own folder now, from being a single file) 
+
+Configurations: https://elixir.bootlin.com/linux/v6.9/source/drivers/block/null_blk/main.c#L1215
 
 ## Where is the scaling issue? Even with the multi-queue 
 ```
