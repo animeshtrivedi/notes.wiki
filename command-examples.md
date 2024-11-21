@@ -5,14 +5,16 @@ All with `io_uring`
 
 ### BW examples 
 Time based 
-```
-fio --name="bandwidth" --bs=1M --iodepth=128 --numjobs=32 --cpus_allowed=0-31 --time_based=1 --ramp_time=5s --runtime=30s --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=100% --norandommap=1 --group_reporting=1 --direct=1 --rw=seqwerite --allow_file_create=0 --filename=/dev/nvme0n1 
-```
+  > fio --name="bandwidth" --bs=1M --iodepth=128 --numjobs=32 --cpus_allowed=0-31 --time_based=1 --ramp_time=5s --runtime=30s --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=100% --norandommap=1 --group_reporting=1 --direct=1 --rw=seqwerite --allow_file_create=0 --filename=/dev/nvme0n1 
 
 size based (200%) 
 
+  > fio --name="bandwidth" --bs=1M --iodepth=128 --numjobs=32 --cpus_allowed=0-31 --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=200% --norandommap=1 --group_reporting=1 --direct=1 --rw=write --allow_file_create=0 --filename=/dev/nvme10n1 
+
+parallel files sequential writes with all CPUs (time based) 
+
 ```
-fio --name="bandwidth" --bs=1M --iodepth=128 --numjobs=32 --cpus_allowed=0-31 --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=200% --norandommap=1 --group_reporting=1 --direct=1 --rw=write --allow_file_create=0 --filename=/dev/nvme10n1 
+sudo fio --name="bandwidth" --bs=128K --iodepth=128 --numjobs=$(nproc) --cpus_allowed=0-$(($(nproc)-1)) --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=1g --norandommap=1 --group_reporting=1 --direct=1 --rw=write --allow_file_create=1 --directory=/home/atr/rocksdb-exp/ram/ --nrfiles=$(nproc) --time_based=1 --ramp_time=5s --runtime=30s 
 ```
 
 ### IOPS example 
