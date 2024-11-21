@@ -5,6 +5,11 @@
   * https://www.intel.com/content/www/us/en/content-details/686417/rocksdb-db-bench-tuning-guide-on-3rd-generation-intel-xeon-scalable-processors-based-platform.html
     * RocksDB* db_bench Tuning Guide on 3rd Generation Intel® Xeon® Scalable Processors Based Platform https://cdrdv2-public.intel.com/686417/rocksdb-benchmark-tuning-guide-on-xeon.pdf 
 
+## Errors 
+```
+open error: IO error: lock hold by current process, acquire time 1732119426 acquiring thread 372738: /home/animesh.trivedi/rocksdb-exp//ssd/LOCK: No locks available
+```
+Most likely you have `--use_existing_db=false` and then using an destroying benchmarking. 
 
 ## Configuration space 
 Chenxingyu Zhao, Tapan Chugh, Jaehong Min, Ming Liu, and Arvind Krishnamurthy. 2022. Dremel: Adaptive Configuration Tuning of RocksDB KV-Store. Proc. ACM Meas. Anal. Comput. Syst. 6, 2, Article 37 (June 2022), 30 pages. https://doi.org/10.1145/3530903
