@@ -1,3 +1,14 @@
+## make docx from PDF 
+https://stackoverflow.com/questions/52277264/convert-doc-to-docx-using-soffice-not-working
+```
+soffice --headless --convert-to docx test.pdf 
+Error: no export filter for /home/atr/Downloads/rocksdb-benchmark-tuning-guide-on-xeon.docx found, aborting.
+Error: no export filter
+```
+
+Just open in the office. 
+
+
 ## Make a tar archive 
 ```
 tar -czvf filename.tar.gz /path/to/dir1 dir2 dir3 
