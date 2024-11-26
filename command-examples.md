@@ -32,6 +32,10 @@ fio --name="latency" --bs=4K --iodepth=1 --numjobs=1 --cpus_allowed=0 --time_bas
 ```
 sudo mount -t tmpfs -o size=32G,noswap,uid=$USER,mpol=prefer:0,huge=never $USER ~/mnt/tmpfs/
 ```
+https://man7.org/linux/man-pages/man5/tmpfs.5.html
+
+![image](https://github.com/user-attachments/assets/bf30673c-291f-4705-8eaf-325adcaa4dd7)
+
 
 ### Get the NUMA information 
 ```
