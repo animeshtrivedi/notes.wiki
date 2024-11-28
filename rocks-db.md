@@ -2,9 +2,14 @@
 ## Bookmarks 
   * https://github.com/stonet-research/storage-systems-wiki-reading-list/wiki/RocksDB-notes
   * https://github.com/facebook/rocksdb  
+  * `db_bench` wiki page: [https://github.com/EighteenZi/rocksdb_wiki/blob/master/Benchmarking-tools.md](https://github.com/EighteenZi/rocksdb_wiki/blob/master/Benchmarking-tools.md)
   * https://www.intel.com/content/www/us/en/content-details/686417/rocksdb-db-bench-tuning-guide-on-3rd-generation-intel-xeon-scalable-processors-based-platform.html
     * RocksDB* db_bench Tuning Guide on 3rd Generation Intel® Xeon® Scalable Processors Based Platform https://cdrdv2-public.intel.com/686417/rocksdb-benchmark-tuning-guide-on-xeon.pdf 
 
+## Other bookmarks: 
+  * [RocksDB In Memory Workload Performance Benchmarks](https://github.com/facebook/rocksdb/wiki/RocksDB-In-Memory-Workload-Performance-Benchmarks)
+     * has details about how to optimize/setup for high-performance file system media 
+ 
 ## Errors 
 ```
 open error: IO error: lock hold by current process, acquire time 1732119426 acquiring thread 372738: /home/animesh.trivedi/rocksdb-exp//ssd/LOCK: No locks available
@@ -32,7 +37,7 @@ Chenxingyu Zhao, Tapan Chugh, Jaehong Min, Ming Liu, and Arvind Krishnamurthy. 2
 
 use : `fillrandom,stats,levelstats,memstats,sstables`
 
-[ref](https://github.com/mdcallag/rocksdb-1/commit/ca730213a9d42af994b3156a8bcde357d163b0ae)
+[Avoid seed reuse when --benchmarks has more than one test](https://github.com/mdcallag/rocksdb-1/commit/ca730213a9d42af994b3156a8bcde357d163b0ae)
 
 ## How to generate per-second ops/s timeline 
 
