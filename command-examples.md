@@ -28,6 +28,17 @@ fio --name="latency" --bs=4K --iodepth=1 --numjobs=1 --cpus_allowed=0 --time_bas
   > db_bench --num=1000000 --compression_type=none --value_size=400 --key_size=20 --use_direct_io_for_flush_and_compaction --use_existing_db=true --use_direct_reads --max_bytes_for_level_multiplier=10 --max_background_jobs=48 --threads=48 --enable_pipelined_write=true --allow_concurrent_memtable_write=true --wal_size_limit_MB=0 --write_buffer_size=67108864 --max_write_buffer_number=48 --histogram --report_bg_io_stats=true --report_file=./readwhilewriting-per-second-file.csv --report_interval_seconds=1 --benchmarks=readwhilewriting --seed=42 --db=/home/atr/rocksdb-exp//ssd -wal_dir=/home/atr/rocksdb-exp//ram --read_cache_size=0 --blob_cache_size=0 --cache_size=0 --compressed_cache_size=0 --prepopulate_block_cache=0 --num_file_reads_for_auto_readahead=0 --statistics --file_opening_threads=48
 
 ## Linux commands 
+### deleting files, directory with special characters 
+```
+rm -r \~
+```
+[ref](https://superuser.com/questions/625608/how-can-i-remove-a-file-or-directory-called)
+
+### Drop Linux buffer cache 
+```
+sudo sh -c "/usr/bin/echo 3 > /proc/sys/vm/drop_caches"
+```
+
 ### Mount `tmpfs`
 ```
 sudo mount -t tmpfs -o size=32G,noswap,uid=$USER,mpol=prefer:0,huge=never $USER ~/mnt/tmpfs/
@@ -35,7 +46,6 @@ sudo mount -t tmpfs -o size=32G,noswap,uid=$USER,mpol=prefer:0,huge=never $USER 
 https://man7.org/linux/man-pages/man5/tmpfs.5.html
 
 ![image](https://github.com/user-attachments/assets/bf30673c-291f-4705-8eaf-325adcaa4dd7)
-
 
 ### Get the NUMA information 
 ```
