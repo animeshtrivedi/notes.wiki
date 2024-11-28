@@ -7,6 +7,7 @@
     * RocksDB* db_bench Tuning Guide on 3rd Generation Intel® Xeon® Scalable Processors Based Platform https://cdrdv2-public.intel.com/686417/rocksdb-benchmark-tuning-guide-on-xeon.pdf 
 
 ## Other bookmarks: 
+  * Rocksdb blog: https://rocksdb.org/blog/ 
   * [how to interpret histogram output of db_bench](https://github.com/facebook/rocksdb/issues/146)
     * > First column is the interval, let's say [9, 10). Next column is number of samples that fall in this interval. Third column represent percentage of samples in that interval. Fourth column is the cumulative percentage of samples up to this interval (meaning all samples less than 10 in this case). The last column is just a graphical representation of the second column.
   * wiki: [RocksDB In Memory Workload Performance Benchmarks](https://github.com/facebook/rocksdb/wiki/RocksDB-In-Memory-Workload-Performance-Benchmarks)
