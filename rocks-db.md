@@ -7,8 +7,15 @@
     * RocksDB* db_bench Tuning Guide on 3rd Generation Intel® Xeon® Scalable Processors Based Platform https://cdrdv2-public.intel.com/686417/rocksdb-benchmark-tuning-guide-on-xeon.pdf 
 
 ## Other bookmarks: 
-  * [RocksDB In Memory Workload Performance Benchmarks](https://github.com/facebook/rocksdb/wiki/RocksDB-In-Memory-Workload-Performance-Benchmarks)
+  * [how to interpret histogram output of db_bench](https://github.com/facebook/rocksdb/issues/146)
+    * > First column is the interval, let's say [9, 10). Next column is number of samples that fall in this interval. Third column represent percentage of samples in that interval. Fourth column is the cumulative percentage of samples up to this interval (meaning all samples less than 10 in this case). The last column is just a graphical representation of the second column.
+  * wiki: [RocksDB In Memory Workload Performance Benchmarks](https://github.com/facebook/rocksdb/wiki/RocksDB-In-Memory-Workload-Performance-Benchmarks)
      * has details about how to optimize/setup for high-performance file system media 
+  * wiki: [WAL Performance](https://github.com/facebook/rocksdb/wiki/WAL-Performance)
+     * Talks about `sync` mode (the default is `async` mode) 
+  * wiki: [Direct IO](https://github.com/facebook/rocksdb/wiki/Direct-IO)
+    * > With buffered I/O, the data is copied twice between storage and memory because of the page cache as the proxy between the two. 
+  * cockroachdb: [internal/record: use direct I/O for the WAL and MANIFEST #1159](https://github.com/cockroachdb/pebble/issues/1159)
  
 ## Errors 
 ```
