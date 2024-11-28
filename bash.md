@@ -1,3 +1,9 @@
+## Print tab in bash echo 
+```shell 
+echo $'\t'"I am $USER"
+```
+[Echo tab characters in bash script](https://stackoverflow.com/questions/525872/echo-tab-characters-in-bash-script)
+
 ## make docx from PDF 
 https://stackoverflow.com/questions/52277264/convert-doc-to-docx-using-soffice-not-working
 ```
