@@ -29,6 +29,11 @@ Chenxingyu Zhao, Tapan Chugh, Jaehong Min, Ming Liu, and Arvind Krishnamurthy. 2
 
 ![image](https://github.com/user-attachments/assets/6c9d2bcc-9cb1-49eb-aabd-f85588fbbc4b)
 
+### WAL options 
+https://github.com/facebook/rocksdb/wiki/basic-operations#purging-wal-files
+
+![image](https://github.com/user-attachments/assets/5aa498a5-602f-4fc3-9dc2-2e0c67b4538d)
+ 
 
 ## Plan 
   - [x] install from source 
