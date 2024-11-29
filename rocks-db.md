@@ -17,7 +17,6 @@
   * wiki: [Direct IO](https://github.com/facebook/rocksdb/wiki/Direct-IO)
     * > With buffered I/O, the data is copied twice between storage and memory because of the page cache as the proxy between the two. 
   * [Clarification on max_total_wal_size](https://github.com/facebook/rocksdb/issues/5789)
-
   * cockroachdb: [internal/record: use direct I/O for the WAL and MANIFEST #1159](https://github.com/cockroachdb/pebble/issues/1159)
  
 ## Errors 
