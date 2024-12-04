@@ -1,28 +1,50 @@
   * [nvme-commands](https://github.com/animeshtrivedi/notes/wiki/NVMe-operations)
 
 ## fio-commands
+
+<img src="https://github.com/user-attachments/assets/98d59a49-ae03-4a97-8716-92e2dd20fd10" alt="drawing" width="600"/>
+
+
+`rwmixread=int`
+Percentage of a mixed workload that should be reads. Default: 50.
+
+
+`rwmixwrite=int`
+Percentage of a mixed workload that should be writes. If both [rwmixread](https://fio.readthedocs.io/en/latest/fio_doc.html#cmdoption-arg-rwmixread) and [rwmixwrite](https://fio.readthedocs.io/en/latest/fio_doc.html#cmdoption-arg-rwmixwrite) is given and the values do not add up to 100%, the latter of the two will be used to override the first. This may interfere with a given rate setting, if fio is asked to limit reads or writes to a certain rate. If that is the case, then the distribution may be skewed. Default: 50.
+
 All with `io_uring` 
 
 ### BW examples 
-Time based 
-  > fio --name="bandwidth" --bs=1M --iodepth=128 --numjobs=32 --cpus_allowed=0-31 --time_based=1 --ramp_time=5s --runtime=30s --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=100% --norandommap=1 --group_reporting=1 --direct=1 --rw=seqwerite --allow_file_create=0 --filename=/dev/nvme0n1 
 
-size based (200%) 
+  * Time based on a block device 
 
-  > fio --name="bandwidth" --bs=1M --iodepth=128 --numjobs=32 --cpus_allowed=0-31 --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=200% --norandommap=1 --group_reporting=1 --direct=1 --rw=write --allow_file_create=0 --filename=/dev/nvme10n1 
+  > fio --name="bandwidth" --bs=1M --iodepth=16 --numjobs=4 --cpus_allowed=0-31 --time_based=1 --ramp_time=5s --runtime=30s --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=100% --norandommap=1 --group_reporting=1 --direct=1 --rw=write --allow_file_create=0 --filename=/dev/nvme4n1 
 
-parallel files sequential writes with all CPUs (time based) 
+  * size based (200%), 4 threads, full device 2x times.  
+  > fio --name="bandwidth" --bs=1M --iodepth=16 --numjobs=4 --cpus_allowed=0-31 --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=200% --norandommap=1 --group_reporting=1 --direct=1 --rw=write --allow_file_create=0 --filename=/dev/nvme4n1 
 
+
+  * parallel files sequential writes (128KB size) with all CPUs ($nproc, time based). Each thread will have its own private file in a given `-directory`. See also, `fallocate=str` 
+  
 ```
-sudo fio --name="bandwidth" --bs=128K --iodepth=128 --numjobs=$(nproc) --cpus_allowed=0-$(($(nproc)-1)) --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=1g --norandommap=1 --group_reporting=1 --direct=1 --rw=write --allow_file_create=1 --directory=/home/atr/rocksdb-exp/ram/ --nrfiles=$(nproc) --time_based=1 --ramp_time=5s --runtime=30s 
+sudo fio --name="bandwidth" --bs=128K --iodepth=16 --numjobs=$(nproc) --cpus_allowed=0-$(($(nproc)-1)) \
+--ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=1g --norandommap=1 \
+--group_reporting=1 --direct=1 --rw=write --allow_file_create=1 --directory=/home/atr/rocksdb-exp/ram/ \
+--nrfiles=$(nproc) --time_based=1 --ramp_time=5s --runtime=30s --fallocate=posix 
 ```
 
-### IOPS example 
+### IOPS examples 
+
+single thread (randread): 
+  > sudo fio --name="iops" --bs=4K --iodepth=512 --numjobs=1 --cpus_allowed=0 --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=100% --norandommap=1 --group_reporting=1 --direct=1 --rw=randread --allow_file_create=0 --time_based=1 --ramp_time=5s --runtime=30s --filename=/dev/nvme4n1
+
+multiple devices: `filename=/dev/nvme4n1:/dev/nvme4n2` 
 
 ### Latency example 
 ```
 fio --name="latency" --bs=4K --iodepth=1 --numjobs=1 --cpus_allowed=0 --time_based=1 --ramp_time=5s --runtime=30s --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=100% --norandommap=1 --group_reporting=1 --direct=1 --rw=randread --allow_file_create=0 --filename=/dev/nvme10n1 
 ```
+
 ## Rocksdb 
 
   > db_bench --num=1000000 --compression_type=none --value_size=400 --key_size=20 --use_direct_io_for_flush_and_compaction --use_existing_db=true --use_direct_reads --max_bytes_for_level_multiplier=10 --max_background_jobs=48 --threads=48 --enable_pipelined_write=true --allow_concurrent_memtable_write=true --wal_size_limit_MB=0 --write_buffer_size=67108864 --max_write_buffer_number=48 --histogram --report_bg_io_stats=true --report_file=./readwhilewriting-per-second-file.csv --report_interval_seconds=1 --benchmarks=readwhilewriting --seed=42 --db=/home/atr/rocksdb-exp//ssd -wal_dir=/home/atr/rocksdb-exp//ram --read_cache_size=0 --blob_cache_size=0 --cache_size=0 --compressed_cache_size=0 --prepopulate_block_cache=0 --num_file_reads_for_auto_readahead=0 --statistics --file_opening_threads=48
