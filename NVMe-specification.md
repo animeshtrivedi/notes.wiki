@@ -66,3 +66,19 @@ Where is SGL support? In the NVMe identify command (NVMe identify command).
 ![image](https://github.com/user-attachments/assets/f3ab094c-3fd4-4118-817a-12fcbccb2cf0)
 
 **Figure 312: Identify – Identify Controller Data Structure, I/O Command Set Independent**
+
+```
+sudo nvme id-ctrl /dev/nvme0 -H
+...
+sgls      : 0x70001
+ [21:21]: 0	Transport SGL Data Block Descriptor Not Supported
+ [20:20]: 0	Address Offsets Not Supported
+ [19:19]: 0	Metadata Pointer Containing SGL Descriptor is Not Supported
+ [18:18]: 0x1	SGL Length Larger than Buffer Supported
+ [17:17]: 0x1	Byte-Aligned Contig. MD Buffer Supported
+ [16:16]: 0x1	SGL Bit-Bucket Supported
+ [15:8] : 0	SGL Descriptor Threshold
+  [2:2] : 0	Keyed SGL Data Block descriptor Not Supported
+  [1:0] : 0x1	Scatter-Gather Lists Supported. No Dword alignment required.
+
+```
