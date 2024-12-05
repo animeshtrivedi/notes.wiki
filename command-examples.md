@@ -100,6 +100,14 @@ cat /sys/class/?/"dev_name"/device/numa_node
 ```
 lspci -t -v 
 ``` 
+### How Linux hardware details 
+https://www.baeldung.com/linux/list-network-cards
+
+```
+sudo lshw 
+sudo lshw -C network
+lshw -class disk -class storage
+```
 
 ## ebpf/bcc one-liners (references) 
 ### Get the CPU stack profiler 
