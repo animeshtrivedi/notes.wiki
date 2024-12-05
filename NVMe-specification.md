@@ -45,8 +45,6 @@ cc      : 460001
 	Memory Page Size                   (MPS): 4096 bytes
 	I/O Command Set Selected           (CSS): NVM Command Set
 	Enable                              (EN): Yes
-
-
 ```
 
 
