@@ -60,6 +60,13 @@ rm -r \~
 ```
 sudo sh -c "/usr/bin/echo 3 > /proc/sys/vm/drop_caches"
 ```
+### Current value of kernel module parameters 
+Check in `/sys/module/[name]/parameters/`
+
+```
+$cat /sys/module/nvme/parameters/sgl_threshold 
+32768
+```
 
 ### Mount `tmpfs`
 ```
@@ -82,6 +89,10 @@ or generic
 ```
 cat /sys/class/?/"dev_name"/device/numa_node
 ```
+### PCIe topology 
+```
+lspci -t -v 
+``` 
 
 ## ebpf/bcc one-liners (references) 
 ### Get the CPU stack profiler 
