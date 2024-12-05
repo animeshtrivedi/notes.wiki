@@ -75,6 +75,11 @@ $cat /sys/module/nvme/parameters/sgl_threshold
 32768
 ```
 
+### Mount tmpfs
+```
+sshfs atr@localhost:/home/atr/ ./vm-qemu7777/ -p 7777
+```
+
 ### Mount `tmpfs`
 ```
 sudo mount -t tmpfs -o size=32G,noswap,uid=$USER,mpol=prefer:0,huge=never $USER ~/mnt/tmpfs/
