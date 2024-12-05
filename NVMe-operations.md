@@ -154,3 +154,75 @@ $ sudo nvme primary-ctrl-caps /dev/nvme4
 NVMe status: INVALID_FIELD: A reserved coded value or an unsupported value in a defined field(0x2)
 ```
 ## Do a small read, and write example 
+
+## Setting up NVM-fabrics example 
+From https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/managing_storage_devices/index#configuring-nvme-over-fabrics-using-nvme-rdma_managing-storage-devices 
+
+**Target side**
+```
+sudo modprobe nvmet nvmet-rdma 
+sudo mkdir /sys/kernel/config/nvmet/subsystems/nvme-subsystem-atr  
+cd /sys/kernel/config/nvmet/subsystems/nvme-subsystem-atr
+ls
+allowed_hosts        attr_cntlid_max  attr_firmware  attr_model      attr_qid_max  attr_version  passthru
+attr_allow_any_host  attr_cntlid_min  attr_ieee_oui  attr_pi_enable  attr_serial   namespaces
+sudo bash -c "echo 1 > attr_allow_any_host"
+sudo mkdir -p namespaces/10 
+namespaces/10/
+sudo echo -n /dev/nvme4n1 > device_path 
+sudo bash -c "echo -n /dev/nvme4n1 > device_path"
+sudo bash -c "echo 1 > enable "
+sudo mkdir /sys/kernel/config/nvmet/ports/10
+cd /sys/kernel/config/nvmet/ports/10
+$ ls
+addr_adrfam  addr_treq     addr_trtype  ana_groups              param_max_queue_size  referrals
+addr_traddr  addr_trsvcid  addr_tsas    param_inline_data_size  param_pi_enable       subsystems
+sudo bash -c "echo 10.100.0.20 > addr_traddr "
+sudo bash -c "echo rdma > addr_trtype"
+sudo bash -c "echo 4420 > addr_trsvcid"
+sudo bash -c "echo ipv4 > addr_adrfam"
+sudo ln -s /sys/kernel/config/nvmet/subsystems/nvme-subsystem-atr/  /sys/kernel/config/nvmet/ports/10/subsystems/nvme-subsystem-atr
+sudo dmesg | grep "enabling port"
+[3004788.447838] nvmet_rdma: enabling port 10 (10.100.0.20:4420)
+```
+
+**Initiator side**
+```
+$ sudo modprobe nvme-rdma
+
+$ sudo nvme discover -t rdma -a 10.100.0.20 -s 4420
+
+Discovery Log Number of Records 2, Generation counter 2
+=====Discovery Log Entry 0======
+trtype:  rdma
+adrfam:  ipv4
+subtype: unrecognized
+treq:    not specified, sq flow control disable supported
+portid:  10
+trsvcid: 4420
+subnqn:  nqn.2014-08.org.nvmexpress.discovery
+traddr:  10.100.0.20
+rdma_prtype: not specified
+rdma_qptype: connected
+rdma_cms:    rdma-cm
+rdma_pkey: 0x0000
+=====Discovery Log Entry 1======
+trtype:  rdma
+adrfam:  ipv4
+subtype: nvme subsystem
+treq:    not specified, sq flow control disable supported
+portid:  10
+trsvcid: 4420
+subnqn:  nvme-subsystem-atr
+traddr:  10.100.0.20
+rdma_prtype: not specified
+rdma_qptype: connected
+rdma_cms:    rdma-cm
+rdma_pkey: 0x0000
+
+$ sudo nvme connect -t rdma -n nvme-subsystem-atr -a 10.100.0.20 -s 4420
+$ sudo nvme list 
+Node                  SN                   Model                                    Namespace Usage                      Format           FW Rev  
+--------------------- -------------------- ---------------------------------------- --------- -------------------------- ---------------- --------
+/dev/nvme6n1          a326240c4e5eb9f44c88 Linux                                    10        137.44  GB / 137.44  GB    512   B +  0 B   6.9.0-at
+```
