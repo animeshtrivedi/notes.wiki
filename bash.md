@@ -1,3 +1,16 @@
+## Enumerate devices for fio 
+```
+from=1
+to=46
+dev_str=""
+for (( i = $from; i < $to; i++)) do 
+        echo $i
+        dev_str+="/dev/nvme${i}n1:"
+done
+final=${dev_str::-1}
+echo $final 
+```
+
 ## Print tab in bash echo 
 ```shell 
 echo $'\t'"I am $USER"
