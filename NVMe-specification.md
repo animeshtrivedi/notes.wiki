@@ -14,6 +14,8 @@ The host can set this a value between min and max controller capabilities.
 
 ![image](https://github.com/user-attachments/assets/2f91386b-63ae-442b-bece-af99b52fdd2a)
 
+you can follow this output of **3.1.4 Controller Properties**. Figure 33: Property Definition shows which registers are mandatory to implement, which are optional. Below you can see the values of `cap.mpsmin`, `cap.mpsmax` and then `cc.mps` (MPS = memory page size). There may be slight deviation here as this controller implements `1.4` specification while I am reading `2.1`. 
+ 
 ```
 sudo nvme show-regs /dev/nvme4 -H 
 cap     : 3028033fff
@@ -21,6 +23,30 @@ cap     : 3028033fff
 	Persistent Memory Region Supported (PMRS): The Persistent Memory Region is Not Supported
 	Memory Page Size Maximum         (MPSMAX): 4096 bytes
 	Memory Page Size Minimum         (MPSMIN): 4096 bytes
+	Boot Partition Support              (BPS): No
+	Command Sets Supported              (CSS): NVM command set is Supported
+	                                           One or more I/O Command Sets are Not Supported
+	                                           I/O Command Set is Supported
+	NVM Subsystem Reset Supported     (NSSRS): Yes
+	Doorbell Stride                   (DSTRD): 4 bytes
+	Timeout                              (TO): 20000 ms
+	Arbitration Mechanism Supported     (AMS): Weighted Round Robin with Urgent Priority Class is supported
+	Contiguous Queues Required          (CQR): Yes
+	Maximum Queue Entries Supported    (MQES): 16384
+
+version : 10400
+	NVMe specification 1.4
+
+cc      : 460001
+	I/O Completion Queue Entry Size (IOCQES): 16 bytes
+	I/O Submission Queue Entry Size (IOSQES): 64 bytes
+	Shutdown Notification              (SHN): No notification; no effect
+	Arbitration Mechanism Selected     (AMS): Round Robin
+	Memory Page Size                   (MPS): 4096 bytes
+	I/O Command Set Selected           (CSS): NVM Command Set
+	Enable                              (EN): Yes
+
+
 ```
 
 
