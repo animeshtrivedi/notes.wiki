@@ -122,6 +122,22 @@ $ sudo profile
 ### Stack counter on particular pattern or filter 
 https://github.com/iovisor/bcc/blob/master/tools/stackcount_example.txt
 
+## Monitoring 
+### dstat 
+`-c` CPU, `-d` disk, `-i` interrupts, `-m` memory, `-n` network, `-p` process, `-r` io stats, `-s` swap, `-y` systems stats. Further `--aio`, `--fs`, `--ipc`, `--lock`,  
+```
+dstat -pcmrd
+```
+![image](https://github.com/user-attachments/assets/c8dfb9a9-0a27-4236-8ee4-61e589cfec95)
+
+### vmstat
+```
+$ vmstat 1 1000 
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 1  0 7370204 1611780   4576 13788080   62  128   215   443 2135   24 11  5 84  0  0  0
+ 0  0 7370204 1647792   4576 13788080   32    0    32   452 7935 14916  5  4 91  0  0  0
+```
 ## TODO 
   * [spdk-commands]() 
   * [qemu-commnads]() 
