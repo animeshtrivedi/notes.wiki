@@ -50,6 +50,10 @@ fio --name="latency" --bs=4K --iodepth=1 --numjobs=1 --cpus_allowed=0 --time_bas
   > db_bench --num=1000000 --compression_type=none --value_size=400 --key_size=20 --use_direct_io_for_flush_and_compaction --use_existing_db=true --use_direct_reads --max_bytes_for_level_multiplier=10 --max_background_jobs=48 --threads=48 --enable_pipelined_write=true --allow_concurrent_memtable_write=true --wal_size_limit_MB=0 --write_buffer_size=67108864 --max_write_buffer_number=48 --histogram --report_bg_io_stats=true --report_file=./readwhilewriting-per-second-file.csv --report_interval_seconds=1 --benchmarks=readwhilewriting --seed=42 --db=/home/atr/rocksdb-exp//ssd -wal_dir=/home/atr/rocksdb-exp//ram --read_cache_size=0 --blob_cache_size=0 --cache_size=0 --compressed_cache_size=0 --prepopulate_block_cache=0 --num_file_reads_for_auto_readahead=0 --statistics --file_opening_threads=48
 
 ## Linux commands 
+## Linux block device information 
+There are two folders: 
+  * `/sys/block/nvme0n1/queue/` -- here you have global queue related parameters. 
+  * `/sys/block/nvme0n1/mq/`  -- here you have multi queue related information, which CPUs these queues are mapped to, tag information. 
 
 ## `journalctl`
 [ref](https://www.loggly.com/ultimate-guide/using-journalctl/)
