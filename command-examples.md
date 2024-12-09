@@ -51,6 +51,18 @@ fio --name="latency" --bs=4K --iodepth=1 --numjobs=1 --cpus_allowed=0 --time_bas
 
 ## Linux commands 
 
+## `journalctl`
+[ref](https://www.loggly.com/ultimate-guide/using-journalctl/)
+  * `journalctl -b` - since last boot 
+  * `journalctl --list-boots` - show all boots, and then use their offsets with `journalctl -b -1`
+  * time based 
+    * `journalctl --since "1 hour ago"` 
+    * `journalctl --since "2 days ago"` 
+    * `journalctl --since "2015-06-26 23:15:00" --until "2015-06-26 23:20:00"`
+  * `journalctl -u nginx.service -u mysql.service` - specific service 
+  * `journalctl -f` - follow 
+  * `journalctl -n 50 --since "1 hour ago"` - most recent #50 entries since last hour 
+
 ## Make CPU online/offline 
 
 ```
