@@ -27,6 +27,28 @@ ublk features
 ublk -v [--version]
 ublk -h [--help]
 ```
+## Enable debugging 
+Change the `build_with_uring_src` file to enable passing all bash params from $1 to $@ 
+```
+PARAM=$@
+echo $PARAM
+```
+```
+./build_with_liburing_src --prefix=/home/$USER/local --enable-debug
+```
+Then during adding 
+```
+sudo ./ublk add -t loop -f /tmp/ramdisk1/1.img -q 8 -d 4 --debug_mask=0xFF
+```
+```
+/* 32bit debug mask, high 16 bits are for target code, and low 16 bits for lib */
+#define	UBLK_DBG_DEV		(1U << 0)  -- 0x01
+#define	UBLK_DBG_QUEUE		(1U << 1)  -- 0x02
+#define	UBLK_DBG_IO_CMD		(1U << 2)  -- 0x04
+#define	UBLK_DBG_IO		(1U << 3)  -- 0x08
+#define	UBLK_DBG_CTRL_CMD	(1U << 4)  -- 0x10
+```
+
 ## 2024-12 performance fluctuation 
 
 
