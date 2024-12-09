@@ -1,3 +1,7 @@
+# Code location 
+  * kernel driver: https://github.com/torvalds/linux/blob/master/drivers/block/ublk_drv.c (I have oot clone of this in the ZRL) 
+  * userspace library and daemon: https://github.com/ublk-org/ublksrv   
+
 # Talks 
   * DevConf 2023, ublk: virtual block devices in user space, https://static.sched.com/hosted_files/devconfcz2023/07/DevConf_2023_ublk.pdf 
     * https://devconfcz2023.sched.com/event/1MYlg 
