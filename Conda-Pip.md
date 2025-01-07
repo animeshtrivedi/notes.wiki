@@ -1,5 +1,16 @@
 ## Installing and setup 
-  * https://askubuntu.com/questions/1457726/how-and-where-to-install-conda-to-be-accessible-to-all-users
+  1. Download the file: https://www.anaconda.com/download/#linux 
+ ```shell
+$ wget https://repo.anaconda.com/archive/Anaconda3-2024.10-1-Linux-x86_64.sh
+```
+  2. sudo bash ./Anaconda3-2023.03-Linux-x86_64.sh
+  3. 
+```shell
+source /opt/anaconda3/bin/activate
+conda init
+```
+
+From: https://askubuntu.com/questions/1457726/how-and-where-to-install-conda-to-be-accessible-to-all-users
 ```
 Do you wish to update your shell profile to automatically initialize conda?
 This will activate conda on startup and change the command prompt when activated.
