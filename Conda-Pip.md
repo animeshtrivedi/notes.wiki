@@ -3,8 +3,8 @@
  ```shell
 $ wget https://repo.anaconda.com/archive/Anaconda3-2024.10-1-Linux-x86_64.sh
 ```
-  2. sudo bash ./Anaconda3-2023.03-Linux-x86_64.sh
-  3. 
+  2. `sudo bash ./Anaconda3-2023.03-Linux-x86_64.sh`
+  3. Activate: 
 ```shell
 source /opt/anaconda3/bin/activate
 conda init
