@@ -146,6 +146,11 @@ lshw -class disk -class storage
 ```
 
 ## ebpf/bcc one-liners (references) 
+### size histogram 
+```
+~/src/bcc/tools/bitehist.py
+```
+
 ### Get the CPU stack profiler 
 https://github.com/iovisor/bcc/blob/master/tools/profile_example.txt
 
