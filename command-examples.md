@@ -1,5 +1,11 @@
   * [nvme-commands](https://github.com/animeshtrivedi/notes/wiki/NVMe-operations)
 
+## Conda 
+```
+conda create --name ssd
+conda activate ssd 
+
+```
 ## fio-commands
 
 <img src="https://github.com/user-attachments/assets/98d59a49-ae03-4a97-8716-92e2dd20fd10" alt="drawing" width="500"/>
