@@ -15,6 +15,12 @@ conda create --name ssd
 conda activate ssd 
 
 ```
+https://stackoverflow.com/questions/54429210/how-do-i-prevent-conda-from-activating-the-base-environment-by-default 
+Decative 
+```shell
+conda config --set auto_activate_base false
+conda activate 
+```
 
 From: https://askubuntu.com/questions/1457726/how-and-where-to-install-conda-to-be-accessible-to-all-users
 ```
