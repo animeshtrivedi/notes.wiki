@@ -10,6 +10,12 @@ source /opt/anaconda3/bin/activate
 conda init
 ```
 
+```
+conda create --name ssd
+conda activate ssd 
+
+```
+
 From: https://askubuntu.com/questions/1457726/how-and-where-to-install-conda-to-be-accessible-to-all-users
 ```
 Do you wish to update your shell profile to automatically initialize conda?
