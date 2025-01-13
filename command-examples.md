@@ -106,6 +106,24 @@ $cat /sys/module/nvme/parameters/sgl_threshold
 32768
 ```
 
+### Find file or directory name 
+```
+find . -type d -name "*nvme*" 
+```
+
+```
+       -type c
+              File is of type c:
+              b      block (buffered) special
+              c      character (unbuffered) special
+              d      directory
+              p      named pipe (FIFO)
+              f      regular file
+              l      symbolic link; this is never true if the -L option or the -follow option is in effect, unless the symbolic link is broken.  If you want to search for symbolic links when -L is in effect, use -xtype.
+              s      socket
+              D      door (Solaris)
+
+```
 ### Mount tmpfs
 ```
 sshfs atr@localhost:/home/atr/ ./vm-qemu7777/ -p 7777
