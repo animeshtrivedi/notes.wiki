@@ -2,6 +2,12 @@
   * [Main] perf Examples : https://www.brendangregg.com/perf.html 
   * [Further talks] https://www.brendangregg.com/linuxperf.html 
 
+## Perf locking analysis 
+  * Perf man page: https://man7.org/linux/man-pages/man1/perf-lock.1.html 
+  * Example: https://lwn.net/Articles/897387/ (perf lock: New lock contention tracepoints support (v3)) 
+![image](https://github.com/user-attachments/assets/1a182f1f-b5f6-491e-9b60-6a8744b3b751)
+
+
 ## Perf metric groups 
 https://lpc.events/event/17/contributions/1514/attachments/1335/2675/LPC%202023%20Linux%20Perf%20Metrics%20Talk%20Slides.pdf
 (local copy: file:///home/atr/Downloads/2023-LPC-Linux%20Perf%20Tool%20Metrics%202023%20Linux%20Perf%20Metrics%20Talk%20Slides.pdf) 
