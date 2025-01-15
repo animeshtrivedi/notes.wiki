@@ -133,6 +133,16 @@ https://www.latex4technics.com/?note=2mwg
 %\newcommand{\hlx}[1]{\fboxsep{0pt}\colorbox{lime}{#1}}
 \newcommand{\hlx}[1]{{\begingroup\fboxsep=0pt\colorbox{lime}{\reducedstrut #1}\endgroup}}
 ```
+### Counter example 
+https://www.overleaf.com/learn/latex/Counters
+
+```
+\newcounter{mycounter}
+\setcounter{mycounter}{0}
+\newcommand{\getQNum}{\stepcounter{mycounter} Q\themycounter{}}
+
+## Then use \getQNum{} where ever you want increasing number of Q1, Q2, Q3... 
+```
 
 ### Font 
 ```
