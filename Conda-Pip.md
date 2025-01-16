@@ -1,3 +1,9 @@
+## list all environments 
+https://docs.conda.io/projects/conda/en/4.6.0/user-guide/tasks/manage-environments.html#id8
+```
+conda env list
+```
+
 ## Installing and setup 
   1. Download the file: https://www.anaconda.com/download/#linux 
  ```shell
