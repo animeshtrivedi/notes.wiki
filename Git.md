@@ -1,6 +1,10 @@
 ## .gitignore file 
 https://gist.github.com/animeshtrivedi/7b2f742524a0ee3795635a79666f8faf
 
+## git `ahead` and `behind` branch 
+```
+git rev-list --left-right --count  origin/develop...feature-branch | awk '{print "Behind "$1" - Ahead "$2""}'
+```
 ### Recovering major f'ups 
 IMPORTANT; make a copy of the git repo code 
 
