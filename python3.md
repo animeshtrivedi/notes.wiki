@@ -93,6 +93,13 @@ https://www.geeksforgeeks.org/how-to-get-first-n-items-from-a-list-in-python/
 f = open("demofile.txt", "r")
 print(f.read())
 ```
+or 
+```
+def read_file_into_buffer(file_path):
+   with open(file_path, 'r') as file:
+      file_contents = file.read()
+   return file_contents
+```
 
 
 ## Check kernel version dependency 
