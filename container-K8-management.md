@@ -1,3 +1,8 @@
+# Bookmarks 
+ * https://docs.docker.com/reference/cli/docker/container/run 
+ * https://docs.docker.com/reference/cli/docker/buildx/build/ 
+I was looking in this by building a dockerized ML environment (vLLM/DeepSpeed/FlexGen setup) 
+
 ### List images 
 Taken from the theme, [Cleanup /var/lib/rancher/k3s/agent](https://github.com/k3s-io/k3s/issues/1905)
 ```
