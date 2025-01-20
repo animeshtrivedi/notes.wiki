@@ -1,3 +1,12 @@
+## Restoring file from a a particular commit 
+```
+git restore -s <SHA> -SW ./specfic-file.txt 
+```
+you should get the index reverted as well. 
+
+https://stackoverflow.com/questions/610208/how-to-retrieve-a-single-file-from-a-specific-revision-in-git
+https://git-scm.com/docs/git-restore
+
 ## .gitignore file 
 https://gist.github.com/animeshtrivedi/7b2f742524a0ee3795635a79666f8faf
 
