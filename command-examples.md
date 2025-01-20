@@ -169,6 +169,18 @@ lshw -class disk -class storage
 ~/src/bcc/tools/bitehist.py
 ```
 
+On `f20` it fails due to my disabling PYTHONPATH for conda: 
+```
+    from bcc import BPF
+ModuleNotFoundError: No module named 'bcc'
+```
+Solution: https://github.com/iovisor/bcc/blob/master/FAQ.txt 
+  * it picks up old path from the installed packages which I do not like but here we go 
+```
+export PYTHONPATH=$(dirname `find /usr/lib -name bcc`):$PYTHONPATH
+```
+Then it works. 
+
 ### Get the CPU stack profiler 
 https://github.com/iovisor/bcc/blob/master/tools/profile_example.txt
 
