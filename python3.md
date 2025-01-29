@@ -1,6 +1,33 @@
 # Bookmarks 
   * https://www.w3schools.com/python/python_operators.asp 
   * Python tutorial: https://www.w3schools.com/python/default.asp
+## Print the Python call stack 
+```python
+import traceback
+traceback.print_stack()
+traceback.print_stack(file=sys.stdout)
+```
+```python
+import traceback
+
+def f():
+    g()
+
+def g():
+    for line in traceback.format_stack():
+        print(line.strip())
+
+f()
+
+# Prints:
+# File "so-stack.py", line 10, in <module>
+#     f()
+# File "so-stack.py", line 4, in f
+#     g()
+# File "so-stack.py", line 7, in g
+#     for line in traceback.format_stack():
+```
+https://stackoverflow.com/questions/1156023/print-current-call-stack-from-a-method-in-code
 
 ## When `/usr/bin/env: python: No such file or directory`
 [/usr/bin/env: python: No such file or directory](https://stackoverflow.com/questions/3655306/ubuntu-usr-bin-env-python-no-such-file-or-directory)
