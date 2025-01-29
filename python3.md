@@ -1,6 +1,23 @@
 # Bookmarks 
   * https://www.w3schools.com/python/python_operators.asp 
   * Python tutorial: https://www.w3schools.com/python/default.asp
+## Print function name 
+```python
+import inspect
+this_function_name = inspect.currentframe().f_code.co_name
+# or 
+__name__
+# or 
+import inspect
+
+def foo():
+   print(inspect.stack()[0][3])
+#stack()[0] is the caller
+#stack()[3] is the string name of the method
+```
+https://stackoverflow.com/questions/251464/how-to-get-a-function-name-as-a-string
+
+
 ## Print the Python call stack 
 ```python
 import traceback
