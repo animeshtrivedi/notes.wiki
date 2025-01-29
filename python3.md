@@ -1,6 +1,20 @@
 # Bookmarks 
   * https://www.w3schools.com/python/python_operators.asp 
   * Python tutorial: https://www.w3schools.com/python/default.asp
+## Global variables and access in a local context 
+https://stackoverflow.com/questions/10814452/how-can-i-access-global-variable-inside-class-in-python
+
+```Python 
+g_c = 0
+
+class TestClass():
+    def run(self):
+        global g_c
+        for i in range(10):
+            g_c = 1
+            print(g_c)
+```
+
 ## Print function name 
 ```python
 import inspect
