@@ -1,3 +1,15 @@
+## Upgrade the python specific environment 
+```
+conda install python=3.13 
+conda remove python 
+```
+## List installed `pip` packages (and remove them) 
+
+```
+pip freeze | xargs pip uninstall -y
+```
+https://stackoverflow.com/questions/11248073/how-do-i-remove-all-packages-installed-by-pip
+
 ## list all environments 
 https://docs.conda.io/projects/conda/en/4.6.0/user-guide/tasks/manage-environments.html#id8
 ```
