@@ -1,3 +1,27 @@
+## How Do I Copy a Version of a Single File From One Git Branch to Another?
+1. First, switch to the branch where you want to copy the file to (the target branch).
+```
+git checkout target-branch
+```
+
+2. Checkout the file from the other branch 
+```
+git checkout source-branch -- path/to/file_or_dir 
+```
+
+3. Add the new files to the target branch 
+```
+git add path/to/file
+```
+
+4. Commit and push 
+```
+git commit -m "Copy file from source-branch to target-branch"
+git push origin target-branch
+```
+https://betterstack.com/community/questions/how-do-i-copy-version-of-single-file-from-one-branch-another/
+
+
 ## Restoring file from a a particular commit 
 ```
 git restore -s <SHA> -SW ./specfic-file.txt 
