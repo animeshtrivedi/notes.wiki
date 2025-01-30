@@ -1,3 +1,6 @@
+## Conda packages 
+  * `iostat` : conda install conda-forge::sysstat
+
 ## Upgrade the python specific environment 
 ```
 conda install python=3.13 
