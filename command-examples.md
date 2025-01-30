@@ -1,4 +1,13 @@
   * [nvme-commands](https://github.com/animeshtrivedi/notes/wiki/NVMe-operations)
+## GPU utilization 
+https://askubuntu.com/questions/387594/how-to-measure-gpu-usage
+
+```
+pip install gpustat
+gpustat -h 
+gpustat --id 0,1 -i 2 -cp
+```
+https://askubuntu.com/questions/387594/how-to-measure-gpu-usage
 
 ## Conda 
 ```
