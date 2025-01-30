@@ -3,6 +3,8 @@
 conda install python=3.13 
 conda remove python 
 ```
+
+
 ## List installed `pip` packages (and remove them) 
 
 ```
