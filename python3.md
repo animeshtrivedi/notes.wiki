@@ -1,6 +1,81 @@
 # Bookmarks 
   * https://www.w3schools.com/python/python_operators.asp 
   * Python tutorial: https://www.w3schools.com/python/default.asp
+
+## Time in nanoseconds 
+https://www.geeksforgeeks.org/python-time-time_ns-method/
+
+```python 
+import time  
+time.time_ns()
+```
+
+## Implement a ThreadPool in Python 
+```Python 
+import concurrent.futures
+#Define a function that will be executed in the thread pool
+def my_function(arg):
+    #Perform some long-running operation here
+    result = arg * 2
+    return result
+#Create a thread pool object with 5 worker threads
+with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+    #Submit tasks to the thread pool using the submit() method
+    future1 = executor.submit(my_function, 1)
+    future2 = executor.submit(my_function, 2)
+    future3 = executor.submit(my_function, 3)
+
+    #Use the map() method to apply a function to a list of arguments
+    queue = [4, 5, 6]
+    results = executor.map(my_function, queue)
+
+    #Wait for all tasks to complete using the shutdown() method
+    executor.shutdown()
+
+    #Get the results of each task using the result() method
+    result1 = future1.result()
+    result2 = future2.result()
+    result3 = future3.result()
+    #Print the results
+    print(result1, result2, result3)
+    print(list(results))
+```
+Note: The list passed is list of _all_ arguments. Hence, if the function takes (arg1, arg2, arg3), then the list should be [(arg1, arg2, arg3), (arg1, arg2, arg3), (arg1, arg2, arg3), (arg1, arg2, arg3)].
+
+  * https://dev.to/epam_india_python/maximizing-python-concurrency-a-comparison-of-thread-pools-and-threads-5dl6
+  * https://www.geeksforgeeks.org/how-to-use-threadpoolexecutor-in-python3/ 
+
+But it does not help because python have this Global Interpreter Lock (GIL). This is optional in Python 3.13 but needs to be explicitly disabled. The standard build on the systems I am using, it does not support it. 
+
+
+
+## Make list of elements between a range 
+In Python 3, [range](https://docs.python.org/3/library/stdtypes.html#typesseq-range) is an iterator. To convert it to a list:
+
+```
+>>> list(range(11, 17))
+```
+https://stackoverflow.com/questions/18265935/how-do-i-create-a-list-with-numbers-between-two-values
+
+## Partial Functions in Python
+https://www.geeksforgeeks.org/partial-functions-python/
+
+```python 
+from functools import partial
+
+# A normal function
+def f(a, b, c, x):
+    return 1000*a + 100*b + 10*c + x
+
+# A partial function that calls f with
+# a as 3, b as 1 and c as 4.
+g = partial(f, 3, 1, 4)
+
+# Calling g()
+print(g(5))
+```
+
+
 ## Global variables and access in a local context 
 https://stackoverflow.com/questions/10814452/how-can-i-access-global-variable-inside-class-in-python
 
