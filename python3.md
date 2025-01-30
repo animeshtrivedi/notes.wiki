@@ -2,6 +2,35 @@
   * https://www.w3schools.com/python/python_operators.asp 
   * Python tutorial: https://www.w3schools.com/python/default.asp
 
+## Get the thread-id and the number of active threads 
+```
+import threading
+print('[atr: tid: {}  active_threads: {}'.format(threading.get_ident(), threading.active_count()))
+```
+https://docs.python.org/3/library/threading.html#threading.current_thread
+
+## Returning multiple values 
+I had problem in defining the exact signature, but let's leave that for now 
+https://www.geeksforgeeks.org/g-fact-41-multiple-return-values-in-python/
+
+```python 
+# A Python program to return multiple 
+# values from a method using tuple 
+
+# This function returns a tuple 
+def fun(): 
+	str = "geeksforgeeks"
+	x = 20
+	return str, x # Return tuple, we could also 
+					# write (str, x) 
+
+# Driver code to test above method 
+str, x = fun() # Assign returned tuple 
+print(str) 
+print(x) 
+```
+
+
 ## Time in nanoseconds 
 https://www.geeksforgeeks.org/python-time-time_ns-method/
 
