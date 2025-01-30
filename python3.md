@@ -76,6 +76,20 @@ Note: The list passed is list of _all_ arguments. Hence, if the function takes (
 
 But it does not help because python have this Global Interpreter Lock (GIL). This is optional in Python 3.13 but needs to be explicitly disabled. The standard build on the systems I am using, it does not support it. 
 
+https://py-free-threading.github.io/running-gil-disabled/
+```
+$ python -VV
+Python 3.13.1 experimental free-threading build (main, Dec 10 2024, 14:07:41) [Clang 16.0.0 (clang-1600.0.26.4)]
+$ PYTHON_GIL=0 python
+# or 
+$ python -Xgil=0
+```
+Inside the code: 
+```python 
+import sys
+sys._is_gil_enabled()
+```
+
 
 
 ## Make list of elements between a range 
