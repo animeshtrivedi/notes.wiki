@@ -297,12 +297,14 @@ git config user.email "atrivedi@apache.org"
 git config user.name "Animesh Trivedi"
 ```
 
-#### Sign off 
+#### Sign off git commit messages 
 ```
 git commit --amend --signoff 
 git commit --signoff 
 ```
 https://stackoverflow.com/questions/1962094/what-is-the-sign-off-feature-in-git-for
+
+Guidelines: https://gist.github.com/robertpainsi/b632364184e70900af4ab688decf6f53 
 
 In case you have pushed already then do the same and then 
 ```bash
