@@ -40,7 +40,7 @@ All with `io_uring`
 
 
   * parallel files sequential writes (128KB size) with all CPUs ($nproc, time based). Each thread will have its own private file in a given `-directory`. See also, `fallocate=str` 
-  
+
 ```
 sudo fio --name="bandwidth" --bs=128K --iodepth=16 --numjobs=$(nproc) --cpus_allowed=0-$(($(nproc)-1)) \
 --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=1g --norandommap=1 \
@@ -48,6 +48,9 @@ sudo fio --name="bandwidth" --bs=128K --iodepth=16 --numjobs=$(nproc) --cpus_all
 --nrfiles=$(nproc) --time_based=1 --ramp_time=5s --runtime=30s --fallocate=posix 
 ```
 
+per second logging? 
+ > fio --name="bandwidth" --bs=1M --iodepth=16 --numjobs=4 --cpus_allowed=0-31 --ioengine=io_uring --registerfiles=1 --fixedbufs=1 --ioscheduler=none --size=10g --norandommap=1 --group_reporting=1 --direct=1 --rw=read --allow_file_create=0 --filename=/dev/nvme4n1 --bwavgtime=2000 --log_avg_msec=2000 --bandwidth-log
+   
 ### IOPS examples 
 
 single thread (randread): 
