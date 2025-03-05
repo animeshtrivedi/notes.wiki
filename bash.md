@@ -1,3 +1,8 @@
+## Execute sudo where you do not have to become root 
+```
+sudo sh -c '/usr/bin/echo 3 > /proc/sys/vm/drop_caches'
+```
+
 ## Enumerate devices for fio 
 ```
 from=1
